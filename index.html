@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 27-11-2026 time 16-42</title>
+<title>Last updated: 30-11-2026 time 12-30</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 27-11-2026 time 16-42</div>
+  <div id="versionLine">Last updated: 30-11-2026 time 12-30</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -243,8 +243,8 @@ body.locked #pinGate{display:flex}
         <div class="grid">
           <div class="box">
             <label>VHM core</label>
-            <input id="baseVhmQty" type="number" value="20000" readonly>
-            <div class="unit">20,000 @ 63.840</div>
+            <input id="baseVhmQty" type="number" value="12000" readonly>
+            <div class="unit">12,000 @ 63.840</div>
           </div>
           <div class="box">
             <label>Current VHM price</label>
@@ -273,8 +273,8 @@ body.locked #pinGate{display:flex}
           </div>
           <div class="box">
             <label>BSR core</label>
-            <input id="baseBsrQty" type="number" value="0" readonly>
-            <div class="unit">0 @ -</div>
+            <input id="baseBsrQty" type="number" value="14000" readonly>
+            <div class="unit">14,000 @ 24.123</div>
           </div>
           <div class="box">
             <label>Current BSR price</label>
@@ -303,7 +303,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">2,433,787,173</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">2,260,535,901</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -321,7 +321,7 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">VHM INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total VHM</div><div id="totalVhmOut" class="v neutral">20,000</div></div>
+        <div class="result"><div class="k">Total VHM</div><div id="totalVhmOut" class="v neutral">12,000</div></div>
         <div class="result"><div class="k">VHM average cost</div><div id="avgVhmCostOut" class="v neutral">63.840</div></div>
         <div class="result"><div class="k">VHM current value</div><div id="vhmCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">VHM market P/L</div><div id="vhmMarketPnlOut" class="v">-</div></div>
@@ -429,8 +429,8 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">BSR INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">0.000</div></div>
+        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">14,000</div></div>
+        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">24.123</div></div>
         <div class="result"><div class="k">BSR current value</div><div id="bsrCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">BSR market P/L</div><div id="bsrMarketPnlOut" class="v">-</div></div>
       </div>
@@ -462,7 +462,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="status" class="footer"></div>
-  <div id="source" class="footer">Prepared for Monday 30/11/2026 from the supplied Friday 27/11/2026 MegaBot closing snapshot. Core: VHM 20,000 @63.840 with market anchor 59.1; FPT 22,000 @52.425 with market anchor 44.60; GAS and BSR core remain 0. Total MegaBot Purchase Value: 2,433,787,173. NAV1: 712,611,740. Closing NAV2: 409,564,227. Three financing days (28, 29 and 30 November) at 0.045% per day are deducted before the 30/11 session. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve remains 2 days at 0.045%.</div>
+  <div id="source" class="footer">30/11/2026 12:30 intraday model update. Confirmed VHM sales: 5,000 @59.8; 1,000 @59.1; 2,000 @59.2. Confirmed BSR purchases: 6,500 @24.15 and 7,500 @24.10. Core VHM 12,000 @63.840 (anchor 59.2); FPT 22,000 @52.425 (last supplied anchor 44.60); GAS 0; BSR 14,000 @24.123 (anchor 24.10). Three financing days were already deducted on the prior purchase value; the new BSR purchase includes one current-day financing charge under the existing model. No additional whole-account interest deduction. NAV1/NAV2 are model estimates pending a new official MegaBot snapshot. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -565,20 +565,23 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 15000000; // historical withdrawal already reflected in the account base
 const NET_DEPOSIT_CAPITAL = 1309100456.518321; // retained only to preserve historical realized-P/L bookkeeping
 
-// Official MegaBot closing snapshot supplied for Friday 27/11/2026.
-// Prepared for Monday 30/11/2026 by deducting 3 full financing days (28, 29 and 30 November)
-// at 0.045% of the full MegaBot Purchase Value.
-// Collateral is not deducted from the interest base.
-const NAV1 = 712611740;
+// Intraday model update 30/11/2026 12:30 from the official 27/11 closing snapshot.
+// The three-day financing deduction on the OLD purchase value is already included.
+// Confirmed VHM sells: 5000@59.8, 1000@59.1, 2000@59.2.
+// Confirmed BSR buys: 6500@24.15, 7500@24.10 (all eight fills aggregated).
+// NAV1 and NAV2 below are model estimates until the next official snapshot.
+const NAV1 = 676009852.949;
 const PRIOR_SNAPSHOT_TOTAL_BUY = 2433787173;
-const SNAPSHOT_TOTAL_BUY = 2433787173;
-const BASE_VHM_QTY = 20000;
+const SNAPSHOT_TOTAL_BUY = 2260535901.264;
+const BASE_VHM_QTY = 12000;
 const BASE_FPT_QTY = 22000;
 const BASE_GAS_QTY = 0;
-const BASE_BSR_QTY = 0;
-const PRE_INTEREST_NAV2 = 409564227;
-const PRE_INTEREST_OPEN_PNL = -303047513;
-const PREPARED_INTEREST_DAYS = 3;
+const BASE_BSR_QTY = 14000;
+// Prior prepared NAV2 406278614.31645 + VHM execution/remaining-price adjustment
+// 4883351.025 - new BSR mark-to-liquidation drag 2130192.564375.
+const PRE_INTEREST_NAV2 = 409031772.777075;
+const PRE_INTEREST_OPEN_PNL = PRE_INTEREST_NAV2 - NAV1;
+const PREPARED_INTEREST_DAYS = 0;
 const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
 const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
@@ -592,25 +595,26 @@ const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest 
 const SELL_NET_FACTOR = 1 - SELL_FEE;
 const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
 
-// Exact gross purchase values from the supplied 27/11/2026 closing snapshot.
-const BASE_VHM_GROSS_COST = 1276791960;
+// Remaining gross cost after confirmed 30/11 sales and purchases.
+const BASE_VHM_GROSS_COST = 766075176;
 const BASE_FPT_GROSS_COST = 1153350000;
 const BASE_GAS_GROSS_COST = 0;
-const BASE_BSR_GROSS_COST = 0;
+const BASE_BSR_GROSS_COST = 337725000;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
 const BASE_FPT_BUY_PRICE_K = BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000; // displays 52.425
 
-// End-of-day market anchors inferred exactly from the supplied 27/11/2026 current values. GAS and BSR have no core holding.
-const MODEL_ANCHOR_VHM_PRICE_K = 59.1;
+// Intraday anchors: latest supplied VHM/BSR execution prices; FPT retains the 27/11 close; GAS has no holding.
+const MODEL_ANCHOR_VHM_PRICE_K = 59.2;
 const MODEL_ANCHOR_FPT_PRICE_K = 44.60;
-const INITIAL_LAST_VALID_VHM_PRICE_K = 59.1;
-const INITIAL_LAST_VALID_LABEL = "Friday close 27/11/2026 @59.1";
+const MODEL_ANCHOR_BSR_PRICE_K = 24.10;
+const INITIAL_LAST_VALID_VHM_PRICE_K = 59.2;
+const INITIAL_LAST_VALID_LABEL = "30/11 last supplied VHM execution @59.2";
 const INITIAL_LAST_VALID_FPT_PRICE_K = 44.60;
 const INITIAL_LAST_VALID_FPT_LABEL = "Friday close 27/11/2026 @44.60";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
-const INITIAL_LAST_VALID_BSR_PRICE_K = 0;
+const INITIAL_LAST_VALID_BSR_PRICE_K = 24.10;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BSR_LABEL = "no BSR base position";
+const INITIAL_LAST_VALID_BSR_LABEL = "30/11 last supplied BSR execution @24.10";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
 const DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * DAILY_RATE;
@@ -625,7 +629,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Prepared base for Monday 30/11/2026: VHM 20,000, FPT 22,000, GAS 0, BSR 0.
+// Confirmed intraday core 30/11: VHM 12,000, FPT 22,000, GAS 0, BSR 14,000.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
@@ -639,18 +643,18 @@ let lastComputedTotalBsr = BASE_BSR_QTY;
 
 // Persistent VHM last-valid-price memory for Android/desktop.
 // Priority on feed failure: explicit manual override -> persistent last valid price.
-// The Friday 27/11 close at 59.1 is used only once to bootstrap an empty cache;
+// Latest supplied VHM execution at 59.2 bootstraps an empty cache;
 // every successful LIVE quote permanently replaces it, including tomorrow's close.
-const VHM_CACHE_KEY = "megabot_vhm_last_valid_v31_k";
-const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v31_ts";
-const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v31_source";
+const VHM_CACHE_KEY = "megabot_vhm_last_valid_v32_k";
+const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v32_ts";
+const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v32_source";
 let sessionLastValidVhm = null;
 let vhmManualOverride = false;
 
 // Persistent FPT last-valid-price memory. FPT is now part of NAV, so a reliable fallback is required.
-const FPT_CACHE_KEY = "megabot_fpt_last_valid_v21_k";
-const FPT_CACHE_TS_KEY = "megabot_fpt_last_valid_v21_ts";
-const FPT_CACHE_SOURCE_KEY = "megabot_fpt_last_valid_v21_source";
+const FPT_CACHE_KEY = "megabot_fpt_last_valid_v22_k";
+const FPT_CACHE_TS_KEY = "megabot_fpt_last_valid_v22_ts";
+const FPT_CACHE_SOURCE_KEY = "megabot_fpt_last_valid_v22_source";
 let sessionLastValidFpt = null;
 let fptManualOverride = false;
 
@@ -661,10 +665,10 @@ const GAS_CACHE_SOURCE_KEY = "megabot_gas_last_valid_v1_source";
 let sessionLastValidGas = null;
 let gasManualOverride = false;
 
-// Persistent BSR last-valid-price memory. BSR starts with no core holding and becomes part of NAV only after a BSR BUY lot is entered.
-const BSR_CACHE_KEY = "megabot_bsr_last_valid_v1_k";
-const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v1_ts";
-const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v1_source";
+// Persistent BSR last-valid-price memory. BSR now has a confirmed core holding.
+const BSR_CACHE_KEY = "megabot_bsr_last_valid_v2_k";
+const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v2_ts";
+const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v2_source";
 let sessionLastValidBsr = null;
 let bsrManualOverride = false;
 
@@ -853,8 +857,12 @@ function bootstrapPersistentBsrPrice(){
   let ts=Number(safeStorageGet(BSR_CACHE_TS_KEY));
   let source=safeStorageGet(BSR_CACHE_SOURCE_KEY);
   if(!(Number.isFinite(p)&&p>0)){
-    sessionLastValidBsr=null;
-    return;
+    p=INITIAL_LAST_VALID_BSR_PRICE_K;
+    ts=Date.now();
+    source=INITIAL_LAST_VALID_BSR_LABEL;
+    safeStorageSet(BSR_CACHE_KEY,p.toFixed(2));
+    safeStorageSet(BSR_CACHE_TS_KEY,ts);
+    safeStorageSet(BSR_CACHE_SOURCE_KEY,source);
   }
   sessionLastValidBsr={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
 }
@@ -1018,7 +1026,7 @@ function calc(){
   const vpK=+$('vhmPrice').value||INITIAL_LAST_VALID_VHM_PRICE_K, vp=vpK*1000;
   const fpK=+$('fptPrice').value||INITIAL_LAST_VALID_FPT_PRICE_K, fp=fpK*1000;
   const gpK=+$('gasPrice').value||0, gp=gpK*1000;
-  const bpK=+$('bsrPrice').value||0, bsrp=bpK*1000;
+  const bpK=+$('bsrPrice').value||INITIAL_LAST_VALID_BSR_PRICE_K, bsrp=bpK*1000;
 
   // VHM: two future BUY lots.
   let extraVhmQty=0;
@@ -1120,7 +1128,7 @@ function calc(){
   const gasGrossCost=Math.max(0,preSellGasGrossCost-soldGasGrossCost);
   const gasBuyValue=gasGrossCost*(1+BUY_FEE);
 
-  // BSR: two future BUY lots, then two SELL lots. Core BSR starts at zero.
+  // BSR: two future BUY lots and two SELL lots on top of the confirmed core.
   let extraBsrQty=0;
   let extraBsrGrossCost=0;
   for(let i=1;i<=2;i++){
@@ -1172,11 +1180,12 @@ function calc(){
   lastComputedTotalGas=totalGasQty;
   lastComputedTotalBsr=totalBsrQty;
 
-  // Base positions move from the updated 27/11 anchors using MegaBot mark-to-liquidation assumptions.
+  // Base positions move from the updated anchors using MegaBot mark-to-liquidation assumptions.
   const basePrice=MODEL_ANCHOR_VHM_PRICE_K*1000;
   const baseMovePnl=BASE_VHM_QTY*(vp-basePrice)*MARK_TO_LIQUIDATION_FACTOR;
   const fptBasePrice=MODEL_ANCHOR_FPT_PRICE_K*1000;
   const fptMovePnl=BASE_FPT_QTY*(fp-fptBasePrice)*MARK_TO_LIQUIDATION_FACTOR;
+  const bsrMovePnl=BASE_BSR_QTY*(bsrp-MODEL_ANCHOR_BSR_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
 
   // New VHM buys: buy fee + one current-day financing charge + liquidation assumptions.
   const extraVhmBuyCost=extraVhmGrossCost*(1+BUY_FEE);
@@ -1206,8 +1215,8 @@ function calc(){
   const extraBsrSettlementInterest=extraBsrSellNet*DAILY_RATE*SETTLEMENT_DAYS;
   const extraBsrPnl=extraBsrSellNet-extraBsrBuyCost-extraBsrDayInterest-extraBsrSettlementInterest;
 
-  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
-  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
+  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
+  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
 
   const totalPnl=REALIZED_PNL+openPnl;
   const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
@@ -1637,7 +1646,7 @@ async function loadPrices(){
     }
   }
 
-  // BSR is a full fourth MegaBot symbol. With zero core holding it affects NAV only after a BSR BUY lot is entered.
+  // BSR is a full fourth MegaBot symbol with a confirmed core holding.
   let bsrOk=false;
   let bsrSource='';
   try{
@@ -1660,8 +1669,8 @@ async function loadPrices(){
       $('bsrLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
       $('bsrLive').className='live neutral';
     }else{
-      $('bsrPrice').value='';
-      $('bsrLive').textContent='NO LAST VALID PRICE · enter manual BSR price';
+      $('bsrPrice').value=INITIAL_LAST_VALID_BSR_PRICE_K.toFixed(2);
+      $('bsrLive').textContent='ANCHOR '+INITIAL_LAST_VALID_BSR_PRICE_K.toFixed(2)+' | NO LIVE PRICE · enter manual BSR price';
       $('bsrLive').className='live warning';
     }
   }
@@ -1739,7 +1748,7 @@ async function loadPrices(){
     +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Prepared for Monday 30/11/2026 from Friday close. Core: VHM 20,000 @63.840 anchored at 59.1; FPT 22,000 @52.425 anchored at 44.60; GAS and BSR core 0. Total MegaBot Purchase Value '+fmtMoneyFull(SNAPSHOT_TOTAL_BUY)+'; NAV1 '+fmtMoneyFull(NAV1)+'; three-day financing deduction (28, 29 and 30 November) '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'.';
+        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Intraday 30/11/2026 12:30: sold VHM 8,000; bought BSR 14,000. Three prior financing days already included; new BSR includes current-day financing. Core anchors: VHM 59.2, FPT 44.60 (prior close), BSR 24.10. Estimated NAV1 '+fmtMoneyFull(NAV1)+'; estimated anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Await official post-trade snapshot.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
