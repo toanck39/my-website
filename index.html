@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 30-11-2026 time 12-30</title>
+<title>Last updated: 01-12-2026 time 7-07</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,18 +233,18 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 30-11-2026 time 12-30</div>
+  <div id="versionLine">Last updated: 01-12-2026 time 7-07</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">VHM & FPT & GAS & BSR CORE / LIVE PRICE</div>
+        <div class="section">VHM & FPT & GAS & BSR & BVH CORE / LIVE PRICE</div>
         <div class="grid">
           <div class="box">
             <label>VHM core</label>
             <input id="baseVhmQty" type="number" value="12000" readonly>
-            <div class="unit">12,000 @ 63.840</div>
+            <div class="unit">12,000 @ 63.617</div>
           </div>
           <div class="box">
             <label>Current VHM price</label>
@@ -281,6 +281,16 @@ body.locked #pinGate{display:flex}
             <input id="bsrPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
             <div id="bsrLive" class="live">price not loaded</div>
           </div>
+          <div class="box">
+            <label>BVH core</label>
+            <input id="baseBvhQty" type="number" value="0" readonly>
+            <div class="unit">0 @ -</div>
+          </div>
+          <div class="box">
+            <label>Current BVH price</label>
+            <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="bvhLive" class="live">price not loaded</div>
+          </div>
         </div>
       </div>
 
@@ -303,7 +313,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">2,260,535,901</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">2,257,856,713</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -322,7 +332,7 @@ body.locked #pinGate{display:flex}
     <div class="indexBody">
       <div class="assetSummary">
         <div class="result"><div class="k">Total VHM</div><div id="totalVhmOut" class="v neutral">12,000</div></div>
-        <div class="result"><div class="k">VHM average cost</div><div id="avgVhmCostOut" class="v neutral">63.840</div></div>
+        <div class="result"><div class="k">VHM average cost</div><div id="avgVhmCostOut" class="v neutral">63.617</div></div>
         <div class="result"><div class="k">VHM current value</div><div id="vhmCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">VHM market P/L</div><div id="vhmMarketPnlOut" class="v">-</div></div>
       </div>
@@ -461,8 +471,44 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
+  <div class="indexSection" id="bvhIndexSection">
+    <div class="indexTitle">BVH INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total BVH</div><div id="totalBvhOut" class="v neutral">0</div></div>
+        <div class="result"><div class="k">BVH average cost</div><div id="avgBvhCostOut" class="v neutral">0.000</div></div>
+        <div class="result"><div class="k">BVH current value</div><div id="bvhCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">BVH market P/L</div><div id="bvhMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 BVH BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="bvhBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 BVH SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="bvhSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional BVH</div><div id="bvhBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional BVH at 20,25%</div><div id="bvhBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 20.5% collateral</div><div id="bvhBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 21% collateral</div><div id="bvhBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 22% collateral</div><div id="bvhBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 23% collateral</div><div id="bvhBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 24% collateral</div><div id="bvhBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 25% collateral</div><div id="bvhBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
   <div id="status" class="footer"></div>
-  <div id="source" class="footer">30/11/2026 12:30 intraday model update. Confirmed VHM sales: 5,000 @59.8; 1,000 @59.1; 2,000 @59.2. Confirmed BSR purchases: 6,500 @24.15 and 7,500 @24.10. Core VHM 12,000 @63.840 (anchor 59.2); FPT 22,000 @52.425 (last supplied anchor 44.60); GAS 0; BSR 14,000 @24.123 (anchor 24.10). Three financing days were already deducted on the prior purchase value; the new BSR purchase includes one current-day financing charge under the existing model. No additional whole-account interest deduction. NAV1/NAV2 are model estimates pending a new official MegaBot snapshot. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Prepared for Tuesday 01/12/2026 from the supplied official MegaBot snapshot. Core: VHM 12,000 @63.617 (anchor 58.2); FPT 22,000 @52.425 (anchor 46.30); BSR 14,000 @24.123 (anchor 23.80); GAS 0; BVH 0. Total MegaBot Purchase Value: 2,257,856,713. NAV1: 665,667,081. Reported NAV2: 430,159,740. One financing day at 0.045% on the full purchase value (1,016,035.52) deducted for 01/12/2026. Prepared NAV2: 429,143,704.48. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -565,23 +611,21 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 15000000; // historical withdrawal already reflected in the account base
 const NET_DEPOSIT_CAPITAL = 1309100456.518321; // retained only to preserve historical realized-P/L bookkeeping
 
-// Intraday model update 30/11/2026 12:30 from the official 27/11 closing snapshot.
-// The three-day financing deduction on the OLD purchase value is already included.
-// Confirmed VHM sells: 5000@59.8, 1000@59.1, 2000@59.2.
-// Confirmed BSR buys: 6500@24.15, 7500@24.10 (all eight fills aggregated).
-// NAV1 and NAV2 below are model estimates until the next official snapshot.
-const NAV1 = 676009852.949;
-const PRIOR_SNAPSHOT_TOTAL_BUY = 2433787173;
-const SNAPSHOT_TOTAL_BUY = 2260535901.264;
+// Official MegaBot snapshot supplied for the 01/12/2026 session.
+// Deduct one financing day at 0.045% on the full reported purchase value.
+// The new report replaces the prior intraday estimates.
+const NAV1 = 665667081;
+const PRIOR_SNAPSHOT_TOTAL_BUY = 2260535901.264;
+const SNAPSHOT_TOTAL_BUY = 2257856713;
 const BASE_VHM_QTY = 12000;
 const BASE_FPT_QTY = 22000;
 const BASE_GAS_QTY = 0;
 const BASE_BSR_QTY = 14000;
-// Prior prepared NAV2 406278614.31645 + VHM execution/remaining-price adjustment
-// 4883351.025 - new BSR mark-to-liquidation drag 2130192.564375.
-const PRE_INTEREST_NAV2 = 409031772.777075;
-const PRE_INTEREST_OPEN_PNL = PRE_INTEREST_NAV2 - NAV1;
-const PREPARED_INTEREST_DAYS = 0;
+const BASE_BVH_QTY = 0;
+// Exact reported NAV2 before the new financing deduction.
+const PRE_INTEREST_NAV2 = 430159740;
+const PRE_INTEREST_OPEN_PNL = -235507341;
+const PREPARED_INTEREST_DAYS = 1;
 const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
 const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
@@ -595,26 +639,30 @@ const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest 
 const SELL_NET_FACTOR = 1 - SELL_FEE;
 const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
 
-// Remaining gross cost after confirmed 30/11 sales and purchases.
-const BASE_VHM_GROSS_COST = 766075176;
+// Exact gross purchase values from the supplied official report.
+const BASE_VHM_GROSS_COST = 763400000;
 const BASE_FPT_GROSS_COST = 1153350000;
 const BASE_GAS_GROSS_COST = 0;
 const BASE_BSR_GROSS_COST = 337725000;
+const BASE_BVH_GROSS_COST = 0;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
 const BASE_FPT_BUY_PRICE_K = BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000; // displays 52.425
 
-// Intraday anchors: latest supplied VHM/BSR execution prices; FPT retains the 27/11 close; GAS has no holding.
-const MODEL_ANCHOR_VHM_PRICE_K = 59.2;
-const MODEL_ANCHOR_FPT_PRICE_K = 44.60;
-const MODEL_ANCHOR_BSR_PRICE_K = 24.10;
-const INITIAL_LAST_VALID_VHM_PRICE_K = 59.2;
-const INITIAL_LAST_VALID_LABEL = "30/11 last supplied VHM execution @59.2";
-const INITIAL_LAST_VALID_FPT_PRICE_K = 44.60;
-const INITIAL_LAST_VALID_FPT_LABEL = "Friday close 27/11/2026 @44.60";
+// Market anchors inferred from the supplied current values; GAS and BVH have no core holding.
+const MODEL_ANCHOR_VHM_PRICE_K = 58.2;
+const MODEL_ANCHOR_FPT_PRICE_K = 46.30;
+const MODEL_ANCHOR_BSR_PRICE_K = 23.80;
+const MODEL_ANCHOR_BVH_PRICE_K = 0;
+const INITIAL_LAST_VALID_VHM_PRICE_K = 58.2;
+const INITIAL_LAST_VALID_LABEL = "Supplied snapshot @58.2";
+const INITIAL_LAST_VALID_FPT_PRICE_K = 46.30;
+const INITIAL_LAST_VALID_FPT_LABEL = "Supplied snapshot @46.30";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
-const INITIAL_LAST_VALID_BSR_PRICE_K = 24.10;
+const INITIAL_LAST_VALID_BSR_PRICE_K = 23.80;
+const INITIAL_LAST_VALID_BVH_PRICE_K = 0;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BSR_LABEL = "30/11 last supplied BSR execution @24.10";
+const INITIAL_LAST_VALID_BSR_LABEL = "Supplied snapshot @23.80";
+const INITIAL_LAST_VALID_BVH_LABEL = "no BVH base position";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
 const DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * DAILY_RATE;
@@ -629,32 +677,34 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Confirmed intraday core 30/11: VHM 12,000, FPT 22,000, GAS 0, BSR 14,000.
+// Official core for 01/12: VHM 12,000, FPT 22,000, GAS 0, BSR 14,000, BVH 0.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
 const GAS_CONFIRMED_BUYS = [];
 const BSR_CONFIRMED_BUYS = [];
+const BVH_CONFIRMED_BUYS = [];
 let lastComputedTotalBuy = SNAPSHOT_TOTAL_BUY;
 let lastComputedTotalVhm = BASE_VHM_QTY;
 let lastComputedTotalFpt = BASE_FPT_QTY;
 let lastComputedTotalGas = BASE_GAS_QTY;
 let lastComputedTotalBsr = BASE_BSR_QTY;
+let lastComputedTotalBvh = BASE_BVH_QTY;
 
 // Persistent VHM last-valid-price memory for Android/desktop.
 // Priority on feed failure: explicit manual override -> persistent last valid price.
-// Latest supplied VHM execution at 59.2 bootstraps an empty cache;
+// Supplied VHM snapshot at 58.2 bootstraps an empty cache;
 // every successful LIVE quote permanently replaces it, including tomorrow's close.
-const VHM_CACHE_KEY = "megabot_vhm_last_valid_v32_k";
-const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v32_ts";
-const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v32_source";
+const VHM_CACHE_KEY = "megabot_vhm_last_valid_v33_k";
+const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v33_ts";
+const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v33_source";
 let sessionLastValidVhm = null;
 let vhmManualOverride = false;
 
 // Persistent FPT last-valid-price memory. FPT is now part of NAV, so a reliable fallback is required.
-const FPT_CACHE_KEY = "megabot_fpt_last_valid_v22_k";
-const FPT_CACHE_TS_KEY = "megabot_fpt_last_valid_v22_ts";
-const FPT_CACHE_SOURCE_KEY = "megabot_fpt_last_valid_v22_source";
+const FPT_CACHE_KEY = "megabot_fpt_last_valid_v23_k";
+const FPT_CACHE_TS_KEY = "megabot_fpt_last_valid_v23_ts";
+const FPT_CACHE_SOURCE_KEY = "megabot_fpt_last_valid_v23_source";
 let sessionLastValidFpt = null;
 let fptManualOverride = false;
 
@@ -666,11 +716,18 @@ let sessionLastValidGas = null;
 let gasManualOverride = false;
 
 // Persistent BSR last-valid-price memory. BSR now has a confirmed core holding.
-const BSR_CACHE_KEY = "megabot_bsr_last_valid_v2_k";
-const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v2_ts";
-const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v2_source";
+const BSR_CACHE_KEY = "megabot_bsr_last_valid_v3_k";
+const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v3_ts";
+const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v3_source";
 let sessionLastValidBsr = null;
 let bsrManualOverride = false;
+
+// Persistent BVH last-valid-price memory. BVH starts with no core holding.
+const BVH_CACHE_KEY = "megabot_bvh_last_valid_v1_k";
+const BVH_CACHE_TS_KEY = "megabot_bvh_last_valid_v1_ts";
+const BVH_CACHE_SOURCE_KEY = "megabot_bvh_last_valid_v1_source";
+let sessionLastValidBvh = null;
+let bvhManualOverride = false;
 
 const $ = id => document.getElementById(id);
 let loading=false;
@@ -904,6 +961,59 @@ function restoreLastGoodBsr(){
   return false;
 }
 
+function bootstrapPersistentBvhPrice(){
+  let p=Number(safeStorageGet(BVH_CACHE_KEY));
+  let ts=Number(safeStorageGet(BVH_CACHE_TS_KEY));
+  let source=safeStorageGet(BVH_CACHE_SOURCE_KEY);
+  if(!(Number.isFinite(p)&&p>0)){
+    p=INITIAL_LAST_VALID_BVH_PRICE_K;
+    if(!(p>0))return;
+    ts=Date.now();
+    source=INITIAL_LAST_VALID_BVH_LABEL;
+    safeStorageSet(BVH_CACHE_KEY,p.toFixed(2));
+    safeStorageSet(BVH_CACHE_TS_KEY,ts);
+    safeStorageSet(BVH_CACHE_SOURCE_KEY,source);
+  }
+  sessionLastValidBvh={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
+}
+function saveLastGoodBvh(priceK,source='live'){
+  const p=Number(priceK);
+  if(!Number.isFinite(p)||p<=0)return;
+  const ts=Date.now();
+  sessionLastValidBvh={price:p,ts,source};
+  safeStorageSet(BVH_CACHE_KEY,p.toFixed(2));
+  safeStorageSet(BVH_CACHE_TS_KEY,ts);
+  safeStorageSet(BVH_CACHE_SOURCE_KEY,source);
+}
+function getLastGoodBvh(){
+  const p=Number(safeStorageGet(BVH_CACHE_KEY));
+  const ts=Number(safeStorageGet(BVH_CACHE_TS_KEY));
+  const source=safeStorageGet(BVH_CACHE_SOURCE_KEY)||'last valid';
+  if(Number.isFinite(p)&&p>0){
+    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
+    sessionLastValidBvh={price:p,ts:validTs,source};
+    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
+  }
+  if(sessionLastValidBvh && Number.isFinite(sessionLastValidBvh.price) && sessionLastValidBvh.price>0){
+    return {...sessionLastValidBvh,age:Math.max(0,Date.now()-sessionLastValidBvh.ts)};
+  }
+  return null;
+}
+function restoreLastGoodBvh(){
+  bootstrapPersistentBvhPrice();
+  const cached=getLastGoodBvh();
+  if(cached){
+    $('bvhPrice').value=cached.price.toFixed(2);
+    $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+    $('bvhLive').className='live neutral';
+    return true;
+  }
+  $('bvhPrice').value='';
+  $('bvhLive').textContent='NO LAST VALID PRICE · waiting for live BVH';
+  $('bvhLive').className='live warning';
+  return false;
+}
+
 function applyTheme(theme){
   document.body.classList.toggle("dark", theme==="dark");
   $("themeBtn").textContent = theme==="dark" ? "☀ Light" : "☾ Dark";
@@ -929,16 +1039,20 @@ function makeRows(){
   const fptSellTb=$("fptSellRows");
   const gasBuyTb=$("gasBuyRows");
   const bsrBuyTb=$("bsrBuyRows");
+  const bvhBuyTb=$("bvhBuyRows");
   const gasSellTb=$("gasSellRows");
   const bsrSellTb=$("bsrSellRows");
+  const bvhSellTb=$("bvhSellRows");
   buyTb.innerHTML="";
   sellTb.innerHTML="";
   fptBuyTb.innerHTML="";
   fptSellTb.innerHTML="";
   gasBuyTb.innerHTML="";
   bsrBuyTb.innerHTML="";
+  bvhBuyTb.innerHTML="";
   gasSellTb.innerHTML="";
   bsrSellTb.innerHTML="";
+  bvhSellTb.innerHTML="";
 
   for(let i=1;i<=2;i++){
     const preset=VHM_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
@@ -1016,6 +1130,25 @@ function makeRows(){
     bsrSellTb.appendChild(tr);
   }
 
+  for(let i=1;i<=2;i++){
+    const preset=BVH_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td class="n">BVH BUY ${i}</td>
+      <td><input class="tradeQty buyQty" id="bvhBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
+      <td><input class="tradePrice buyPrice" id="bvhBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
+    bvhBuyTb.appendChild(tr);
+  }
+
+  for(let i=1;i<=2;i++){
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td class="n">BVH SELL ${i}</td>
+      <td><input class="tradeQty sellQty" id="bvhSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
+      <td><input class="tradePrice sellPrice" id="bvhSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
+    bvhSellTb.appendChild(tr);
+  }
+
   document.querySelectorAll(".tradeQty,.tradePrice").forEach(el=>{
     el.addEventListener("input",calc);
     el.addEventListener("focus",e=>e.target.select());
@@ -1027,6 +1160,7 @@ function calc(){
   const fpK=+$('fptPrice').value||INITIAL_LAST_VALID_FPT_PRICE_K, fp=fpK*1000;
   const gpK=+$('gasPrice').value||0, gp=gpK*1000;
   const bpK=+$('bsrPrice').value||INITIAL_LAST_VALID_BSR_PRICE_K, bsrp=bpK*1000;
+  const bvhpK=+$('bvhPrice').value||INITIAL_LAST_VALID_BVH_PRICE_K, bvhp=bvhpK*1000;
 
   // VHM: two future BUY lots.
   let extraVhmQty=0;
@@ -1160,25 +1294,61 @@ function calc(){
   const bsrGrossCost=Math.max(0,preSellBsrGrossCost-soldBsrGrossCost);
   const bsrBuyValue=bsrGrossCost*(1+BUY_FEE);
 
-  const totalBuy=vhmBuyValue+fptBuyValue+gasBuyValue+bsrBuyValue;
+  // BVH: two future BUY lots and two SELL lots on top of the confirmed core.
+  let extraBvhQty=0;
+  let extraBvhGrossCost=0;
+  for(let i=1;i<=2;i++){
+    const q=Math.max(0,+$('bvhBuyQty'+i).value||0);
+    const pK=Math.max(0,+$('bvhBuyPrice'+i).value||0);
+    extraBvhQty+=q;
+    extraBvhGrossCost+=q*pK*1000;
+  }
+  const preSellBvhQty=BASE_BVH_QTY+extraBvhQty;
+  const preSellBvhGrossCost=BASE_BVH_GROSS_COST+extraBvhGrossCost;
+  const preSellBvhAvgGrossCost=preSellBvhQty>0?preSellBvhGrossCost/preSellBvhQty:0;
+  let sellBvhQty=0;
+  let bvhSellExecutionAdjustment=0;
+  let remainingBvhSellCapacity=preSellBvhQty;
+  let requestedBvhSellQty=0;
+  for(let i=1;i<=2;i++){
+    const qRequested=Math.max(0,+$('bvhSellQty'+i).value||0);
+    const pK=Math.max(0,+$('bvhSellPrice'+i).value||0);
+    requestedBvhSellQty+=qRequested;
+    const q=Math.min(qRequested,remainingBvhSellCapacity);
+    remainingBvhSellCapacity-=q;
+    sellBvhQty+=q;
+    if(q>0 && pK>0){
+      bvhSellExecutionAdjustment+=q*((pK*1000)-bvhp)*MARK_TO_LIQUIDATION_FACTOR;
+    }
+  }
+  const soldBvhGrossCost=sellBvhQty*preSellBvhAvgGrossCost;
+  const totalBvhQty=Math.max(0,preSellBvhQty-sellBvhQty);
+  const bvhGrossCost=Math.max(0,preSellBvhGrossCost-soldBvhGrossCost);
+  const bvhBuyValue=bvhGrossCost*(1+BUY_FEE);
+
+  const totalBuy=vhmBuyValue+fptBuyValue+gasBuyValue+bsrBuyValue+bvhBuyValue;
   const vhmCurrentValue=totalVhmQty*vp;
   const fptCurrentValue=totalFptQty*fp;
   const gasCurrentValue=totalGasQty*gp;
   const bsrCurrentValue=totalBsrQty*bsrp;
-  const currentValue=vhmCurrentValue+fptCurrentValue+gasCurrentValue+bsrCurrentValue;
+  const bvhCurrentValue=totalBvhQty*bvhp;
+  const currentValue=vhmCurrentValue+fptCurrentValue+gasCurrentValue+bsrCurrentValue+bvhCurrentValue;
   const vhmMarketPnl=vhmCurrentValue-vhmGrossCost;
   const fptMarketPnl=fptCurrentValue-fptGrossCost;
   const gasMarketPnl=gasCurrentValue-gasGrossCost;
   const bsrMarketPnl=bsrCurrentValue-bsrGrossCost;
+  const bvhMarketPnl=bvhCurrentValue-bvhGrossCost;
   const avgVhmCost=totalVhmQty>0?vhmGrossCost/totalVhmQty:0;
   const avgFptCost=totalFptQty>0?fptGrossCost/totalFptQty:0;
   const avgGasCost=totalGasQty>0?gasGrossCost/totalGasQty:0;
   const avgBsrCost=totalBsrQty>0?bsrGrossCost/totalBsrQty:0;
+  const avgBvhCost=totalBvhQty>0?bvhGrossCost/totalBvhQty:0;
   lastComputedTotalBuy=totalBuy;
   lastComputedTotalVhm=totalVhmQty;
   lastComputedTotalFpt=totalFptQty;
   lastComputedTotalGas=totalGasQty;
   lastComputedTotalBsr=totalBsrQty;
+  lastComputedTotalBvh=totalBvhQty;
 
   // Base positions move from the updated anchors using MegaBot mark-to-liquidation assumptions.
   const basePrice=MODEL_ANCHOR_VHM_PRICE_K*1000;
@@ -1186,6 +1356,7 @@ function calc(){
   const fptBasePrice=MODEL_ANCHOR_FPT_PRICE_K*1000;
   const fptMovePnl=BASE_FPT_QTY*(fp-fptBasePrice)*MARK_TO_LIQUIDATION_FACTOR;
   const bsrMovePnl=BASE_BSR_QTY*(bsrp-MODEL_ANCHOR_BSR_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
+  const bvhMovePnl=BASE_BVH_QTY*(bvhp-MODEL_ANCHOR_BVH_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
 
   // New VHM buys: buy fee + one current-day financing charge + liquidation assumptions.
   const extraVhmBuyCost=extraVhmGrossCost*(1+BUY_FEE);
@@ -1215,8 +1386,15 @@ function calc(){
   const extraBsrSettlementInterest=extraBsrSellNet*DAILY_RATE*SETTLEMENT_DAYS;
   const extraBsrPnl=extraBsrSellNet-extraBsrBuyCost-extraBsrDayInterest-extraBsrSettlementInterest;
 
-  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
-  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment;
+  // New BVH buys use the same MegaBot fee/interest mechanics.
+  const extraBvhBuyCost=extraBvhGrossCost*(1+BUY_FEE);
+  const extraBvhSellNet=extraBvhQty*bvhp*SELL_NET_FACTOR;
+  const extraBvhDayInterest=extraBvhBuyCost*DAILY_RATE;
+  const extraBvhSettlementInterest=extraBvhSellNet*DAILY_RATE*SETTLEMENT_DAYS;
+  const extraBvhPnl=extraBvhSellNet-extraBvhBuyCost-extraBvhDayInterest-extraBvhSettlementInterest;
+
+  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment;
+  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment;
 
   const totalPnl=REALIZED_PNL+openPnl;
   const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
@@ -1305,6 +1483,26 @@ function calc(){
   const canBuyBsr24=maxBsrAtTarget(TARGET_RATIO_24);
   const canBuyBsr25=maxBsrAtTarget(TARGET_RATIO_25);
 
+  const costPerNewBvh=bvhp*(1+BUY_FEE);
+  const sellNetPerNewBvh=bvhp*SELL_NET_FACTOR;
+  const buyDayInterestPerBvh=costPerNewBvh*DAILY_RATE;
+  const settlementInterestPerBvh=sellNetPerNewBvh*DAILY_RATE*SETTLEMENT_DAYS;
+  const pnlPerNewBvh=sellNetPerNewBvh-costPerNewBvh-buyDayInterestPerBvh-settlementInterestPerBvh;
+  const immediateDragPerBvh=-pnlPerNewBvh;
+  function maxBvhAtTarget(target){
+    const denom=immediateDragPerBvh + target*costPerNewBvh;
+    const headroom=nav2 - target*totalBuy;
+    return (bvhp>0&&headroom>0&&denom>0)?Math.floor(headroom/denom):0;
+  }
+  const canBuyBvh=maxBvhAtTarget(REQUIRED_RATIO);
+  const canBuyBvh2025=maxBvhAtTarget(TARGET_RATIO_2025);
+  const canBuyBvh205=maxBvhAtTarget(TARGET_RATIO_205);
+  const canBuyBvh21=maxBvhAtTarget(TARGET_RATIO_21);
+  const canBuyBvh22=maxBvhAtTarget(TARGET_RATIO_22);
+  const canBuyBvh23=maxBvhAtTarget(TARGET_RATIO_23);
+  const canBuyBvh24=maxBvhAtTarget(TARGET_RATIO_24);
+  const canBuyBvh25=maxBvhAtTarget(TARGET_RATIO_25);
+
   $('totalVhmOut').textContent=fmtShares(totalVhmQty);
   $('avgVhmCostOut').textContent=fmtK(avgVhmCost);
   $('vhmCurrentValueOut').textContent=fmtMoneyFull(vhmCurrentValue);
@@ -1325,6 +1523,11 @@ function calc(){
   $('bsrCurrentValueOut').textContent=fmtMoneyFull(bsrCurrentValue);
   $('bsrMarketPnlOut').textContent=fmtMoneyFull(bsrMarketPnl);
   $('bsrMarketPnlOut').className='v '+(bsrMarketPnl>=0?'positive':'negative');
+  $('totalBvhOut').textContent=fmtShares(totalBvhQty);
+  $('avgBvhCostOut').textContent=fmtK(avgBvhCost);
+  $('bvhCurrentValueOut').textContent=fmtMoneyFull(bvhCurrentValue);
+  $('bvhMarketPnlOut').textContent=fmtMoneyFull(bvhMarketPnl);
+  $('bvhMarketPnlOut').className='v '+(bvhMarketPnl>=0?'positive':'negative');
   $('megaBotTotalBuyOut').textContent=fmtMoneyFull(totalBuy);
   $('currentValueOut').textContent=fmtMoneyFull(currentValue);
   $('nav2Out').textContent=fmtMoneyFull(nav2);
@@ -1379,6 +1582,14 @@ function calc(){
   $('bsrBuy23Out').textContent=fmtShares(canBuyBsr23);
   $('bsrBuy24Out').textContent=fmtShares(canBuyBsr24);
   $('bsrBuy25Out').textContent=fmtShares(canBuyBsr25);
+  $('bvhBuyOut').textContent=fmtShares(canBuyBvh);
+  $('bvhBuy2025Out').textContent=fmtShares(canBuyBvh2025);
+  $('bvhBuy205Out').textContent=fmtShares(canBuyBvh205);
+  $('bvhBuy21Out').textContent=fmtShares(canBuyBvh21);
+  $('bvhBuy22Out').textContent=fmtShares(canBuyBvh22);
+  $('bvhBuy23Out').textContent=fmtShares(canBuyBvh23);
+  $('bvhBuy24Out').textContent=fmtShares(canBuyBvh24);
+  $('bvhBuy25Out').textContent=fmtShares(canBuyBvh25);
 
   $('ratioOut').className='v '+(ratio>=REQUIRED_RATIO?'positive':'negative');
   $('bpOut').className='v '+(buyingPower>=0?'positive':'negative');
@@ -1394,7 +1605,10 @@ function calc(){
     ['gasBuy24Out',canBuyGas24],['gasBuy25Out',canBuyGas25],
     ['bsrBuyOut',canBuyBsr],['bsrBuy2025Out',canBuyBsr2025],['bsrBuy205Out',canBuyBsr205],
     ['bsrBuy21Out',canBuyBsr21],['bsrBuy22Out',canBuyBsr22],['bsrBuy23Out',canBuyBsr23],
-    ['bsrBuy24Out',canBuyBsr24],['bsrBuy25Out',canBuyBsr25]
+    ['bsrBuy24Out',canBuyBsr24],['bsrBuy25Out',canBuyBsr25],
+    ['bvhBuyOut',canBuyBvh],['bvhBuy2025Out',canBuyBvh2025],['bvhBuy205Out',canBuyBvh205],
+    ['bvhBuy21Out',canBuyBvh21],['bvhBuy22Out',canBuyBvh22],['bvhBuy23Out',canBuyBvh23],
+    ['bvhBuy24Out',canBuyBvh24],['bvhBuy25Out',canBuyBvh25]
   ].forEach(([id,val])=>$(id).className='v '+(val>0?'positive':'negative'));
 
   const warnings=[];
@@ -1403,14 +1617,16 @@ function calc(){
   if(requestedGasSellQty>preSellGasQty) warnings.push('GAS sell quantity capped at '+fmtShares(preSellGasQty)+'.');
   if(requestedBsrSellQty>preSellBsrQty) warnings.push('BSR sell quantity capped at '+fmtShares(preSellBsrQty)+'.');
   if(extraBsrQty>0 && bsrp<=0) warnings.push('BSR price unavailable: enter a current BSR price before using the trade simulation.');
+  if(requestedBvhSellQty>preSellBvhQty) warnings.push('BVH sell quantity capped at '+fmtShares(preSellBvhQty)+'.');
+  if(extraBvhQty>0 && bvhp<=0) warnings.push('BVH price unavailable: enter a current BVH price before using the trade simulation.');
   const warningText=warnings.length?' '+warnings.join(' '):'';
 
   if(ratio<REQUIRED_RATIO){
     const shortfall=REQUIRED_RATIO*totalBuy-nav2;
     $('status').innerHTML='Approximately <b>'+fmtMoney(shortfall)+'</b> is needed to restore the collateral ratio to 20%.'+warningText;
   }else{
-    $('status').innerHTML='Max additional at 20%: VHM <b>'+fmtShares(canBuyVhm)+'</b> | FPT <b>'+fmtShares(canBuyFpt)+'</b> | GAS <b>'+fmtShares(canBuyGas)+'</b> | BSR <b>'+fmtShares(canBuyBsr)+'</b>. '
-      +'At 20,25%: VHM <b>'+fmtShares(canBuyVhm2025)+'</b> | FPT <b>'+fmtShares(canBuyFpt2025)+'</b> | GAS <b>'+fmtShares(canBuyGas2025)+'</b> | BSR <b>'+fmtShares(canBuyBsr2025)+'</b>.'+warningText;
+    $('status').innerHTML='Max additional at 20%: VHM <b>'+fmtShares(canBuyVhm)+'</b> | FPT <b>'+fmtShares(canBuyFpt)+'</b> | GAS <b>'+fmtShares(canBuyGas)+'</b> | BSR <b>'+fmtShares(canBuyBsr)+'</b> | BVH <b>'+fmtShares(canBuyBvh)+'</b>. '
+      +'At 20,25%: VHM <b>'+fmtShares(canBuyVhm2025)+'</b> | FPT <b>'+fmtShares(canBuyFpt2025)+'</b> | GAS <b>'+fmtShares(canBuyGas2025)+'</b> | BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | BVH <b>'+fmtShares(canBuyBvh2025)+'</b>.'+warningText;
   }
 }
 
@@ -1675,6 +1891,35 @@ async function loadPrices(){
     }
   }
 
+  // BVH is a full fifth MegaBot symbol with no initial core holding.
+  let bvhOk=false;
+  let bvhSource='';
+  try{
+    const x=await getPrice('BVH');
+    $('bvhPrice').value=x.price.toFixed(2);
+    saveLastGoodBvh(x.price,'LIVE '+x.source);
+    bvhManualOverride=false;
+    $('bvhLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
+    $('bvhLive').className='live positive';
+    bvhSource=x.source;
+    bvhOk=true;
+  }catch(e){
+    const cached=getLastGoodBvh();
+    const current=Number($('bvhPrice').value);
+    if(bvhManualOverride && Number.isFinite(current) && current>0){
+      $('bvhLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
+      $('bvhLive').className='live warning';
+    }else if(cached){
+      $('bvhPrice').value=cached.price.toFixed(2);
+      $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('bvhLive').className='live neutral';
+    }else{
+      $('bvhPrice').value='';
+      $('bvhLive').textContent='NO LAST VALID PRICE · enter manual BVH price';
+      $('bvhLive').className='live warning';
+    }
+  }
+
   // VIC is completely independent: reference-only, quantity = 0, excluded from calc()/NAV.
   let vicOk=false;
   let vicSource='';
@@ -1705,8 +1950,8 @@ async function loadPrices(){
     $('vnindexLive').className='live warning';
   }
 
-  // VHM, FPT, GAS and BSR affect NAV. VIC/VNINDEX remain reference-only.
-  $('errorBanner').style.display=(vhmOk&&fptOk&&gasOk&&(bsrOk||lastComputedTotalBsr===0))?'none':'block';
+  // VHM, FPT, GAS, BSR and BVH affect NAV. VIC/VNINDEX remain reference-only.
+  $('errorBanner').style.display=(vhmOk&&fptOk&&gasOk&&(bsrOk||lastComputedTotalBsr===0)&&(bvhOk||lastComputedTotalBvh===0))?'none':'block';
   calc();
 
   const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -1742,13 +1987,21 @@ async function loadPrices(){
       : (bsrCachedNow
         ? 'BSR LAST VALID '+$('bsrPrice').value+' ('+bsrCachedNow.source+', '+formatCacheAge(bsrCachedNow.age)+')'
         : 'BSR awaiting live/manual price'));
+  const bvhCachedNow=getLastGoodBvh();
+  const bvhText=bvhOk
+    ? 'BVH LIVE '+bvhSource+' '+$('bvhPrice').value
+    : (bvhManualOverride
+      ? 'BVH MANUAL '+$('bvhPrice').value
+      : (bvhCachedNow
+        ? 'BVH LAST VALID '+$('bvhPrice').value+' ('+bvhCachedNow.source+', '+formatCacheAge(bvhCachedNow.age)+')'
+        : 'BVH awaiting live/manual price'));
   const vicText=vicOk ? 'VIC '+vicSource+' '+$('vicPrice').value : 'VIC reference unavailable';
   const vnindexText=vnindexOk ? 'VNINDEX '+vnindexSource+' '+$('vnindexPrice').value : 'VNINDEX reference unavailable';
-  $('source').textContent='Checked '+t+' | '+vhmText+' | '+fptText+' | '+gasText+' | '+bsrText+' | '+vicText+' | '+vnindexText
-    +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)
+  $('source').textContent='Checked '+t+' | '+vhmText+' | '+fptText+' | '+gasText+' | '+bsrText+' | '+bvhText+' | '+vicText+' | '+vnindexText
+    +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Intraday 30/11/2026 12:30: sold VHM 8,000; bought BSR 14,000. Three prior financing days already included; new BSR includes current-day financing. Core anchors: VHM 59.2, FPT 44.60 (prior close), BSR 24.10. Estimated NAV1 '+fmtMoneyFull(NAV1)+'; estimated anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Await official post-trade snapshot.';
+        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Prepared for 01/12/2026 from supplied official MegaBot snapshot. Core anchors: VHM 58.2, FPT 46.30, BSR 23.80; GAS and BVH core 0. NAV1 '+fmtMoneyFull(NAV1)+'; one financing day deducted '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
@@ -1760,6 +2013,7 @@ restoreLastGoodVhm();
 restoreLastGoodFpt();
 restoreLastGoodGas();
 restoreLastGoodBsr();
+restoreLastGoodBvh();
 $('vhmPrice').addEventListener("input",()=>{
   vhmManualOverride=true;
   $('vhmLive').textContent='MANUAL '+$('vhmPrice').value;
@@ -1788,6 +2042,13 @@ $('bsrPrice').addEventListener("input",()=>{
   calc();
 });
 $('bsrPrice').addEventListener("focus",e=>e.target.select());
+$('bvhPrice').addEventListener("input",()=>{
+  bvhManualOverride=true;
+  $('bvhLive').textContent='MANUAL '+$('bvhPrice').value;
+  $('bvhLive').className='live neutral';
+  calc();
+});
+$('bvhPrice').addEventListener("focus",e=>e.target.select());
 $('vicPrice').addEventListener("focus",e=>e.target.select());
 $('vicPrice').addEventListener("input",()=>{ $('vicLive').textContent='manual reference'; $('vicLive').className='live neutral'; });
 $('vnindexPrice').addEventListener("focus",e=>e.target.select());
