@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 02-12-2026 time 16-10</title>
+<title>Last updated: 02-12-2026 time 17-55</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,13 +233,13 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 02-12-2026 time 16-10</div>
+  <div id="versionLine">Last updated: 02-12-2026 time 17-55</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">VHM & FPT & GAS & BSR & BVH CORE / LIVE PRICE</div>
+        <div class="section">VHM & BVH & BSR & FPT & GAS CORE / LIVE PRICE</div>
         <div class="grid">
           <div class="box">
             <label>VHM core</label>
@@ -250,6 +250,26 @@ body.locked #pinGate{display:flex}
             <label>Current VHM price</label>
             <input id="vhmPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
             <div id="vhmLive" class="live">price not loaded</div>
+          </div>
+          <div class="box">
+            <label>BVH core</label>
+            <input id="baseBvhQty" type="number" value="10000" readonly>
+            <div class="unit">10,000 @ 57.683</div>
+          </div>
+          <div class="box">
+            <label>Current BVH price</label>
+            <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="bvhLive" class="live">price not loaded</div>
+          </div>
+          <div class="box">
+            <label>BSR core</label>
+            <input id="baseBsrQty" type="number" value="14000" readonly>
+            <div class="unit">14,000 @ 24.123</div>
+          </div>
+          <div class="box">
+            <label>Current BSR price</label>
+            <input id="bsrPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="bsrLive" class="live">price not loaded</div>
           </div>
           <div class="box">
             <label>FPT core</label>
@@ -270,26 +290,6 @@ body.locked #pinGate{display:flex}
             <label>Current GAS price</label>
             <input id="gasPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
             <div id="gasLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>BSR core</label>
-            <input id="baseBsrQty" type="number" value="14000" readonly>
-            <div class="unit">14,000 @ 24.123</div>
-          </div>
-          <div class="box">
-            <label>Current BSR price</label>
-            <input id="bsrPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="bsrLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>BVH core</label>
-            <input id="baseBvhQty" type="number" value="10000" readonly>
-            <div class="unit">10,000 @ 57.683</div>
-          </div>
-          <div class="box">
-            <label>Current BVH price</label>
-            <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="bvhLive" class="live">price not loaded</div>
           </div>
         </div>
       </div>
@@ -321,7 +321,7 @@ body.locked #pinGate{display:flex}
         <div class="result"><div class="k">Open P/L</div><div id="openPnlOut" class="v stressLow">-</div></div>
         <div class="result"><div class="k">Total account P/L</div><div id="totalPnlOut" class="v stressLow">-</div></div>
         <div class="result" id="collateralCashCard"><div class="k">Collateral to add / available to withdraw</div><div id="collateralCashOut" class="v">-</div></div>
-        <div class="result"><div class="k">Buying power</div><div id="bpOut" class="v">-</div></div>
+        <div class="result"><div class="k">Buying power (VND)</div><div id="bpOut" class="v">-</div></div>
         <div class="result"><div class="k">Daily financing interest 0.045%</div><div id="dailyInterestOut" class="v warning">-</div></div>
       </div>
     </div>
@@ -351,7 +351,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional VHM</div><div id="vhmBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional VHM (20%) <span id="vhmMaxQuote"></span></div><div id="vhmBuyOut" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max additional VHM at 20,25%</div><div id="vhmBuy2025Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max VHM at 20.5% collateral</div><div id="vhmBuy205Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max VHM at 21% collateral</div><div id="vhmBuy21Out" class="v">-</div></div>
@@ -359,6 +359,78 @@ body.locked #pinGate{display:flex}
         <div class="result maxAssetCard"><div class="k">Max VHM at 23% collateral</div><div id="vhmBuy23Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max VHM at 24% collateral</div><div id="vhmBuy24Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max VHM at 25% collateral</div><div id="vhmBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="indexSection" id="bvhIndexSection">
+    <div class="indexTitle">BVH INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total BVH</div><div id="totalBvhOut" class="v neutral">10,000</div></div>
+        <div class="result"><div class="k">BVH average cost</div><div id="avgBvhCostOut" class="v neutral">57.683</div></div>
+        <div class="result"><div class="k">BVH current value</div><div id="bvhCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">BVH market P/L</div><div id="bvhMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 BVH BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="bvhBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 BVH SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="bvhSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional BVH (20%) <span id="bvhMaxQuote"></span></div><div id="bvhBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional BVH at 20,25%</div><div id="bvhBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 20.5% collateral</div><div id="bvhBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 21% collateral</div><div id="bvhBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 22% collateral</div><div id="bvhBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 23% collateral</div><div id="bvhBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 24% collateral</div><div id="bvhBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BVH at 25% collateral</div><div id="bvhBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="indexSection" id="bsrIndexSection">
+    <div class="indexTitle">BSR INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">14,000</div></div>
+        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">24.123</div></div>
+        <div class="result"><div class="k">BSR current value</div><div id="bsrCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">BSR market P/L</div><div id="bsrMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 BSR BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="bsrBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 BSR SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="bsrSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional BSR (20%) <span id="bsrMaxQuote"></span></div><div id="bsrBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional BSR at 20,25%</div><div id="bsrBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 20.5% collateral</div><div id="bsrBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 21% collateral</div><div id="bsrBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 22% collateral</div><div id="bsrBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 23% collateral</div><div id="bsrBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 24% collateral</div><div id="bsrBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max BSR at 25% collateral</div><div id="bsrBuy25Out" class="v">-</div></div>
       </div>
     </div>
   </div>
@@ -387,7 +459,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional FPT</div><div id="fptBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional FPT (20%) <span id="fptMaxQuote"></span></div><div id="fptBuyOut" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max additional FPT at 20,25%</div><div id="fptBuy2025Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max FPT at 20.5% collateral</div><div id="fptBuy205Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max FPT at 21% collateral</div><div id="fptBuy21Out" class="v">-</div></div>
@@ -423,7 +495,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional GAS</div><div id="gasBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional GAS (20%) <span id="gasMaxQuote"></span></div><div id="gasBuyOut" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max additional GAS at 20,25%</div><div id="gasBuy2025Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max GAS at 20.5% collateral</div><div id="gasBuy205Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max GAS at 21% collateral</div><div id="gasBuy21Out" class="v">-</div></div>
@@ -435,79 +507,8 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
-  <div class="indexSection" id="bsrIndexSection">
-    <div class="indexTitle">BSR INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">14,000</div></div>
-        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">24.123</div></div>
-        <div class="result"><div class="k">BSR current value</div><div id="bsrCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">BSR market P/L</div><div id="bsrMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 BSR BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="bsrBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 BSR SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="bsrSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional BSR</div><div id="bsrBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional BSR at 20,25%</div><div id="bsrBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 20.5% collateral</div><div id="bsrBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 21% collateral</div><div id="bsrBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 22% collateral</div><div id="bsrBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 23% collateral</div><div id="bsrBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 24% collateral</div><div id="bsrBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BSR at 25% collateral</div><div id="bsrBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="indexSection" id="bvhIndexSection">
-    <div class="indexTitle">BVH INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total BVH</div><div id="totalBvhOut" class="v neutral">10,000</div></div>
-        <div class="result"><div class="k">BVH average cost</div><div id="avgBvhCostOut" class="v neutral">57.683</div></div>
-        <div class="result"><div class="k">BVH current value</div><div id="bvhCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">BVH market P/L</div><div id="bvhMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 BVH BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="bvhBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 BVH SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="bvhSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional BVH</div><div id="bvhBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional BVH at 20,25%</div><div id="bvhBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 20.5% collateral</div><div id="bvhBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 21% collateral</div><div id="bvhBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 22% collateral</div><div id="bvhBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 23% collateral</div><div id="bvhBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 24% collateral</div><div id="bvhBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 25% collateral</div><div id="bvhBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
   <div id="status" class="footer"></div>
+  <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
   <div id="source" class="footer">Prepared for Thursday 03/12/2026 from official 02/12 closing snapshot. Core: VHM 5,000 @62.900 (anchor 59.0); FPT 0; BSR 14,000 @24.123 (anchor 23.45); BVH 10,000 @57.683 (anchor 57.10); GAS 0. Purchase value 1,230,898,583; NAV1 253,236,693; closing NAV2 208,581,786; open P/L -44,654,906. One financing day at 0.045% deducted for 03/12. Reported NAV1 plus open P/L differs from reported NAV2 by 1 VND; both reported values retained. Historical net deposit capital unchanged. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
@@ -1155,18 +1156,37 @@ function makeRows(){
 }
 
 function calc(){
-  const vpK=+$('vhmPrice').value||INITIAL_LAST_VALID_VHM_PRICE_K, vp=vpK*1000;
-  const fpK=+$('fptPrice').value||INITIAL_LAST_VALID_FPT_PRICE_K, fp=fpK*1000;
-  const gpK=+$('gasPrice').value||0, gp=gpK*1000;
-  const bpK=+$('bsrPrice').value||INITIAL_LAST_VALID_BSR_PRICE_K, bsrp=bpK*1000;
-  const bvhpK=+$('bvhPrice').value||INITIAL_LAST_VALID_BVH_PRICE_K, bvhp=bvhpK*1000;
+  const tradeWarnings=[];
+  function currentPriceK(id,fallback=0){
+    const n=Number($(id).value);
+    return Number.isFinite(n)&&n>0?n:fallback;
+  }
+  function readTrade(symbol,side,i,marketPrice){
+    const prefix=symbol.toLowerCase()+(side==='BUY'?'Buy':'Sell');
+    const q=Number($(prefix+'Qty'+i).value);
+    const pK=Number($(prefix+'Price'+i).value);
+    if(q===0)return {q:0,pK:0};
+    if(!Number.isFinite(q)||q<0||!Number.isInteger(q)||!Number.isFinite(pK)||pK<=0){
+      tradeWarnings.push(symbol+' '+side+' '+i+': enter a valid quantity and execution price (k VND); order ignored.');
+      return {q:0,pK:0};
+    }
+    if(!(Number.isFinite(marketPrice)&&marketPrice>0)){
+      tradeWarnings.push(symbol+' '+side+' '+i+': enter a valid current price first; order ignored.');
+      return {q:0,pK:0};
+    }
+    return {q,pK};
+  }
+  const vpK=currentPriceK('vhmPrice',INITIAL_LAST_VALID_VHM_PRICE_K), vp=vpK*1000;
+  const fpK=currentPriceK('fptPrice',INITIAL_LAST_VALID_FPT_PRICE_K), fp=fpK*1000;
+  const gpK=currentPriceK('gasPrice',0), gp=gpK*1000;
+  const bpK=currentPriceK('bsrPrice',INITIAL_LAST_VALID_BSR_PRICE_K), bsrp=bpK*1000;
+  const bvhpK=currentPriceK('bvhPrice',INITIAL_LAST_VALID_BVH_PRICE_K), bvhp=bvhpK*1000;
 
   // VHM: two future BUY lots.
   let extraVhmQty=0;
   let extraVhmGrossCost=0;
   for(let i=1;i<=2;i++){
-    const q=Math.max(0,+$('vhmBuyQty'+i).value||0);
-    const pK=Math.max(0,+$('vhmBuyPrice'+i).value||0);
+    const {q,pK}=readTrade('VHM','BUY',i,vp);
     extraVhmQty+=q;
     extraVhmGrossCost+=q*pK*1000;
   }
@@ -1180,8 +1200,7 @@ function calc(){
   let remainingVhmSellCapacity=preSellVhmQty;
   let requestedVhmSellQty=0;
   for(let i=1;i<=2;i++){
-    const qRequested=Math.max(0,+$('vhmSellQty'+i).value||0);
-    const pK=Math.max(0,+$('vhmSellPrice'+i).value||0);
+    const {q:qRequested,pK}=readTrade('VHM','SELL',i,vp);
     requestedVhmSellQty+=qRequested;
     const q=Math.min(qRequested,remainingVhmSellCapacity);
     remainingVhmSellCapacity-=q;
@@ -1199,8 +1218,7 @@ function calc(){
   let extraFptQty=0;
   let extraFptGrossCost=0;
   for(let i=1;i<=2;i++){
-    const q=Math.max(0,+$('fptBuyQty'+i).value||0);
-    const pK=Math.max(0,+$('fptBuyPrice'+i).value||0);
+    const {q,pK}=readTrade('FPT','BUY',i,fp);
     extraFptQty+=q;
     extraFptGrossCost+=q*pK*1000;
   }
@@ -1214,8 +1232,7 @@ function calc(){
   let remainingFptSellCapacity=preSellFptQty;
   let requestedFptSellQty=0;
   for(let i=1;i<=2;i++){
-    const qRequested=Math.max(0,+$('fptSellQty'+i).value||0);
-    const pK=Math.max(0,+$('fptSellPrice'+i).value||0);
+    const {q:qRequested,pK}=readTrade('FPT','SELL',i,fp);
     requestedFptSellQty+=qRequested;
     const q=Math.min(qRequested,remainingFptSellCapacity);
     remainingFptSellCapacity-=q;
@@ -1233,8 +1250,7 @@ function calc(){
   let extraGasQty=0;
   let extraGasGrossCost=0;
   for(let i=1;i<=2;i++){
-    const q=Math.max(0,+$('gasBuyQty'+i).value||0);
-    const pK=Math.max(0,+$('gasBuyPrice'+i).value||0);
+    const {q,pK}=readTrade('GAS','BUY',i,gp);
     extraGasQty+=q;
     extraGasGrossCost+=q*pK*1000;
   }
@@ -1246,8 +1262,7 @@ function calc(){
   let remainingGasSellCapacity=preSellGasQty;
   let requestedGasSellQty=0;
   for(let i=1;i<=2;i++){
-    const qRequested=Math.max(0,+$('gasSellQty'+i).value||0);
-    const pK=Math.max(0,+$('gasSellPrice'+i).value||0);
+    const {q:qRequested,pK}=readTrade('GAS','SELL',i,gp);
     requestedGasSellQty+=qRequested;
     const q=Math.min(qRequested,remainingGasSellCapacity);
     remainingGasSellCapacity-=q;
@@ -1265,8 +1280,7 @@ function calc(){
   let extraBsrQty=0;
   let extraBsrGrossCost=0;
   for(let i=1;i<=2;i++){
-    const q=Math.max(0,+$('bsrBuyQty'+i).value||0);
-    const pK=Math.max(0,+$('bsrBuyPrice'+i).value||0);
+    const {q,pK}=readTrade('BSR','BUY',i,bsrp);
     extraBsrQty+=q;
     extraBsrGrossCost+=q*pK*1000;
   }
@@ -1278,8 +1292,7 @@ function calc(){
   let remainingBsrSellCapacity=preSellBsrQty;
   let requestedBsrSellQty=0;
   for(let i=1;i<=2;i++){
-    const qRequested=Math.max(0,+$('bsrSellQty'+i).value||0);
-    const pK=Math.max(0,+$('bsrSellPrice'+i).value||0);
+    const {q:qRequested,pK}=readTrade('BSR','SELL',i,bsrp);
     requestedBsrSellQty+=qRequested;
     const q=Math.min(qRequested,remainingBsrSellCapacity);
     remainingBsrSellCapacity-=q;
@@ -1297,8 +1310,7 @@ function calc(){
   let extraBvhQty=0;
   let extraBvhGrossCost=0;
   for(let i=1;i<=2;i++){
-    const q=Math.max(0,+$('bvhBuyQty'+i).value||0);
-    const pK=Math.max(0,+$('bvhBuyPrice'+i).value||0);
+    const {q,pK}=readTrade('BVH','BUY',i,bvhp);
     extraBvhQty+=q;
     extraBvhGrossCost+=q*pK*1000;
   }
@@ -1310,8 +1322,7 @@ function calc(){
   let remainingBvhSellCapacity=preSellBvhQty;
   let requestedBvhSellQty=0;
   for(let i=1;i<=2;i++){
-    const qRequested=Math.max(0,+$('bvhSellQty'+i).value||0);
-    const pK=Math.max(0,+$('bvhSellPrice'+i).value||0);
+    const {q:qRequested,pK}=readTrade('BVH','SELL',i,bvhp);
     requestedBvhSellQty+=qRequested;
     const q=Math.min(qRequested,remainingBvhSellCapacity);
     remainingBvhSellCapacity-=q;
@@ -1402,105 +1413,66 @@ function calc(){
   const collateralCashHeadroom=nav2-REQUIRED_RATIO*totalBuy;
   const collateralCashAmount=Math.abs(collateralCashHeadroom);
 
-  const costPerNewVhm=vp*(1+BUY_FEE);
-  const sellNetPerNewVhm=vp*SELL_NET_FACTOR;
-  const buyDayInterestPerShare=costPerNewVhm*DAILY_RATE;
-  const settlementInterestPerShare=sellNetPerNewVhm*DAILY_RATE*SETTLEMENT_DAYS;
-  const pnlPerNewShare=sellNetPerNewVhm-costPerNewVhm-buyDayInterestPerShare-settlementInterestPerShare;
-  const immediateDragPerShare=-pnlPerNewShare;
-  function maxVhmAtTarget(target){
-    const denom=immediateDragPerShare + target*costPerNewVhm;
-    const headroom=nav2 - target*totalBuy;
-    return (headroom>0&&denom>0)?Math.floor(headroom/denom):0;
+  // Maximum additional shares are bounded by the collateral headroom after valid simulated orders.
+  // For a purchase at the current quote, the same per-share NAV drag as the BUY calculation applies.
+  // At 20%, headroom equals Buying Power / 5; proceeds are not added to NAV a second time.
+  function maxAdditionalAtTarget(price,target){
+    if(!Number.isFinite(price)||price<=0||!Number.isFinite(nav2)||!Number.isFinite(totalBuy)||target<=0)return 0;
+    const cost=price*(1+BUY_FEE);
+    const liquidation=price*MARK_TO_LIQUIDATION_FACTOR;
+    const drag=cost*(1+DAILY_RATE)-liquidation;
+    const headroom=nav2-target*totalBuy;
+    const denominator=target*cost+drag;
+    if(headroom<=0||denominator<=0)return 0;
+    const ratioLimit=Math.floor(headroom/denominator);
+    // Independent financing ceiling: no new gross purchase can exceed current buying power.
+    const powerLimit=Math.floor(Math.max(0,buyingPower)/cost);
+    return Math.max(0,Math.min(ratioLimit,powerLimit));
   }
-  const canBuyVhm=maxVhmAtTarget(REQUIRED_RATIO);
-  const canBuyVhm2025=maxVhmAtTarget(TARGET_RATIO_2025);
-  const canBuyVhm205=maxVhmAtTarget(TARGET_RATIO_205);
-  const canBuyVhm21=maxVhmAtTarget(TARGET_RATIO_21);
-  const canBuyVhm22=maxVhmAtTarget(TARGET_RATIO_22);
-  const canBuyVhm23=maxVhmAtTarget(TARGET_RATIO_23);
-  const canBuyVhm24=maxVhmAtTarget(TARGET_RATIO_24);
-  const canBuyVhm25=maxVhmAtTarget(TARGET_RATIO_25);
+  const canBuyVhm=maxAdditionalAtTarget(vp,REQUIRED_RATIO);
+  const canBuyVhm2025=maxAdditionalAtTarget(vp,TARGET_RATIO_2025);
+  const canBuyVhm205=maxAdditionalAtTarget(vp,TARGET_RATIO_205);
+  const canBuyVhm21=maxAdditionalAtTarget(vp,TARGET_RATIO_21);
+  const canBuyVhm22=maxAdditionalAtTarget(vp,TARGET_RATIO_22);
+  const canBuyVhm23=maxAdditionalAtTarget(vp,TARGET_RATIO_23);
+  const canBuyVhm24=maxAdditionalAtTarget(vp,TARGET_RATIO_24);
+  const canBuyVhm25=maxAdditionalAtTarget(vp,TARGET_RATIO_25);
 
-  const costPerNewFpt=fp*(1+BUY_FEE);
-  const sellNetPerNewFpt=fp*SELL_NET_FACTOR;
-  const buyDayInterestPerFpt=costPerNewFpt*DAILY_RATE;
-  const settlementInterestPerFpt=sellNetPerNewFpt*DAILY_RATE*SETTLEMENT_DAYS;
-  const pnlPerNewFpt=sellNetPerNewFpt-costPerNewFpt-buyDayInterestPerFpt-settlementInterestPerFpt;
-  const immediateDragPerFpt=-pnlPerNewFpt;
-  function maxFptAtTarget(target){
-    const denom=immediateDragPerFpt + target*costPerNewFpt;
-    const headroom=nav2 - target*totalBuy;
-    return (headroom>0&&denom>0)?Math.floor(headroom/denom):0;
-  }
-  const canBuyFpt=maxFptAtTarget(REQUIRED_RATIO);
-  const canBuyFpt2025=maxFptAtTarget(TARGET_RATIO_2025);
-  const canBuyFpt205=maxFptAtTarget(TARGET_RATIO_205);
-  const canBuyFpt21=maxFptAtTarget(TARGET_RATIO_21);
-  const canBuyFpt22=maxFptAtTarget(TARGET_RATIO_22);
-  const canBuyFpt23=maxFptAtTarget(TARGET_RATIO_23);
-  const canBuyFpt24=maxFptAtTarget(TARGET_RATIO_24);
-  const canBuyFpt25=maxFptAtTarget(TARGET_RATIO_25);
+  const canBuyFpt=maxAdditionalAtTarget(fp,REQUIRED_RATIO);
+  const canBuyFpt2025=maxAdditionalAtTarget(fp,TARGET_RATIO_2025);
+  const canBuyFpt205=maxAdditionalAtTarget(fp,TARGET_RATIO_205);
+  const canBuyFpt21=maxAdditionalAtTarget(fp,TARGET_RATIO_21);
+  const canBuyFpt22=maxAdditionalAtTarget(fp,TARGET_RATIO_22);
+  const canBuyFpt23=maxAdditionalAtTarget(fp,TARGET_RATIO_23);
+  const canBuyFpt24=maxAdditionalAtTarget(fp,TARGET_RATIO_24);
+  const canBuyFpt25=maxAdditionalAtTarget(fp,TARGET_RATIO_25);
 
-  const costPerNewGas=gp*(1+BUY_FEE);
-  const sellNetPerNewGas=gp*SELL_NET_FACTOR;
-  const buyDayInterestPerGas=costPerNewGas*DAILY_RATE;
-  const settlementInterestPerGas=sellNetPerNewGas*DAILY_RATE*SETTLEMENT_DAYS;
-  const pnlPerNewGas=sellNetPerNewGas-costPerNewGas-buyDayInterestPerGas-settlementInterestPerGas;
-  const immediateDragPerGas=-pnlPerNewGas;
-  function maxGasAtTarget(target){
-    const denom=immediateDragPerGas + target*costPerNewGas;
-    const headroom=nav2 - target*totalBuy;
-    return (gp>0&&headroom>0&&denom>0)?Math.floor(headroom/denom):0;
-  }
-  const canBuyGas=maxGasAtTarget(REQUIRED_RATIO);
-  const canBuyGas2025=maxGasAtTarget(TARGET_RATIO_2025);
-  const canBuyGas205=maxGasAtTarget(TARGET_RATIO_205);
-  const canBuyGas21=maxGasAtTarget(TARGET_RATIO_21);
-  const canBuyGas22=maxGasAtTarget(TARGET_RATIO_22);
-  const canBuyGas23=maxGasAtTarget(TARGET_RATIO_23);
-  const canBuyGas24=maxGasAtTarget(TARGET_RATIO_24);
-  const canBuyGas25=maxGasAtTarget(TARGET_RATIO_25);
+  const canBuyGas=maxAdditionalAtTarget(gp,REQUIRED_RATIO);
+  const canBuyGas2025=maxAdditionalAtTarget(gp,TARGET_RATIO_2025);
+  const canBuyGas205=maxAdditionalAtTarget(gp,TARGET_RATIO_205);
+  const canBuyGas21=maxAdditionalAtTarget(gp,TARGET_RATIO_21);
+  const canBuyGas22=maxAdditionalAtTarget(gp,TARGET_RATIO_22);
+  const canBuyGas23=maxAdditionalAtTarget(gp,TARGET_RATIO_23);
+  const canBuyGas24=maxAdditionalAtTarget(gp,TARGET_RATIO_24);
+  const canBuyGas25=maxAdditionalAtTarget(gp,TARGET_RATIO_25);
 
-  const costPerNewBsr=bsrp*(1+BUY_FEE);
-  const sellNetPerNewBsr=bsrp*SELL_NET_FACTOR;
-  const buyDayInterestPerBsr=costPerNewBsr*DAILY_RATE;
-  const settlementInterestPerBsr=sellNetPerNewBsr*DAILY_RATE*SETTLEMENT_DAYS;
-  const pnlPerNewBsr=sellNetPerNewBsr-costPerNewBsr-buyDayInterestPerBsr-settlementInterestPerBsr;
-  const immediateDragPerBsr=-pnlPerNewBsr;
-  function maxBsrAtTarget(target){
-    const denom=immediateDragPerBsr + target*costPerNewBsr;
-    const headroom=nav2 - target*totalBuy;
-    return (bsrp>0&&headroom>0&&denom>0)?Math.floor(headroom/denom):0;
-  }
-  const canBuyBsr=maxBsrAtTarget(REQUIRED_RATIO);
-  const canBuyBsr2025=maxBsrAtTarget(TARGET_RATIO_2025);
-  const canBuyBsr205=maxBsrAtTarget(TARGET_RATIO_205);
-  const canBuyBsr21=maxBsrAtTarget(TARGET_RATIO_21);
-  const canBuyBsr22=maxBsrAtTarget(TARGET_RATIO_22);
-  const canBuyBsr23=maxBsrAtTarget(TARGET_RATIO_23);
-  const canBuyBsr24=maxBsrAtTarget(TARGET_RATIO_24);
-  const canBuyBsr25=maxBsrAtTarget(TARGET_RATIO_25);
+  const canBuyBsr=maxAdditionalAtTarget(bsrp,REQUIRED_RATIO);
+  const canBuyBsr2025=maxAdditionalAtTarget(bsrp,TARGET_RATIO_2025);
+  const canBuyBsr205=maxAdditionalAtTarget(bsrp,TARGET_RATIO_205);
+  const canBuyBsr21=maxAdditionalAtTarget(bsrp,TARGET_RATIO_21);
+  const canBuyBsr22=maxAdditionalAtTarget(bsrp,TARGET_RATIO_22);
+  const canBuyBsr23=maxAdditionalAtTarget(bsrp,TARGET_RATIO_23);
+  const canBuyBsr24=maxAdditionalAtTarget(bsrp,TARGET_RATIO_24);
+  const canBuyBsr25=maxAdditionalAtTarget(bsrp,TARGET_RATIO_25);
 
-  const costPerNewBvh=bvhp*(1+BUY_FEE);
-  const sellNetPerNewBvh=bvhp*SELL_NET_FACTOR;
-  const buyDayInterestPerBvh=costPerNewBvh*DAILY_RATE;
-  const settlementInterestPerBvh=sellNetPerNewBvh*DAILY_RATE*SETTLEMENT_DAYS;
-  const pnlPerNewBvh=sellNetPerNewBvh-costPerNewBvh-buyDayInterestPerBvh-settlementInterestPerBvh;
-  const immediateDragPerBvh=-pnlPerNewBvh;
-  function maxBvhAtTarget(target){
-    const denom=immediateDragPerBvh + target*costPerNewBvh;
-    const headroom=nav2 - target*totalBuy;
-    return (bvhp>0&&headroom>0&&denom>0)?Math.floor(headroom/denom):0;
-  }
-  const canBuyBvh=maxBvhAtTarget(REQUIRED_RATIO);
-  const canBuyBvh2025=maxBvhAtTarget(TARGET_RATIO_2025);
-  const canBuyBvh205=maxBvhAtTarget(TARGET_RATIO_205);
-  const canBuyBvh21=maxBvhAtTarget(TARGET_RATIO_21);
-  const canBuyBvh22=maxBvhAtTarget(TARGET_RATIO_22);
-  const canBuyBvh23=maxBvhAtTarget(TARGET_RATIO_23);
-  const canBuyBvh24=maxBvhAtTarget(TARGET_RATIO_24);
-  const canBuyBvh25=maxBvhAtTarget(TARGET_RATIO_25);
+  const canBuyBvh=maxAdditionalAtTarget(bvhp,REQUIRED_RATIO);
+  const canBuyBvh2025=maxAdditionalAtTarget(bvhp,TARGET_RATIO_2025);
+  const canBuyBvh205=maxAdditionalAtTarget(bvhp,TARGET_RATIO_205);
+  const canBuyBvh21=maxAdditionalAtTarget(bvhp,TARGET_RATIO_21);
+  const canBuyBvh22=maxAdditionalAtTarget(bvhp,TARGET_RATIO_22);
+  const canBuyBvh23=maxAdditionalAtTarget(bvhp,TARGET_RATIO_23);
+  const canBuyBvh24=maxAdditionalAtTarget(bvhp,TARGET_RATIO_24);
+  const canBuyBvh25=maxAdditionalAtTarget(bvhp,TARGET_RATIO_25);
 
   $('totalVhmOut').textContent=fmtShares(totalVhmQty);
   $('avgVhmCostOut').textContent=fmtK(avgVhmCost);
@@ -1546,9 +1518,10 @@ function calc(){
     $('collateralCashOut').textContent='0';
     $('collateralCashOut').className='v neutral';
   }
-  $('bpOut').textContent=fmtMoney(buyingPower);
+  $('bpOut').textContent=fmtMoneyFull(buyingPower);
   $('dailyInterestOut').textContent=fmtMoneyFull(totalBuy*DAILY_RATE);
   $('vhmBuyOut').textContent=fmtShares(canBuyVhm);
+  $('vhmMaxQuote').textContent=vp>0?'@ '+(vp/1000).toFixed(2)+'k':'(no price)';
   $('vhmBuy2025Out').textContent=fmtShares(canBuyVhm2025);
   $('vhmBuy205Out').textContent=fmtShares(canBuyVhm205);
   $('vhmBuy21Out').textContent=fmtShares(canBuyVhm21);
@@ -1557,6 +1530,7 @@ function calc(){
   $('vhmBuy24Out').textContent=fmtShares(canBuyVhm24);
   $('vhmBuy25Out').textContent=fmtShares(canBuyVhm25);
   $('fptBuyOut').textContent=fmtShares(canBuyFpt);
+  $('fptMaxQuote').textContent=fp>0?'@ '+(fp/1000).toFixed(2)+'k':'(no price)';
   $('fptBuy2025Out').textContent=fmtShares(canBuyFpt2025);
   $('fptBuy205Out').textContent=fmtShares(canBuyFpt205);
   $('fptBuy21Out').textContent=fmtShares(canBuyFpt21);
@@ -1565,6 +1539,7 @@ function calc(){
   $('fptBuy24Out').textContent=fmtShares(canBuyFpt24);
   $('fptBuy25Out').textContent=fmtShares(canBuyFpt25);
   $('gasBuyOut').textContent=fmtShares(canBuyGas);
+  $('gasMaxQuote').textContent=gp>0?'@ '+(gp/1000).toFixed(2)+'k':'(no price)';
   $('gasBuy2025Out').textContent=fmtShares(canBuyGas2025);
   $('gasBuy205Out').textContent=fmtShares(canBuyGas205);
   $('gasBuy21Out').textContent=fmtShares(canBuyGas21);
@@ -1574,6 +1549,7 @@ function calc(){
   $('gasBuy25Out').textContent=fmtShares(canBuyGas25);
 
   $('bsrBuyOut').textContent=fmtShares(canBuyBsr);
+  $('bsrMaxQuote').textContent=bsrp>0?'@ '+(bsrp/1000).toFixed(2)+'k':'(no price)';
   $('bsrBuy2025Out').textContent=fmtShares(canBuyBsr2025);
   $('bsrBuy205Out').textContent=fmtShares(canBuyBsr205);
   $('bsrBuy21Out').textContent=fmtShares(canBuyBsr21);
@@ -1582,6 +1558,7 @@ function calc(){
   $('bsrBuy24Out').textContent=fmtShares(canBuyBsr24);
   $('bsrBuy25Out').textContent=fmtShares(canBuyBsr25);
   $('bvhBuyOut').textContent=fmtShares(canBuyBvh);
+  $('bvhMaxQuote').textContent=bvhp>0?'@ '+(bvhp/1000).toFixed(2)+'k':'(no price)';
   $('bvhBuy2025Out').textContent=fmtShares(canBuyBvh2025);
   $('bvhBuy205Out').textContent=fmtShares(canBuyBvh205);
   $('bvhBuy21Out').textContent=fmtShares(canBuyBvh21);
@@ -1610,7 +1587,7 @@ function calc(){
     ['bvhBuy24Out',canBuyBvh24],['bvhBuy25Out',canBuyBvh25]
   ].forEach(([id,val])=>$(id).className='v '+(val>0?'positive':'negative'));
 
-  const warnings=[];
+  const warnings=[...tradeWarnings];
   if(requestedVhmSellQty>preSellVhmQty) warnings.push('VHM sell quantity capped at '+fmtShares(preSellVhmQty)+'.');
   if(requestedFptSellQty>preSellFptQty) warnings.push('FPT sell quantity capped at '+fmtShares(preSellFptQty)+'.');
   if(requestedGasSellQty>preSellGasQty) warnings.push('GAS sell quantity capped at '+fmtShares(preSellGasQty)+'.');
