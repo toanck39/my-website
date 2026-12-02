@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 01-12-2026 time 16-00</title>
+<title>Last updated: 02-12-2026 time 13-42</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 01-12-2026 time 16-00</div>
+  <div id="versionLine">Last updated: 02-12-2026 time 13-42</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -253,8 +253,8 @@ body.locked #pinGate{display:flex}
           </div>
           <div class="box">
             <label>FPT core</label>
-            <input id="baseFptQty" type="number" value="22000" readonly>
-            <div class="unit">22,000 @ 52.425</div>
+            <input id="baseFptQty" type="number" value="0" readonly>
+            <div class="unit">0 @ -</div>
           </div>
           <div class="box">
             <label>Current FPT price</label>
@@ -313,7 +313,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">2,118,047,313</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">962,967,288</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -367,8 +367,8 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">FPT INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">22,000</div></div>
-        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">52.425</div></div>
+        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">0</div></div>
+        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">0.000</div></div>
         <div class="result"><div class="k">FPT current value</div><div id="fptCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">FPT market P/L</div><div id="fptMarketPnlOut" class="v">-</div></div>
       </div>
@@ -508,7 +508,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="status" class="footer"></div>
-  <div id="source" class="footer">Official MegaBot closing snapshot 01/12/2026 15:58. Core: VHM 8,000 @63.275 (anchor 59.0); FPT 22,000 @52.425 (anchor 45.60); BSR 14,000 @24.123 (anchor 23.50); BVH 2,000 @58.800 (anchor 57.70); GAS 0. Purchase value 2,118,047,313; NAV1 635,416,954; NAV2 411,971,133; open P/L -223,445,821. Prepared for 02/12/2026: one financing day of 953,121.29085 deducted; prepared NAV2 411,018,011.70915; prepared open P/L -224,398,942.29085. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Official MegaBot intraday snapshot 02/12/2026 13:42 after full FPT exit. Core: VHM 8,000 @63.275; FPT 0; BSR 14,000 @24.123; BVH 2,000 @58.800; GAS 0. Purchase value 962,967,288; NAV1 270,905,909; NAV2 218,940,999; open P/L -51,964,910. No additional financing day deducted. Snapshot quotes not supplied: provisional anchors VHM 59.0, BSR 23.50, BVH 57.70 from 01/12; live NAV2 estimates may differ until actual snapshot quotes are provided. Historical net deposit capital unchanged pending cash-flow confirmation. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -611,20 +611,20 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 15000000; // historical withdrawal already reflected in the account base
 const NET_DEPOSIT_CAPITAL = 1309100456.518321; // retained only to preserve historical realized-P/L bookkeeping
 
-// Official MegaBot closing snapshot supplied 01/12/2026 15:58.
-// Prepared for Wednesday 02/12/2026: deduct one financing day at 0.045% of the full purchase value.
-const NAV1 = 635416954;
-const PRIOR_SNAPSHOT_TOTAL_BUY = 2120183845.833333333;
-const SNAPSHOT_TOTAL_BUY = 2118047313;
+// Official MegaBot intraday snapshot supplied 02/12/2026 13:42 after full FPT exit.
+// Morning financing was already deducted in the prior prepared version; no extra day deducted.
+const NAV1 = 270905909;
+const PRIOR_SNAPSHOT_TOTAL_BUY = 2118047313;
+const SNAPSHOT_TOTAL_BUY = 962967288;
 const BASE_VHM_QTY = 8000;
-const BASE_FPT_QTY = 22000;
+const BASE_FPT_QTY = 0;
 const BASE_GAS_QTY = 0;
 const BASE_BSR_QTY = 14000;
 const BASE_BVH_QTY = 2000;
-// Official closing NAV2 and open P/L, with financing already reflected.
-const PRE_INTEREST_NAV2 = 411971133;
-const PRE_INTEREST_OPEN_PNL = -223445821;
-const PREPARED_INTEREST_DAYS = 1;
+// Official intraday NAV2 and open P/L, with no extra financing deduction.
+const PRE_INTEREST_NAV2 = 218940999;
+const PRE_INTEREST_OPEN_PNL = -51964910;
+const PREPARED_INTEREST_DAYS = 0;
 const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
 const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
@@ -638,30 +638,31 @@ const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest 
 const SELL_NET_FACTOR = 1 - SELL_FEE;
 const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
 
-// Exact gross purchase values from the official closing report.
+// Remaining gross purchase values from 01/12; their sum including buy fee matches the new official purchase value to rounding.
 const BASE_VHM_GROSS_COST = 506200000;
-const BASE_FPT_GROSS_COST = 1153350000;
+const BASE_FPT_GROSS_COST = 0;
 const BASE_GAS_GROSS_COST = 0;
 const BASE_BSR_GROSS_COST = 337725000;
 const BASE_BVH_GROSS_COST = 117600000;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
-const BASE_FPT_BUY_PRICE_K = BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000; // displays 52.425
+const BASE_FPT_BUY_PRICE_K = BASE_FPT_QTY > 0 ? BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000 : 0; // no FPT core
 
-// Closing market anchors from the official 01/12 report. GAS has no core holding.
+// Provisional prior closing anchors: the 02/12 report does not include per-symbol prices.
+// Official NAV2 is exact at these provisional anchors; live estimates may differ until actual snapshot quotes are supplied.
 const MODEL_ANCHOR_VHM_PRICE_K = 59.0;
 const MODEL_ANCHOR_FPT_PRICE_K = 45.60;
 const MODEL_ANCHOR_BSR_PRICE_K = 23.50;
 const MODEL_ANCHOR_BVH_PRICE_K = 57.70;
 const INITIAL_LAST_VALID_VHM_PRICE_K = 59.0;
-const INITIAL_LAST_VALID_LABEL = "01/12 closing snapshot @59.0";
+const INITIAL_LAST_VALID_LABEL = "01/12 close (provisional anchor) @59.0";
 const INITIAL_LAST_VALID_FPT_PRICE_K = 45.60;
-const INITIAL_LAST_VALID_FPT_LABEL = "01/12 closing snapshot @45.60";
+const INITIAL_LAST_VALID_FPT_LABEL = "01/12 close (provisional anchor) @45.60";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
 const INITIAL_LAST_VALID_BSR_PRICE_K = 23.50;
 const INITIAL_LAST_VALID_BVH_PRICE_K = 57.70;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BSR_LABEL = "01/12 closing snapshot @23.50";
-const INITIAL_LAST_VALID_BVH_LABEL = "01/12 closing snapshot @57.70";
+const INITIAL_LAST_VALID_BSR_LABEL = "01/12 close (provisional anchor) @23.50";
+const INITIAL_LAST_VALID_BVH_LABEL = "01/12 close (provisional anchor) @57.70";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
 const DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * DAILY_RATE;
@@ -676,7 +677,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Closing core for 01/12: VHM 8,000, FPT 22,000, GAS 0, BSR 14,000, BVH 2,000.
+// Intraday core for 02/12: VHM 8,000, FPT 0, GAS 0, BSR 14,000, BVH 2,000.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
@@ -700,7 +701,7 @@ const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v36_source";
 let sessionLastValidVhm = null;
 let vhmManualOverride = false;
 
-// Persistent FPT last-valid-price memory. FPT is now part of NAV, so a reliable fallback is required.
+// Persistent FPT last-valid-price memory for future trades; no FPT core remains.
 const FPT_CACHE_KEY = "megabot_fpt_last_valid_v25_k";
 const FPT_CACHE_TS_KEY = "megabot_fpt_last_valid_v25_ts";
 const FPT_CACHE_SOURCE_KEY = "megabot_fpt_last_valid_v25_source";
@@ -2000,7 +2001,7 @@ async function loadPrices(){
     +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official closing snapshot 01/12/2026 15:58. Core anchors: VHM 59.0, FPT 45.60, BSR 23.50, BVH 57.70; GAS core 0. NAV1 '+fmtMoneyFull(NAV1)+'; prepared for 02/12/2026 with one financing day deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'.';
+        +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official 02/12/2026 13:42 snapshot after full FPT exit; no extra financing day deducted. Provisional prior-close anchors: VHM 59.0, BSR 23.50, BVH 57.70 (new snapshot quotes not supplied; live NAV2 may differ). NAV1 '+fmtMoneyFull(NAV1)+'; official anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Historical net deposit capital unchanged pending cash-flow confirmation.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
