@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 02-12-2026 time 17-55</title>
+<title>Last updated: 03-12-2026 time 13-18</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 02-12-2026 time 17-55</div>
+  <div id="versionLine">Last updated: 03-12-2026 time 13-18</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -312,6 +312,15 @@ body.locked #pinGate{display:flex}
         </div>
       </div>
 
+      <div class="panel">
+        <div class="section">COLLATERAL TOP-UP SIMULATION</div>
+        <div class="box">
+          <label for="collateralTopUp">Nạp thêm tiền cọc / Additional collateral (VND)</label>
+          <input id="collateralTopUp" type="number" value="0" min="0" step="1" inputmode="numeric" placeholder="0">
+          <div id="collateralTopUpPreview" class="unit">0 VND | Buying power increase: 0 VND</div>
+          <div class="unit">Simulation only. Enter 0 to reset. Does not change purchase value, P/L or daily interest.</div>
+        </div>
+      </div>
       <div class="generalResults">
         <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">1,230,898,583</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
@@ -1157,6 +1166,11 @@ function makeRows(){
 
 function calc(){
   const tradeWarnings=[];
+  // Hypothetical cash contribution: never income and never a change to financing principal.
+  const rawTopUp=Number($('collateralTopUp').value);
+  const collateralTopUp=Number.isSafeInteger(rawTopUp)&&rawTopUp>=0?rawTopUp:0;
+  if(rawTopUp!==collateralTopUp)tradeWarnings.push('Collateral top-up: enter a non-negative whole VND amount; invalid amount ignored.');
+  $('collateralTopUpPreview').textContent=fmtMoneyFull(collateralTopUp)+' VND | Buying power increase: +'+fmtMoneyFull(collateralTopUp/REQUIRED_RATIO)+' VND';
   function currentPriceK(id,fallback=0){
     const n=Number($(id).value);
     return Number.isFinite(n)&&n>0?n:fallback;
@@ -1404,10 +1418,10 @@ function calc(){
   const extraBvhPnl=extraBvhSellNet-extraBvhBuyCost-extraBvhDayInterest-extraBvhSettlementInterest;
 
   const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment;
-  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment;
+  const nav2=collateralTopUp+SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment;
 
   const totalPnl=REALIZED_PNL+openPnl;
-  const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
+  const netWorth=NET_DEPOSIT_CAPITAL+collateralTopUp+totalPnl;
   const ratio=totalBuy>0?nav2/totalBuy:0;
   const buyingPower=5*nav2-totalBuy;
   const collateralCashHeadroom=nav2-REQUIRED_RATIO*totalBuy;
@@ -1985,6 +1999,8 @@ async function loadPrices(){
 }
 
 makeRows();
+$('collateralTopUp').addEventListener("input",calc);
+$('collateralTopUp').addEventListener("focus",e=>e.target.select());
 restoreLastGoodVhm();
 restoreLastGoodFpt();
 restoreLastGoodGas();
