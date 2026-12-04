@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 04-12-2026 time 15-12</title>
+<title>Last updated: 04-12-2026 time 15-40</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 04-12-2026 time 15-12</div>
+  <div id="versionLine">Last updated: 04-12-2026 time 15-40</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -244,7 +244,7 @@ body.locked #pinGate{display:flex}
           <div class="box">
             <label>BSR core</label>
             <input id="baseBsrQty" type="number" value="19000" readonly>
-            <div class="unit">19,000 @ 23.715</div>
+            <div class="unit">19,000 @ 23.703</div>
           </div>
           <div class="box">
             <label>Current BSR price</label>
@@ -322,7 +322,7 @@ body.locked #pinGate{display:flex}
         </div>
       </div>
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">451,258,016</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">451,030,533</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -341,7 +341,7 @@ body.locked #pinGate{display:flex}
     <div class="indexBody">
       <div class="assetSummary">
         <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">19,000</div></div>
-        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">23.715</div></div>
+        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">23.703</div></div>
         <div class="result"><div class="k">BSR current value</div><div id="bsrCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">BSR market P/L</div><div id="bsrMarketPnlOut" class="v">-</div></div>
       </div>
@@ -518,7 +518,7 @@ body.locked #pinGate{display:flex}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">Intraday model 04/12/2026 15:12 after confirmed VHM exit (3,000 @55.4) and BSR purchases (2,000 @23.05; 5,000 @23.25; 2,000 @23.50). Core: BSR 19,000 @23.715 (anchor 23.50); VHM 0 (fallback 55.4); BVH 0; FPT 0; GAS 0. Purchase value 451,258,016; estimated NAV1 111,689,414; model NAV2 102,111,456. Prior 90,000,000 VND withdrawal retained. Original morning financing charge 496398.23235 VND retained once; additional BSR lot same-day financing 94348.811250000 VND included once. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Official 04/12/2026 close; prepared for Monday 07/12/2026. BSR 19,000 @23.703, anchor 23.50; other cores zero. Purchase value 451,030,533; NAV1 106,376,954; NAV2 before interest 99,691,686. Three financing days at 0.045% deducted. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -621,21 +621,20 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 105000000; // tracked withdrawals, including 90,000,000 VND on 04/12/2026; already reflected in account base
 const NET_DEPOSIT_CAPITAL = 1219100456.518321; // historical net contributions less the confirmed 90,000,000 VND withdrawal; withdrawal is not a loss
 
-// Intraday model 04/12/2026 15:12: sold all 3,000 VHM @55.4; bought BSR 2,000 @23.05, 5,000 @23.25, 2,000 @23.50; prior BVH exit and BSR sales retained.
-// Confirmed additional withdrawal of 90,000,000 VND at 13:50; reduce NAV1, NAV2 and net contributions equally.
-// Keep the original morning financing deduction on the prior purchase value; no extra financing day.
-const NAV1 = 111689413.596428571429;
-const PRIOR_SNAPSHOT_TOTAL_BUY = 1103107183;
-const SNAPSHOT_TOTAL_BUY = 451258016.0714285714287145;
+// Official 04/12 close snapshot; prepared for Monday 07/12 with three financing days.
+// Prior capital withdrawal retained in net contributions.
+const NAV1 = 106376954;
+const PRIOR_SNAPSHOT_TOTAL_BUY = 451030533;
+const SNAPSHOT_TOTAL_BUY = 451030533;
 const BASE_VHM_QTY = 0;
 const BASE_FPT_QTY = 0;
 const BASE_GAS_QTY = 0;
 const BASE_BSR_QTY = 19000;
 const BASE_BVH_QTY = 0;
-// Trade- and withdrawal-adjusted model values before the already-accounted morning interest. Open P/L is unchanged by withdrawal.
-const PRE_INTEREST_NAV2 = 102607854.538750000;
-const PRE_INTEREST_OPEN_PNL = -9081559.057678571429;
-const PREPARED_INTEREST_DAYS = 1;
+// Official closing values before the next three financing days.
+const PRE_INTEREST_NAV2 = 99691686;
+const PRE_INTEREST_OPEN_PNL = -6685268;
+const PREPARED_INTEREST_DAYS = 3;
 const PREPARED_DAILY_INTEREST = PRIOR_SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
 const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
@@ -649,29 +648,29 @@ const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest 
 const SELL_NET_FACTOR = 1 - SELL_FEE;
 const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
 
-// Remaining gross purchase values after confirmed sales and BSR purchases using weighted-average cost.
+// Official remaining gross purchase values.
 const BASE_VHM_GROSS_COST = 0;
 const BASE_FPT_GROSS_COST = 0;
 const BASE_GAS_GROSS_COST = 0;
-const BASE_BSR_GROSS_COST = 450582142.857142857143;
+const BASE_BSR_GROSS_COST = 450355000;
 const BASE_BVH_GROSS_COST = 0;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
 const BASE_FPT_BUY_PRICE_K = BASE_FPT_QTY > 0 ? BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000 : 0; // no FPT core
 
-// Latest confirmed execution anchors for BSR and VHM; BVH remains at its exit price.
-const MODEL_ANCHOR_VHM_PRICE_K = 55.4;
+// Official closing price anchors.
+const MODEL_ANCHOR_VHM_PRICE_K = 55.0;
 const MODEL_ANCHOR_FPT_PRICE_K = 45.60;
 const MODEL_ANCHOR_BSR_PRICE_K = 23.5;
 const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
-const INITIAL_LAST_VALID_VHM_PRICE_K = 55.4;
-const INITIAL_LAST_VALID_LABEL = "04/12 confirmed VHM exit @55.4 (no VHM core)";
+const INITIAL_LAST_VALID_VHM_PRICE_K = 55.0;
+const INITIAL_LAST_VALID_LABEL = "04/12 close @55.0 (no VHM core)";
 const INITIAL_LAST_VALID_FPT_PRICE_K = 45.60;
 const INITIAL_LAST_VALID_FPT_LABEL = "01/12 close fallback @45.60 (no FPT core)";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
 const INITIAL_LAST_VALID_BSR_PRICE_K = 23.5;
 const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BSR_LABEL = "04/12 latest confirmed BSR purchase @23.50";
+const INITIAL_LAST_VALID_BSR_LABEL = "04/12 close @23.50";
 const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH core)";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
@@ -687,7 +686,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Intraday core for 04/12: BSR 19,000; VHM, FPT, GAS and BVH 0.
+// Prepared core for 07/12: BSR 19,000; VHM, FPT, GAS and BVH 0.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
@@ -705,9 +704,9 @@ let lastComputedTotalBvh = BASE_BVH_QTY;
 // Priority on feed failure: explicit manual override -> persistent last valid price.
 // Confirmed VHM exit anchor at 55.4 bootstraps an empty cache;
 // every successful LIVE quote permanently replaces it, including tomorrow's close.
-const VHM_CACHE_KEY = "megabot_vhm_last_valid_v39_k";
-const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v39_ts";
-const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v39_source";
+const VHM_CACHE_KEY = "megabot_vhm_last_valid_v40_k";
+const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v40_ts";
+const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v40_source";
 let sessionLastValidVhm = null;
 let vhmManualOverride = false;
 
@@ -726,16 +725,16 @@ let sessionLastValidGas = null;
 let gasManualOverride = false;
 
 // Persistent BSR last-valid-price memory. BSR now has a confirmed core holding.
-const BSR_CACHE_KEY = "megabot_bsr_last_valid_v9_k";
-const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v9_ts";
-const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v9_source";
+const BSR_CACHE_KEY = "megabot_bsr_last_valid_v10_k";
+const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v10_ts";
+const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v10_source";
 let sessionLastValidBsr = null;
 let bsrManualOverride = false;
 
 // Persistent BVH last-valid-price memory. BVH has no core holding; quote retained for future trades.
-const BVH_CACHE_KEY = "megabot_bvh_last_valid_v8_k";
-const BVH_CACHE_TS_KEY = "megabot_bvh_last_valid_v8_ts";
-const BVH_CACHE_SOURCE_KEY = "megabot_bvh_last_valid_v8_source";
+const BVH_CACHE_KEY = "megabot_bvh_last_valid_v9_k";
+const BVH_CACHE_TS_KEY = "megabot_bvh_last_valid_v9_ts";
+const BVH_CACHE_SOURCE_KEY = "megabot_bvh_last_valid_v9_source";
 let sessionLastValidBvh = null;
 let bvhManualOverride = false;
 
@@ -1992,7 +1991,7 @@ async function loadPrices(){
     +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Intraday estimated 04/12/2026 15:12 after full VHM exit and 9,000 BSR purchased: BSR 23.50, VHM fallback 55.4, BVH fallback 57.20 (zero core). Model NAV1 '+fmtMoneyFull(NAV1)+'; original morning financing charge retained once: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior 90,000,000 VND capital withdrawal retained; new BSR same-day financing included once.';
+    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official 04/12 close, prepared for 07/12: BSR 23.50; VHM fallback 55.0; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; three financing days deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
