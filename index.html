@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 05-12-2026 time 16-38</title>
+<title>Last updated: 06-12-2026 time 17-41</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 05-12-2026 time 16-38</div>
+  <div id="versionLine">Last updated: 06-12-2026 time 17-41</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -274,42 +274,6 @@ body.locked #pinGate{display:flex}
         </div>
       </div>
 
-      <div class="panel">
-        <div class="section">MARKET REFERENCES</div>
-        <div class="grid">
-          <div class="box">
-            <label>Current BVH price (reference only)</label>
-            <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="bvhLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>Current FPT price (reference only)</label>
-            <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="fptLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>Current GAS price (reference only)</label>
-            <input id="gasPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
-            <div id="gasLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>Current VNINDEX (reference only)</label>
-            <input id="vnindexPrice" type="number" value="0" step="0.01" min="0" inputmode="decimal">
-            <div id="vnindexLive" class="live">index not loaded</div>
-            <div class="unit">Market reference only; excluded from NAV</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="section">COLLATERAL TOP-UP SIMULATION</div>
-        <div class="box">
-          <label for="collateralTopUp">Nạp thêm tiền cọc / Additional collateral (VND)</label>
-          <input id="collateralTopUp" type="number" value="0" min="0" step="1" inputmode="numeric" placeholder="0">
-          <div id="collateralTopUpPreview" class="unit">0 VND | Buying power increase: 0 VND</div>
-          <div class="unit">Simulation only. Enter 0 to reset. Does not change purchase value, P/L or daily interest.</div>
-        </div>
-      </div>
       <div class="generalResults">
         <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">451,030,533</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
@@ -537,6 +501,33 @@ body.locked #pinGate{display:flex}
         <div class="result maxAssetCard"><div class="k">Max GAS at 23% collateral</div><div id="gasBuy23Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max GAS at 24% collateral</div><div id="gasBuy24Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max GAS at 25% collateral</div><div id="gasBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section">MARKET REFERENCES</div>
+    <div class="grid">
+      <div class="box">
+        <label>Current BVH price (reference only)</label>
+        <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+        <div id="bvhLive" class="live">price not loaded</div>
+      </div>
+      <div class="box">
+        <label>Current FPT price (reference only)</label>
+        <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+        <div id="fptLive" class="live">price not loaded</div>
+      </div>
+      <div class="box">
+        <label>Current GAS price (reference only)</label>
+        <input id="gasPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
+        <div id="gasLive" class="live">price not loaded</div>
+      </div>
+      <div class="box">
+        <label>Current VNINDEX (reference only)</label>
+        <input id="vnindexPrice" type="number" value="0" step="0.01" min="0" inputmode="decimal">
+        <div id="vnindexLive" class="live">index not loaded</div>
+        <div class="unit">Market reference only; excluded from NAV</div>
       </div>
     </div>
   </div>
@@ -1281,11 +1272,6 @@ function makeRows(){
 
 function calc(){
   const tradeWarnings=[];
-  // Hypothetical cash contribution: never income and never a change to financing principal.
-  const rawTopUp=Number($('collateralTopUp').value);
-  const collateralTopUp=Number.isSafeInteger(rawTopUp)&&rawTopUp>=0?rawTopUp:0;
-  if(rawTopUp!==collateralTopUp)tradeWarnings.push('Collateral top-up: enter a non-negative whole VND amount; invalid amount ignored.');
-  $('collateralTopUpPreview').textContent=fmtMoneyFull(collateralTopUp)+' VND | Buying power increase: +'+fmtMoneyFull(collateralTopUp/REQUIRED_RATIO)+' VND';
   function currentPriceK(id,fallback=0){
     const n=Number($(id).value);
     return Number.isFinite(n)&&n>0?n:fallback;
@@ -1577,10 +1563,10 @@ function calc(){
   const extraVicPnl=extraVicSellNet-extraVicBuyCost-extraVicDayInterest-extraVicSettlementInterest;
 
   const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment;
-  const nav2=collateralTopUp+SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment;
+  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment;
 
   const totalPnl=REALIZED_PNL+openPnl;
-  const netWorth=NET_DEPOSIT_CAPITAL+collateralTopUp+totalPnl;
+  const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
   const ratio=totalBuy>0?nav2/totalBuy:0;
   const buyingPower=5*nav2-totalBuy;
   const collateralCashHeadroom=nav2-REQUIRED_RATIO*totalBuy;
@@ -2206,8 +2192,6 @@ async function loadPrices(){
 }
 
 makeRows();
-$('collateralTopUp').addEventListener("input",calc);
-$('collateralTopUp').addEventListener("focus",e=>e.target.select());
 restoreLastGoodVhm();
 restoreLastGoodFpt();
 restoreLastGoodGas();
