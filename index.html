@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 08-12-2026 time 15-21</title>
+<title>Last updated: 09-12-2026 time 15-32</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 08-12-2026 time 15-21</div>
+  <div id="versionLine">Last updated: 09-12-2026 time 15-32</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -243,8 +243,8 @@ body.locked #pinGate{display:flex}
         <div class="grid">
           <div class="box">
             <label>BSR core</label>
-            <input id="baseBsrQty" type="number" value="12000" readonly>
-            <div class="unit">12,000 @ 23.461</div>
+            <input id="baseBsrQty" type="number" value="10000" readonly>
+            <div class="unit">10,000 @ 23.333</div>
           </div>
           <div class="box">
             <label>Current BSR price</label>
@@ -253,8 +253,8 @@ body.locked #pinGate{display:flex}
           </div>
           <div class="box">
             <label>CMG core</label>
-            <input id="baseCmgQty" type="number" value="10000" readonly>
-            <div class="unit">10,000 @ 20.120</div>
+            <input id="baseCmgQty" type="number" value="7700" readonly>
+            <div class="unit">7,700 @ 20.116</div>
           </div>
           <div class="box">
             <label>Current CMG price</label>
@@ -286,7 +286,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">483,449,088</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">388,804,500</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -304,8 +304,8 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">BSR INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">12,000</div></div>
-        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">23.461</div></div>
+        <div class="result"><div class="k">Total BSR</div><div id="totalBsrOut" class="v neutral">10,000</div></div>
+        <div class="result"><div class="k">BSR average cost</div><div id="avgBsrCostOut" class="v neutral">23.333</div></div>
         <div class="result"><div class="k">BSR current value</div><div id="bsrCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">BSR market P/L</div><div id="bsrMarketPnlOut" class="v">-</div></div>
       </div>
@@ -340,8 +340,8 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">CMG INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total CMG</div><div id="totalCmgOut" class="v neutral">10,000</div></div>
-        <div class="result"><div class="k">CMG average cost</div><div id="avgCmgCostOut" class="v neutral">20.120</div></div>
+        <div class="result"><div class="k">Total CMG</div><div id="totalCmgOut" class="v neutral">7,700</div></div>
+        <div class="result"><div class="k">CMG average cost</div><div id="avgCmgCostOut" class="v neutral">20.116</div></div>
         <div class="result"><div class="k">CMG current value</div><div id="cmgCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">CMG market P/L</div><div id="cmgMarketPnlOut" class="v">-</div></div>
       </div>
@@ -581,7 +581,7 @@ body.locked #pinGate{display:flex}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">Prepared for Wednesday 09/12/2026 from official 08/12 closing report. Core BSR 12,000 @23.461 (anchor 22.50); CMG 10,000 @20.120 (anchor 20.15); other cores zero. Purchase value 483,449,088; NAV1 99,684,333; reported NAV2 85,187,131; reported open P/L -14,497,202. One financing day at 0.045% deducted: 217,552.0896 VND; prepared NAV2 84,969,578.9104. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Prepared for Thursday 10/12/2026 from official 09/12 closing report. Core BSR 10,000 @23.333 (anchor 22.10); CMG 7,700 @20.116 (anchor 19.45); other cores zero. Purchase value 388,804,500; NAV1 92,959,216; reported NAV2 72,776,151; reported open P/L -20,183,066 (1 VND rounding discrepancy; reconciled to NAV2 minus NAV1). One financing day at 0.045% deducted: 174,962.025 VND; prepared NAV2 72,601,188.975. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -684,21 +684,23 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 105000000; // tracked withdrawals, including 90,000,000 VND on 04/12/2026; already reflected in account base
 const NET_DEPOSIT_CAPITAL = 1219100456.518321; // historical net contributions less the confirmed 90,000,000 VND withdrawal; withdrawal is not a loss
 
-// Official 08/12/2026 closing report; prepare Wednesday 09/12/2026 by deducting one financing day on the reported total purchase value.
+// Official 09/12/2026 closing report; prepare Thursday 10/12/2026 by deducting one financing day on the reported total purchase value.
 // Prior capital withdrawal retained in net contributions.
-const NAV1 = 99684333;
+const NAV1 = 92959216;
 const PRIOR_SNAPSHOT_TOTAL_BUY = 483449088;
-const SNAPSHOT_TOTAL_BUY = 483449088;
+const SNAPSHOT_TOTAL_BUY = 388804500;
 const BASE_VHM_QTY = 0;
 const BASE_FPT_QTY = 0;
 const BASE_GAS_QTY = 0;
-const BASE_BSR_QTY = 12000;
+const BASE_BSR_QTY = 10000;
 const BASE_BVH_QTY = 0;
 const BASE_VIC_QTY = 0;
-const BASE_CMG_QTY = 10000;
+const BASE_CMG_QTY = 7700;
 // Official closing NAV2 and open P/L before the next financing day.
-const PRE_INTEREST_NAV2 = 85187131;
-const PRE_INTEREST_OPEN_PNL = -14497202;
+const PRE_INTEREST_NAV2 = 72776151;
+// Reported open P/L is -20,183,066 VND, differing by 1 VND from NAV2 - NAV1.
+// Preserve official NAV1 and NAV2; reconcile open P/L for consistent net assets.
+const PRE_INTEREST_OPEN_PNL = PRE_INTEREST_NAV2 - NAV1;
 const PREPARED_INTEREST_DAYS = 1;
 const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
@@ -717,34 +719,34 @@ const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMEN
 const BASE_VHM_GROSS_COST = 0;
 const BASE_FPT_GROSS_COST = 0;
 const BASE_GAS_GROSS_COST = 0;
-const BASE_BSR_GROSS_COST = 281530000;
+const BASE_BSR_GROSS_COST = 233330000;
 const BASE_BVH_GROSS_COST = 0;
 const BASE_VIC_GROSS_COST = 0;
-const BASE_CMG_GROSS_COST = 201195000;
+const BASE_CMG_GROSS_COST = 154892167;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
 const BASE_FPT_BUY_PRICE_K = BASE_FPT_QTY > 0 ? BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000 : 0; // no FPT core
 
 // Official closing-price anchors for BSR and CMG; other fallbacks unchanged.
 const MODEL_ANCHOR_VHM_PRICE_K = 55.0;
 const MODEL_ANCHOR_FPT_PRICE_K = 45.60;
-const MODEL_ANCHOR_BSR_PRICE_K = 22.50;
+const MODEL_ANCHOR_BSR_PRICE_K = 22.10;
 const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
 const MODEL_ANCHOR_VIC_PRICE_K = 0;
-const MODEL_ANCHOR_CMG_PRICE_K = 20.15;
+const MODEL_ANCHOR_CMG_PRICE_K = 19.45;
 const INITIAL_LAST_VALID_VHM_PRICE_K = 55.0;
 const INITIAL_LAST_VALID_LABEL = "04/12 close @55.0 (no VHM core)";
 const INITIAL_LAST_VALID_FPT_PRICE_K = 45.60;
 const INITIAL_LAST_VALID_FPT_LABEL = "01/12 close fallback @45.60 (no FPT core)";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
-const INITIAL_LAST_VALID_BSR_PRICE_K = 22.50;
+const INITIAL_LAST_VALID_BSR_PRICE_K = 22.10;
 const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
 const INITIAL_LAST_VALID_VIC_PRICE_K = 0;
-const INITIAL_LAST_VALID_CMG_PRICE_K = 20.15;
+const INITIAL_LAST_VALID_CMG_PRICE_K = 19.45;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BSR_LABEL = "08/12 official close @22.50";
+const INITIAL_LAST_VALID_BSR_LABEL = "09/12 official close @22.10";
 const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH core)";
 const INITIAL_LAST_VALID_VIC_LABEL = "No confirmed VIC quote; wait for live or enter manually";
-const INITIAL_LAST_VALID_CMG_LABEL = "08/12 official close @20.15";
+const INITIAL_LAST_VALID_CMG_LABEL = "09/12 official close @19.45";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
 const DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * DAILY_RATE;
@@ -759,7 +761,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Confirmed core for 09/12: BSR 12,000; CMG 10,000; other cores zero.
+// Confirmed core for 10/12: BSR 10,000; CMG 7,700; other cores zero.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
@@ -802,9 +804,9 @@ let sessionLastValidGas = null;
 let gasManualOverride = false;
 
 // Persistent BSR last-valid-price memory. BSR now has a confirmed core holding.
-const BSR_CACHE_KEY = "megabot_bsr_last_valid_v13_k";
-const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v13_ts";
-const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v13_source";
+const BSR_CACHE_KEY = "megabot_bsr_last_valid_v14_k";
+const BSR_CACHE_TS_KEY = "megabot_bsr_last_valid_v14_ts";
+const BSR_CACHE_SOURCE_KEY = "megabot_bsr_last_valid_v14_source";
 let sessionLastValidBsr = null;
 let bsrManualOverride = false;
 
@@ -823,9 +825,9 @@ let sessionLastValidVic = null;
 let vicManualOverride = false;
 
 // Persistent CMG last-valid-price memory. CMG has a confirmed core holding.
-const CMG_CACHE_KEY = "megabot_cmg_last_valid_v4_k";
-const CMG_CACHE_TS_KEY = "megabot_cmg_last_valid_v4_ts";
-const CMG_CACHE_SOURCE_KEY = "megabot_cmg_last_valid_v4_source";
+const CMG_CACHE_KEY = "megabot_cmg_last_valid_v5_k";
+const CMG_CACHE_TS_KEY = "megabot_cmg_last_valid_v5_ts";
+const CMG_CACHE_SOURCE_KEY = "megabot_cmg_last_valid_v5_source";
 let sessionLastValidCmg = null;
 let cmgManualOverride = false;
 
@@ -2428,7 +2430,7 @@ async function loadPrices(){
     +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total CMG: '+fmtShares(lastComputedTotalCmg)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Prepared for 09/12/2026 from official 08/12 close: BSR anchor 22.50, CMG anchor 20.15; VHM fallback 55.0; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; one financing day deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
+    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Prepared for 10/12/2026 from official 09/12 close: BSR anchor 22.10, CMG anchor 19.45; VHM fallback 55.0; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; one financing day deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
