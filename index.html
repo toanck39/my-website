@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 09-12-2026 time 17-59</title>
+<title>Last updated: 09-12-2026 time 23-47</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,13 +233,13 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 09-12-2026 time 17-59</div>
+  <div id="versionLine">Last updated: 09-12-2026 time 23-47</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">BSR & CMG & VHM & VIC & MCH & FRT CORE / LIVE PRICE</div>
+        <div class="section">BSR & CMG & VHM & VIC & MCH & FRT & MWG CORE / LIVE PRICE</div>
         <div class="grid">
           <div class="box">
             <label>BSR core</label>
@@ -300,6 +300,16 @@ body.locked #pinGate{display:flex}
             <label>Current FRT price</label>
             <input id="frtPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
             <div id="frtLive" class="live">price not loaded</div>
+          </div>
+          <div class="box">
+            <label>MWG core</label>
+            <input id="baseMwgQty" type="number" value="0" readonly>
+            <div class="unit">0 @ -</div>
+          </div>
+          <div class="box">
+            <label>Current MWG price</label>
+            <input id="mwgPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="mwgLive" class="live">price not loaded</div>
           </div>
 
         </div>
@@ -530,6 +540,42 @@ body.locked #pinGate{display:flex}
         <div class="result maxAssetCard"><div class="k">Max FRT at 23% collateral</div><div id="frtBuy23Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max FRT at 24% collateral</div><div id="frtBuy24Out" class="v">-</div></div>
         <div class="result maxAssetCard"><div class="k">Max FRT at 25% collateral</div><div id="frtBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="indexSection" id="mwgIndexSection">
+    <div class="indexTitle">MWG INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total MWG</div><div id="totalMwgOut" class="v neutral">0</div></div>
+        <div class="result"><div class="k">MWG average cost</div><div id="avgMwgCostOut" class="v neutral">0.000</div></div>
+        <div class="result"><div class="k">MWG current value</div><div id="mwgCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">MWG market P/L</div><div id="mwgMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 MWG BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="mwgBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 MWG SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="mwgSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional MWG (20%) <span id="mwgMaxQuote"></span></div><div id="mwgBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional MWG at 20,25%</div><div id="mwgBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 20.5% collateral</div><div id="mwgBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 21% collateral</div><div id="mwgBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 22% collateral</div><div id="mwgBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 23% collateral</div><div id="mwgBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 24% collateral</div><div id="mwgBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max MWG at 25% collateral</div><div id="mwgBuy25Out" class="v">-</div></div>
       </div>
     </div>
   </div>
@@ -787,6 +833,7 @@ const BASE_BVH_QTY = 0;
 const BASE_VIC_QTY = 0;
 const BASE_MCH_QTY = 0;
 const BASE_FRT_QTY = 0;
+const BASE_MWG_QTY = 0;
 const BASE_CMG_QTY = 7700;
 // Official closing NAV2 and open P/L before the next financing day.
 const PRE_INTEREST_NAV2 = 72776151;
@@ -816,6 +863,7 @@ const BASE_BVH_GROSS_COST = 0;
 const BASE_VIC_GROSS_COST = 0;
 const BASE_MCH_GROSS_COST = 0;
 const BASE_FRT_GROSS_COST = 0;
+const BASE_MWG_GROSS_COST = 0;
 const BASE_CMG_GROSS_COST = 154892167;
 const BASE_FPT_BUY_COST = BASE_FPT_GROSS_COST * (1 + BUY_FEE);
 const BASE_FPT_BUY_PRICE_K = BASE_FPT_QTY > 0 ? BASE_FPT_GROSS_COST / BASE_FPT_QTY / 1000 : 0; // no FPT core
@@ -828,6 +876,7 @@ const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
 const MODEL_ANCHOR_VIC_PRICE_K = 0;
 const MODEL_ANCHOR_MCH_PRICE_K = 0;
 const MODEL_ANCHOR_FRT_PRICE_K = 0;
+const MODEL_ANCHOR_MWG_PRICE_K = 0;
 const MODEL_ANCHOR_CMG_PRICE_K = 19.45;
 const INITIAL_LAST_VALID_VHM_PRICE_K = 55.0;
 const INITIAL_LAST_VALID_LABEL = "04/12 close @55.0 (no VHM core)";
@@ -839,6 +888,7 @@ const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
 const INITIAL_LAST_VALID_VIC_PRICE_K = 0;
 const INITIAL_LAST_VALID_MCH_PRICE_K = 0;
 const INITIAL_LAST_VALID_FRT_PRICE_K = 0;
+const INITIAL_LAST_VALID_MWG_PRICE_K = 0;
 const INITIAL_LAST_VALID_CMG_PRICE_K = 19.45;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
 const INITIAL_LAST_VALID_BSR_LABEL = "09/12 official close @22.10";
@@ -846,6 +896,7 @@ const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH co
 const INITIAL_LAST_VALID_VIC_LABEL = "No confirmed VIC quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_MCH_LABEL = "No confirmed MCH quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_FRT_LABEL = "No confirmed FRT quote; wait for live or enter manually";
+const INITIAL_LAST_VALID_MWG_LABEL = "No confirmed MWG quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_CMG_LABEL = "09/12 official close @19.45";
 
 const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
@@ -871,6 +922,7 @@ const BVH_CONFIRMED_BUYS = [];
 const VIC_CONFIRMED_BUYS = [];
 const MCH_CONFIRMED_BUYS = [];
 const FRT_CONFIRMED_BUYS = [];
+const MWG_CONFIRMED_BUYS = [];
 const CMG_CONFIRMED_BUYS = [];
 let lastComputedTotalBuy = SNAPSHOT_TOTAL_BUY;
 let lastComputedTotalVhm = BASE_VHM_QTY;
@@ -881,6 +933,7 @@ let lastComputedTotalBvh = BASE_BVH_QTY;
 let lastComputedTotalVic = BASE_VIC_QTY;
 let lastComputedTotalMch = BASE_MCH_QTY;
 let lastComputedTotalFrt = BASE_FRT_QTY;
+let lastComputedTotalMwg = BASE_MWG_QTY;
 let lastComputedTotalCmg = BASE_CMG_QTY;
 
 // Persistent VHM last-valid-price memory for Android/desktop.
@@ -939,6 +992,13 @@ const FRT_CACHE_TS_KEY = "megabot_frt_last_valid_v1_ts";
 const FRT_CACHE_SOURCE_KEY = "megabot_frt_last_valid_v1_source";
 let sessionLastValidFrt = null;
 let frtManualOverride = false;
+
+// Persistent MWG last-valid-price memory. MWG has no core holding; quote retained for future trades.
+const MWG_CACHE_KEY = "megabot_mwg_last_valid_v1_k";
+const MWG_CACHE_TS_KEY = "megabot_mwg_last_valid_v1_ts";
+const MWG_CACHE_SOURCE_KEY = "megabot_mwg_last_valid_v1_source";
+let sessionLastValidMwg = null;
+let mwgManualOverride = false;
 
 // Persistent CMG last-valid-price memory. CMG has a confirmed core holding.
 const CMG_CACHE_KEY = "megabot_cmg_last_valid_v5_k";
@@ -1389,6 +1449,59 @@ function restoreLastGoodFrt(){
   return false;
 }
 
+function bootstrapPersistentMwgPrice(){
+  let p=Number(safeStorageGet(MWG_CACHE_KEY));
+  let ts=Number(safeStorageGet(MWG_CACHE_TS_KEY));
+  let source=safeStorageGet(MWG_CACHE_SOURCE_KEY);
+  if(!(Number.isFinite(p)&&p>0)){
+    p=INITIAL_LAST_VALID_MWG_PRICE_K;
+    if(!(p>0))return;
+    ts=Date.now();
+    source=INITIAL_LAST_VALID_MWG_LABEL;
+    safeStorageSet(MWG_CACHE_KEY,p.toFixed(2));
+    safeStorageSet(MWG_CACHE_TS_KEY,ts);
+    safeStorageSet(MWG_CACHE_SOURCE_KEY,source);
+  }
+  sessionLastValidMwg={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
+}
+function saveLastGoodMwg(priceK,source='live'){
+  const p=Number(priceK);
+  if(!Number.isFinite(p)||p<=0)return;
+  const ts=Date.now();
+  sessionLastValidMwg={price:p,ts,source};
+  safeStorageSet(MWG_CACHE_KEY,p.toFixed(2));
+  safeStorageSet(MWG_CACHE_TS_KEY,ts);
+  safeStorageSet(MWG_CACHE_SOURCE_KEY,source);
+}
+function getLastGoodMwg(){
+  const p=Number(safeStorageGet(MWG_CACHE_KEY));
+  const ts=Number(safeStorageGet(MWG_CACHE_TS_KEY));
+  const source=safeStorageGet(MWG_CACHE_SOURCE_KEY)||'last valid';
+  if(Number.isFinite(p)&&p>0){
+    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
+    sessionLastValidMwg={price:p,ts:validTs,source};
+    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
+  }
+  if(sessionLastValidMwg && Number.isFinite(sessionLastValidMwg.price) && sessionLastValidMwg.price>0){
+    return {...sessionLastValidMwg,age:Math.max(0,Date.now()-sessionLastValidMwg.ts)};
+  }
+  return null;
+}
+function restoreLastGoodMwg(){
+  bootstrapPersistentMwgPrice();
+  const cached=getLastGoodMwg();
+  if(cached){
+    $('mwgPrice').value=cached.price.toFixed(2);
+    $('mwgLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+    $('mwgLive').className='live neutral';
+    return true;
+  }
+  $('mwgPrice').value='';
+  $('mwgLive').textContent='NO LAST VALID PRICE · waiting for live MWG';
+  $('mwgLive').className='live warning';
+  return false;
+}
+
 function bootstrapPersistentCmgPrice(){
   let p=Number(safeStorageGet(CMG_CACHE_KEY));
   let ts=Number(safeStorageGet(CMG_CACHE_TS_KEY));
@@ -1471,6 +1584,7 @@ function makeRows(){
   const vicBuyTb=$("vicBuyRows");
   const mchBuyTb=$("mchBuyRows");
   const frtBuyTb=$("frtBuyRows");
+  const mwgBuyTb=$("mwgBuyRows");
   const cmgBuyTb=$("cmgBuyRows");
   const gasSellTb=$("gasSellRows");
   const bsrSellTb=$("bsrSellRows");
@@ -1478,6 +1592,7 @@ function makeRows(){
   const vicSellTb=$("vicSellRows");
   const mchSellTb=$("mchSellRows");
   const frtSellTb=$("frtSellRows");
+  const mwgSellTb=$("mwgSellRows");
   const cmgSellTb=$("cmgSellRows");
   buyTb.innerHTML="";
   sellTb.innerHTML="";
@@ -1489,6 +1604,7 @@ function makeRows(){
   vicBuyTb.innerHTML="";
   mchBuyTb.innerHTML="";
   frtBuyTb.innerHTML="";
+  mwgBuyTb.innerHTML="";
   cmgBuyTb.innerHTML="";
   gasSellTb.innerHTML="";
   bsrSellTb.innerHTML="";
@@ -1496,6 +1612,7 @@ function makeRows(){
   vicSellTb.innerHTML="";
   mchSellTb.innerHTML="";
   frtSellTb.innerHTML="";
+  mwgSellTb.innerHTML="";
   cmgSellTb.innerHTML="";
 
   for(let i=1;i<=2;i++){
@@ -1649,6 +1766,25 @@ function makeRows(){
   }
 
   for(let i=1;i<=2;i++){
+    const preset=MWG_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td class="n">MWG BUY ${i}</td>
+      <td><input class="tradeQty buyQty" id="mwgBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
+      <td><input class="tradePrice buyPrice" id="mwgBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
+    mwgBuyTb.appendChild(tr);
+  }
+
+  for(let i=1;i<=2;i++){
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td class="n">MWG SELL ${i}</td>
+      <td><input class="tradeQty sellQty" id="mwgSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
+      <td><input class="tradePrice sellPrice" id="mwgSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
+    mwgSellTb.appendChild(tr);
+  }
+
+  for(let i=1;i<=2;i++){
     const preset=CMG_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
     const tr=document.createElement("tr");
     tr.innerHTML=`
@@ -1680,7 +1816,7 @@ function calc(){
     return Number.isFinite(n)&&n>0?n:fallback;
   }
   function readTrade(symbol,side,i,marketPrice){
-    if(!['BSR','VHM','VIC','CMG','MCH','FRT'].includes(symbol))return {q:0,pK:0};
+    if(!['BSR','VHM','VIC','CMG','MCH','FRT','MWG'].includes(symbol))return {q:0,pK:0};
     const prefix=symbol.toLowerCase()+(side==='BUY'?'Buy':'Sell');
     const q=Number($(prefix+'Qty'+i).value);
     const pK=Number($(prefix+'Price'+i).value);
@@ -1703,6 +1839,7 @@ function calc(){
   const vicpK=currentPriceK('vicPrice',INITIAL_LAST_VALID_VIC_PRICE_K), vicp=vicpK*1000;
   const mchpK=currentPriceK('mchPrice',INITIAL_LAST_VALID_MCH_PRICE_K), mchp=mchpK*1000;
   const frtpK=currentPriceK('frtPrice',INITIAL_LAST_VALID_FRT_PRICE_K), frtp=frtpK*1000;
+  const mwgpK=currentPriceK('mwgPrice',INITIAL_LAST_VALID_MWG_PRICE_K), mwgp=mwgpK*1000;
   const cmgpK=currentPriceK('cmgPrice',INITIAL_LAST_VALID_CMG_PRICE_K), cmgp=cmgpK*1000;
 
   // VHM: two future BUY lots.
@@ -1947,6 +2084,36 @@ function calc(){
   const frtGrossCost=Math.max(0,preSellFrtGrossCost-soldFrtGrossCost);
   const frtBuyValue=frtGrossCost*(1+BUY_FEE);
 
+  // MWG: two future BUY lots and two SELL lots on top of the confirmed core.
+  let extraMwgQty=0;
+  let extraMwgGrossCost=0;
+  for(let i=1;i<=2;i++){
+    const {q,pK}=readTrade('MWG','BUY',i,mwgp);
+    extraMwgQty+=q;
+    extraMwgGrossCost+=q*pK*1000;
+  }
+  const preSellMwgQty=BASE_MWG_QTY+extraMwgQty;
+  const preSellMwgGrossCost=BASE_MWG_GROSS_COST+extraMwgGrossCost;
+  const preSellMwgAvgGrossCost=preSellMwgQty>0?preSellMwgGrossCost/preSellMwgQty:0;
+  let sellMwgQty=0;
+  let mwgSellExecutionAdjustment=0;
+  let remainingMwgSellCapacity=preSellMwgQty;
+  let requestedMwgSellQty=0;
+  for(let i=1;i<=2;i++){
+    const {q:qRequested,pK}=readTrade('MWG','SELL',i,mwgp);
+    requestedMwgSellQty+=qRequested;
+    const q=Math.min(qRequested,remainingMwgSellCapacity);
+    remainingMwgSellCapacity-=q;
+    sellMwgQty+=q;
+    if(q>0 && pK>0){
+      mwgSellExecutionAdjustment+=q*((pK*1000)-mwgp)*MARK_TO_LIQUIDATION_FACTOR;
+    }
+  }
+  const soldMwgGrossCost=sellMwgQty*preSellMwgAvgGrossCost;
+  const totalMwgQty=Math.max(0,preSellMwgQty-sellMwgQty);
+  const mwgGrossCost=Math.max(0,preSellMwgGrossCost-soldMwgGrossCost);
+  const mwgBuyValue=mwgGrossCost*(1+BUY_FEE);
+
   // CMG: two future BUY lots and two SELL lots on top of the confirmed core.
   let extraCmgQty=0;
   let extraCmgGrossCost=0;
@@ -1977,7 +2144,7 @@ function calc(){
   const cmgGrossCost=Math.max(0,preSellCmgGrossCost-soldCmgGrossCost);
   const cmgBuyValue=cmgGrossCost*(1+BUY_FEE);
 
-  const totalBuy=vhmBuyValue+fptBuyValue+gasBuyValue+bsrBuyValue+bvhBuyValue+vicBuyValue+mchBuyValue+frtBuyValue+cmgBuyValue;
+  const totalBuy=vhmBuyValue+fptBuyValue+gasBuyValue+bsrBuyValue+bvhBuyValue+vicBuyValue+mchBuyValue+frtBuyValue+mwgBuyValue+cmgBuyValue;
   const vhmCurrentValue=totalVhmQty*vp;
   const fptCurrentValue=totalFptQty*fp;
   const gasCurrentValue=totalGasQty*gp;
@@ -1986,8 +2153,9 @@ function calc(){
   const vicCurrentValue=totalVicQty*vicp;
   const mchCurrentValue=totalMchQty*mchp;
   const frtCurrentValue=totalFrtQty*frtp;
+  const mwgCurrentValue=totalMwgQty*mwgp;
   const cmgCurrentValue=totalCmgQty*cmgp;
-  const currentValue=vhmCurrentValue+fptCurrentValue+gasCurrentValue+bsrCurrentValue+bvhCurrentValue+vicCurrentValue+mchCurrentValue+frtCurrentValue+cmgCurrentValue;
+  const currentValue=vhmCurrentValue+fptCurrentValue+gasCurrentValue+bsrCurrentValue+bvhCurrentValue+vicCurrentValue+mchCurrentValue+frtCurrentValue+mwgCurrentValue+cmgCurrentValue;
   const vhmMarketPnl=vhmCurrentValue-vhmGrossCost;
   const fptMarketPnl=fptCurrentValue-fptGrossCost;
   const gasMarketPnl=gasCurrentValue-gasGrossCost;
@@ -1996,6 +2164,7 @@ function calc(){
   const vicMarketPnl=vicCurrentValue-vicGrossCost;
   const mchMarketPnl=mchCurrentValue-mchGrossCost;
   const frtMarketPnl=frtCurrentValue-frtGrossCost;
+  const mwgMarketPnl=mwgCurrentValue-mwgGrossCost;
   const cmgMarketPnl=cmgCurrentValue-cmgGrossCost;
   const avgVhmCost=totalVhmQty>0?vhmGrossCost/totalVhmQty:0;
   const avgFptCost=totalFptQty>0?fptGrossCost/totalFptQty:0;
@@ -2005,6 +2174,7 @@ function calc(){
   const avgVicCost=totalVicQty>0?vicGrossCost/totalVicQty:0;
   const avgMchCost=totalMchQty>0?mchGrossCost/totalMchQty:0;
   const avgFrtCost=totalFrtQty>0?frtGrossCost/totalFrtQty:0;
+  const avgMwgCost=totalMwgQty>0?mwgGrossCost/totalMwgQty:0;
   const avgCmgCost=totalCmgQty>0?cmgGrossCost/totalCmgQty:0;
   lastComputedTotalBuy=totalBuy;
   lastComputedTotalVhm=totalVhmQty;
@@ -2015,6 +2185,7 @@ function calc(){
   lastComputedTotalVic=totalVicQty;
   lastComputedTotalMch=totalMchQty;
   lastComputedTotalFrt=totalFrtQty;
+  lastComputedTotalMwg=totalMwgQty;
   lastComputedTotalCmg=totalCmgQty;
 
   // Base positions move from the updated anchors using MegaBot mark-to-liquidation assumptions.
@@ -2027,6 +2198,7 @@ function calc(){
   const vicMovePnl=BASE_VIC_QTY*(vicp-MODEL_ANCHOR_VIC_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
   const mchMovePnl=BASE_MCH_QTY*(mchp-MODEL_ANCHOR_MCH_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
   const frtMovePnl=BASE_FRT_QTY*(frtp-MODEL_ANCHOR_FRT_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
+  const mwgMovePnl=BASE_MWG_QTY*(mwgp-MODEL_ANCHOR_MWG_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
   const cmgMovePnl=BASE_CMG_QTY*(cmgp-MODEL_ANCHOR_CMG_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
 
   // New VHM buys: buy fee + one current-day financing charge + liquidation assumptions.
@@ -2083,6 +2255,13 @@ function calc(){
   const extraFrtSettlementInterest=extraFrtSellNet*DAILY_RATE*SETTLEMENT_DAYS;
   const extraFrtPnl=extraFrtSellNet-extraFrtBuyCost-extraFrtDayInterest-extraFrtSettlementInterest;
 
+  // New MWG buys use the same MegaBot fee/interest mechanics.
+  const extraMwgBuyCost=extraMwgGrossCost*(1+BUY_FEE);
+  const extraMwgSellNet=extraMwgQty*mwgp*SELL_NET_FACTOR;
+  const extraMwgDayInterest=extraMwgBuyCost*DAILY_RATE;
+  const extraMwgSettlementInterest=extraMwgSellNet*DAILY_RATE*SETTLEMENT_DAYS;
+  const extraMwgPnl=extraMwgSellNet-extraMwgBuyCost-extraMwgDayInterest-extraMwgSettlementInterest;
+
   // New CMG buys use the same MegaBot fee/interest mechanics.
   const extraCmgBuyCost=extraCmgGrossCost*(1+BUY_FEE);
   const extraCmgSellNet=extraCmgQty*cmgp*SELL_NET_FACTOR;
@@ -2090,8 +2269,8 @@ function calc(){
   const extraCmgSettlementInterest=extraCmgSellNet*DAILY_RATE*SETTLEMENT_DAYS;
   const extraCmgPnl=extraCmgSellNet-extraCmgBuyCost-extraCmgDayInterest-extraCmgSettlementInterest;
 
-  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+cmgMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraCmgPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+cmgSellExecutionAdjustment;
-  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+cmgMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraCmgPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+cmgSellExecutionAdjustment;
+  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+mwgMovePnl+cmgMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraMwgPnl+extraCmgPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+mwgSellExecutionAdjustment+cmgSellExecutionAdjustment;
+  const nav2=SNAPSHOT_NAV2+baseMovePnl+fptMovePnl+bsrMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+mwgMovePnl+cmgMovePnl+extraVhmPnl+extraFptPnl+extraGasPnl+extraBsrPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraMwgPnl+extraCmgPnl+vhmSellExecutionAdjustment+fptSellExecutionAdjustment+gasSellExecutionAdjustment+bsrSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+mwgSellExecutionAdjustment+cmgSellExecutionAdjustment;
 
   const totalPnl=REALIZED_PNL+openPnl;
   const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
@@ -2177,13 +2356,21 @@ function calc(){
   const canBuyMch24=maxAdditionalAtTarget(mchp,TARGET_RATIO_24);
   const canBuyMch25=maxAdditionalAtTarget(mchp,TARGET_RATIO_25);
   const canBuyFrt=maxAdditionalAtTarget(frtp,REQUIRED_RATIO);
+  const canBuyMwg=maxAdditionalAtTarget(mwgp,REQUIRED_RATIO);
   const canBuyFrt2025=maxAdditionalAtTarget(frtp,TARGET_RATIO_2025);
+  const canBuyMwg2025=maxAdditionalAtTarget(mwgp,TARGET_RATIO_2025);
   const canBuyFrt205=maxAdditionalAtTarget(frtp,TARGET_RATIO_205);
+  const canBuyMwg205=maxAdditionalAtTarget(mwgp,TARGET_RATIO_205);
   const canBuyFrt21=maxAdditionalAtTarget(frtp,TARGET_RATIO_21);
+  const canBuyMwg21=maxAdditionalAtTarget(mwgp,TARGET_RATIO_21);
   const canBuyFrt22=maxAdditionalAtTarget(frtp,TARGET_RATIO_22);
+  const canBuyMwg22=maxAdditionalAtTarget(mwgp,TARGET_RATIO_22);
   const canBuyFrt23=maxAdditionalAtTarget(frtp,TARGET_RATIO_23);
+  const canBuyMwg23=maxAdditionalAtTarget(mwgp,TARGET_RATIO_23);
   const canBuyFrt24=maxAdditionalAtTarget(frtp,TARGET_RATIO_24);
+  const canBuyMwg24=maxAdditionalAtTarget(mwgp,TARGET_RATIO_24);
   const canBuyFrt25=maxAdditionalAtTarget(frtp,TARGET_RATIO_25);
+  const canBuyMwg25=maxAdditionalAtTarget(mwgp,TARGET_RATIO_25);
   const canBuyCmg=maxAdditionalAtTarget(cmgp,REQUIRED_RATIO);
   const canBuyCmg2025=maxAdditionalAtTarget(cmgp,TARGET_RATIO_2025);
   const canBuyCmg205=maxAdditionalAtTarget(cmgp,TARGET_RATIO_205);
@@ -2229,10 +2416,15 @@ function calc(){
   $('mchMarketPnlOut').textContent=fmtMoneyFull(mchMarketPnl);
   $('mchMarketPnlOut').className='v '+(mchMarketPnl>=0?'positive':'negative');
   $('totalFrtOut').textContent=fmtShares(totalFrtQty);
+  $('totalMwgOut').textContent=fmtShares(totalMwgQty);
   $('avgFrtCostOut').textContent=fmtK(avgFrtCost);
+  $('avgMwgCostOut').textContent=fmtK(avgMwgCost);
   $('frtCurrentValueOut').textContent=fmtMoneyFull(frtCurrentValue);
+  $('mwgCurrentValueOut').textContent=fmtMoneyFull(mwgCurrentValue);
   $('frtMarketPnlOut').textContent=fmtMoneyFull(frtMarketPnl);
+  $('mwgMarketPnlOut').textContent=fmtMoneyFull(mwgMarketPnl);
   $('frtMarketPnlOut').className='v '+(frtMarketPnl>=0?'positive':'negative');
+  $('mwgMarketPnlOut').className='v '+(mwgMarketPnl>=0?'positive':'negative');
   $('totalCmgOut').textContent=fmtShares(totalCmgQty);
   $('avgCmgCostOut').textContent=fmtK(avgCmgCost);
   $('cmgCurrentValueOut').textContent=fmtMoneyFull(cmgCurrentValue);
@@ -2324,14 +2516,23 @@ function calc(){
   $('mchBuy24Out').textContent=fmtShares(canBuyMch24);
   $('mchBuy25Out').textContent=fmtShares(canBuyMch25);
   $('frtBuyOut').textContent=fmtShares(canBuyFrt);
+  $('mwgBuyOut').textContent=fmtShares(canBuyMwg);
   $('frtMaxQuote').textContent=frtp>0?'@ '+(frtp/1000).toFixed(2)+'k':'(no price)';
+  $('mwgMaxQuote').textContent=mwgp>0?'@ '+(mwgp/1000).toFixed(2)+'k':'(no price)';
   $('frtBuy2025Out').textContent=fmtShares(canBuyFrt2025);
+  $('mwgBuy2025Out').textContent=fmtShares(canBuyMwg2025);
   $('frtBuy205Out').textContent=fmtShares(canBuyFrt205);
+  $('mwgBuy205Out').textContent=fmtShares(canBuyMwg205);
   $('frtBuy21Out').textContent=fmtShares(canBuyFrt21);
+  $('mwgBuy21Out').textContent=fmtShares(canBuyMwg21);
   $('frtBuy22Out').textContent=fmtShares(canBuyFrt22);
+  $('mwgBuy22Out').textContent=fmtShares(canBuyMwg22);
   $('frtBuy23Out').textContent=fmtShares(canBuyFrt23);
+  $('mwgBuy23Out').textContent=fmtShares(canBuyMwg23);
   $('frtBuy24Out').textContent=fmtShares(canBuyFrt24);
+  $('mwgBuy24Out').textContent=fmtShares(canBuyMwg24);
   $('frtBuy25Out').textContent=fmtShares(canBuyFrt25);
+  $('mwgBuy25Out').textContent=fmtShares(canBuyMwg25);
   $('cmgBuyOut').textContent=fmtShares(canBuyCmg);
   $('cmgMaxQuote').textContent=cmgp>0?'@ '+(cmgp/1000).toFixed(2)+'k':'(no price)';
   $('cmgBuy2025Out').textContent=fmtShares(canBuyCmg2025);
@@ -2367,8 +2568,11 @@ function calc(){
     ['mchBuy21Out',canBuyMch21],['mchBuy22Out',canBuyMch22],['mchBuy23Out',canBuyMch23],
     ['mchBuy24Out',canBuyMch24],['mchBuy25Out',canBuyMch25],
     ['frtBuyOut',canBuyFrt],['frtBuy2025Out',canBuyFrt2025],['frtBuy205Out',canBuyFrt205],
+    ['mwgBuyOut',canBuyMwg],['mwgBuy2025Out',canBuyMwg2025],['mwgBuy205Out',canBuyMwg205],
     ['frtBuy21Out',canBuyFrt21],['frtBuy22Out',canBuyFrt22],['frtBuy23Out',canBuyFrt23],
+    ['mwgBuy21Out',canBuyMwg21],['mwgBuy22Out',canBuyMwg22],['mwgBuy23Out',canBuyMwg23],
     ['frtBuy24Out',canBuyFrt24],['frtBuy25Out',canBuyFrt25],
+    ['mwgBuy24Out',canBuyMwg24],['mwgBuy25Out',canBuyMwg25],
     ['cmgBuyOut',canBuyCmg],['cmgBuy2025Out',canBuyCmg2025],['cmgBuy205Out',canBuyCmg205],
     ['cmgBuy21Out',canBuyCmg21],['cmgBuy22Out',canBuyCmg22],['cmgBuy23Out',canBuyCmg23],
     ['cmgBuy24Out',canBuyCmg24],['cmgBuy25Out',canBuyCmg25]
@@ -2387,7 +2591,9 @@ function calc(){
   if(requestedMchSellQty>preSellMchQty) warnings.push('MCH sell quantity capped at '+fmtShares(preSellMchQty)+'.');
   if(extraMchQty>0 && mchp<=0) warnings.push('MCH price unavailable: enter a current MCH price before using the trade simulation.');
   if(requestedFrtSellQty>preSellFrtQty) warnings.push('FRT sell quantity capped at '+fmtShares(preSellFrtQty)+'.');
+  if(requestedMwgSellQty>preSellMwgQty) warnings.push('MWG sell quantity capped at '+fmtShares(preSellMwgQty)+'.');
   if(extraFrtQty>0 && frtp<=0) warnings.push('FRT price unavailable: enter a current FRT price before using the trade simulation.');
+  if(extraMwgQty>0 && mwgp<=0) warnings.push('MWG price unavailable: enter a current MWG price before using the trade simulation.');
   if(requestedCmgSellQty>preSellCmgQty) warnings.push('CMG sell quantity capped at '+fmtShares(preSellCmgQty)+'.');
   if(extraCmgQty>0 && cmgp<=0) warnings.push('CMG price unavailable: enter a current CMG price before using the trade simulation.');
   const warningText=warnings.length?' '+warnings.join(' '):'';
@@ -2396,8 +2602,8 @@ function calc(){
     const shortfall=REQUIRED_RATIO*totalBuy-nav2;
     $('status').innerHTML='Approximately <b>'+fmtMoney(shortfall)+'</b> is needed to restore the collateral ratio to 20%.'+warningText;
   }else{
-    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | VHM <b>'+fmtShares(canBuyVhm)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | CMG <b>'+fmtShares(canBuyCmg)+'</b>. '
-      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | VHM <b>'+fmtShares(canBuyVhm2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | CMG <b>'+fmtShares(canBuyCmg2025)+'</b>.'+warningText;
+    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | VHM <b>'+fmtShares(canBuyVhm)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | MWG <b>'+fmtShares(canBuyMwg)+'</b> | CMG <b>'+fmtShares(canBuyCmg)+'</b>. '
+      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | VHM <b>'+fmtShares(canBuyVhm2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | MWG <b>'+fmtShares(canBuyMwg2025)+'</b> | CMG <b>'+fmtShares(canBuyCmg2025)+'</b>.'+warningText;
   }
 }
 
@@ -2776,6 +2982,35 @@ async function loadPrices(){
     }
   }
 
+  // MWG is a tradable MegaBot symbol with no initial core holding.
+  let mwgOk=false;
+  let mwgSource='';
+  try{
+    const x=await getPrice('MWG');
+    $('mwgPrice').value=x.price.toFixed(2);
+    saveLastGoodMwg(x.price,'LIVE '+x.source);
+    mwgManualOverride=false;
+    $('mwgLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
+    $('mwgLive').className='live positive';
+    mwgSource=x.source;
+    mwgOk=true;
+  }catch(e){
+    const cached=getLastGoodMwg();
+    const current=Number($('mwgPrice').value);
+    if(mwgManualOverride && Number.isFinite(current) && current>0){
+      $('mwgLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
+      $('mwgLive').className='live warning';
+    }else if(cached){
+      $('mwgPrice').value=cached.price.toFixed(2);
+      $('mwgLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('mwgLive').className='live neutral';
+    }else{
+      $('mwgPrice').value='';
+      $('mwgLive').textContent='NO LAST VALID PRICE · enter manual MWG price';
+      $('mwgLive').className='live warning';
+    }
+  }
+
   // CMG is a tradable MegaBot symbol with a confirmed core holding.
   let cmgOk=false;
   let cmgSource='';
@@ -2822,7 +3057,7 @@ async function loadPrices(){
 
   // Only held/simulated symbols affect NAV; references do not trigger portfolio warnings.
   calc();
-  $('errorBanner').style.display=((vhmOk||lastComputedTotalVhm===0)&&(bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(cmgOk||lastComputedTotalCmg===0))?'none':'block';
+  $('errorBanner').style.display=((vhmOk||lastComputedTotalVhm===0)&&(bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(mwgOk||lastComputedTotalMwg===0)&&(cmgOk||lastComputedTotalCmg===0))?'none':'block';
 
   const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const cachedNow=getLastGoodVhm();
@@ -2889,6 +3124,14 @@ async function loadPrices(){
       : (frtCachedNow
         ? 'FRT LAST VALID '+$('frtPrice').value+' ('+frtCachedNow.source+', '+formatCacheAge(frtCachedNow.age)+')'
         : 'FRT awaiting live/manual price'));
+  const mwgCachedNow=getLastGoodMwg();
+  const mwgText=mwgOk
+    ? 'MWG LIVE '+mwgSource+' '+$('mwgPrice').value
+    : (mwgManualOverride
+      ? 'MWG MANUAL '+$('mwgPrice').value
+      : (mwgCachedNow
+        ? 'MWG LAST VALID '+$('mwgPrice').value+' ('+mwgCachedNow.source+', '+formatCacheAge(mwgCachedNow.age)+')'
+        : 'MWG awaiting live/manual price'));
   const cmgCachedNow=getLastGoodCmg();
   const cmgText=cmgOk
     ? 'CMG LIVE '+cmgSource+' '+$('cmgPrice').value
@@ -2898,8 +3141,8 @@ async function loadPrices(){
         ? 'CMG LAST VALID '+$('cmgPrice').value+' ('+cmgCachedNow.source+', '+formatCacheAge(cmgCachedNow.age)+')'
         : 'CMG awaiting live/manual price'));
   const vnindexText=vnindexOk ? 'VNINDEX '+vnindexSource+' '+$('vnindexPrice').value : 'VNINDEX reference unavailable';
-  $('source').textContent='Checked '+t+' | '+vhmText+' | '+fptText+' | '+gasText+' | '+bsrText+' | '+bvhText+' | '+vicText+' | '+mchText+' | '+frtText+' | '+cmgText+' | '+vnindexText
-    +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total CMG: '+fmtShares(lastComputedTotalCmg)
+  $('source').textContent='Checked '+t+' | '+vhmText+' | '+fptText+' | '+gasText+' | '+bsrText+' | '+bvhText+' | '+vicText+' | '+mchText+' | '+frtText+' | '+mwgText+' | '+cmgText+' | '+vnindexText
+    +' | Total VHM: '+fmtShares(lastComputedTotalVhm)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)+' | Total GAS: '+fmtShares(lastComputedTotalGas)+' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total BVH: '+fmtShares(lastComputedTotalBvh)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)+' | Total CMG: '+fmtShares(lastComputedTotalCmg)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
     +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Prepared for 10/12/2026 from official 09/12 close: BSR anchor 22.10, CMG anchor 19.45; VHM fallback 55.0; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; one financing day deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
@@ -2918,6 +3161,7 @@ restoreLastGoodBvh();
 restoreLastGoodVic();
 restoreLastGoodMch();
 restoreLastGoodFrt();
+restoreLastGoodMwg();
 restoreLastGoodCmg();
 $('vhmPrice').addEventListener("input",()=>{
   vhmManualOverride=true;
@@ -2975,6 +3219,13 @@ $('frtPrice').addEventListener("input",()=>{
   calc();
 });
 $('frtPrice').addEventListener("focus",e=>e.target.select());
+$('mwgPrice').addEventListener("input",()=>{
+  mwgManualOverride=true;
+  $('mwgLive').textContent='MANUAL '+$('mwgPrice').value;
+  $('mwgLive').className='live neutral';
+  calc();
+});
+$('mwgPrice').addEventListener("focus",e=>e.target.select());
 $('cmgPrice').addEventListener("input",()=>{
   cmgManualOverride=true;
   $('cmgLive').textContent='MANUAL '+$('cmgPrice').value;
