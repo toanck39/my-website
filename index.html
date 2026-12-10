@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 10-12-2026 time 12-49</title>
+<title>Last updated: 10-12-2026 time 14-26</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,7 +233,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 10-12-2026 time 12-49</div>
+  <div id="versionLine">Last updated: 10-12-2026 time 14-26</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -253,8 +253,8 @@ body.locked #pinGate{display:flex}
           </div>
           <div class="box">
             <label>MCH core</label>
-            <input id="baseMchQty" type="number" value="300" readonly>
-            <div class="unit">300 @ 125.233</div>
+            <input id="baseMchQty" type="number" value="1000" readonly>
+            <div class="unit">1,000 @ 125.310</div>
           </div>
           <div class="box">
             <label>Current MCH price</label>
@@ -316,7 +316,7 @@ body.locked #pinGate{display:flex}
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">271,306,350</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">359,177,960</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
@@ -370,8 +370,8 @@ body.locked #pinGate{display:flex}
     <div class="indexTitle">MCH INDEX</div>
     <div class="indexBody">
       <div class="assetSummary">
-        <div class="result"><div class="k">Total MCH</div><div id="totalMchOut" class="v neutral">300</div></div>
-        <div class="result"><div class="k">MCH average cost</div><div id="avgMchCostOut" class="v neutral">125.233</div></div>
+        <div class="result"><div class="k">Total MCH</div><div id="totalMchOut" class="v neutral">1,000</div></div>
+        <div class="result"><div class="k">MCH average cost</div><div id="avgMchCostOut" class="v neutral">125.310</div></div>
         <div class="result"><div class="k">MCH current value</div><div id="mchCurrentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">MCH market P/L</div><div id="mchMarketPnlOut" class="v">-</div></div>
       </div>
@@ -717,7 +717,7 @@ body.locked #pinGate{display:flex}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">10/12/2026 12:49 intraday estimate. BSR 10,000 @23.333 (anchor 22.10); MCH 300 @125.233 (anchor 125.30): 200 @125.20 and 100 @125.30. Purchase value 271306350.0000; estimated NAV1 90,160,381.65075; NAV2 75489715.622750000. Original morning interest 174,962.025 retained once. New MCH lot financing 16931.859750000 included once. Future daily interest 122087.857500000. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">10/12/2026 14:26 intraday estimate. BSR 10,000 @23.333 (anchor 22.10); MCH 1,000 @125.310 (anchor 125.20, last listed fill): 500 @125.20, 400 @125.30, 100 @125.90. Full list replaces earlier 300 shares. Purchase value 359177960.00000; estimated NAV1 90160381.65075; NAV2 74890886.5207500000. Original morning interest 174,962.025 retained once. Full MCH new-lot financing 56474.0842500000 included once (increment 39542.2245000000). Future daily interest 161630.0820000000. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -820,23 +820,23 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 105000000; // tracked withdrawals, including 90,000,000 VND on 04/12/2026; already reflected in account base
 const NET_DEPOSIT_CAPITAL = 1219100456.518321; // historical net contributions less the confirmed 90,000,000 VND withdrawal; withdrawal is not a loss
 
-// 10/12/2026 12:49 intraday model: prior CMG exit retained; confirmed MCH BUY 200 @125.20 and 100 @125.30. New-lot costs incorporated once.
+// 10/12/2026 14:26 intraday model: prior CMG exit retained; full MCH purchase list supersedes the earlier 300 shares: 500 @125.20, 400 @125.30, 100 @125.90. All new-lot costs incorporated once.
 // Prior capital withdrawal retained in net contributions.
 const NAV1 = 90160381.65075; // estimated realized liquidation P/L transferred from CMG
 const PRIOR_SNAPSHOT_TOTAL_BUY = 388804500;
-const SNAPSHOT_TOTAL_BUY = 271306350.0000;
+const SNAPSHOT_TOTAL_BUY = 359177960.00000;
 const BASE_VHM_QTY = 0;
 const BASE_FPT_QTY = 0;
 const BASE_GAS_QTY = 0;
 const BASE_BSR_QTY = 10000;
 const BASE_BVH_QTY = 0;
 const BASE_VIC_QTY = 0;
-const BASE_MCH_QTY = 300;
+const BASE_MCH_QTY = 1000;
 const BASE_FRT_QTY = 0;
 const BASE_MWG_QTY = 0;
 const BASE_CMG_QTY = 0;
 // Intraday NAV2 before original morning charge: prior CMG exit anchor plus MCH new-lot P/L (buy fee, one-day interest, sell fee and settlement reserve).
-const PRE_INTEREST_NAV2 = 75664677.647750000;
+const PRE_INTEREST_NAV2 = 75065848.5457500000;
 // Reconcile open P/L with the updated NAV1 and NAV2.
 const PRE_INTEREST_OPEN_PNL = PRE_INTEREST_NAV2 - NAV1;
 const PREPARED_INTEREST_DAYS = 1;
@@ -860,7 +860,7 @@ const BASE_GAS_GROSS_COST = 0;
 const BASE_BSR_GROSS_COST = 233330000;
 const BASE_BVH_GROSS_COST = 0;
 const BASE_VIC_GROSS_COST = 0;
-const BASE_MCH_GROSS_COST = 37570000;
+const BASE_MCH_GROSS_COST = 125310000;
 const BASE_FRT_GROSS_COST = 0;
 const BASE_MWG_GROSS_COST = 0;
 const BASE_CMG_GROSS_COST = 0;
@@ -873,7 +873,7 @@ const MODEL_ANCHOR_FPT_PRICE_K = 45.60;
 const MODEL_ANCHOR_BSR_PRICE_K = 22.10;
 const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
 const MODEL_ANCHOR_VIC_PRICE_K = 0;
-const MODEL_ANCHOR_MCH_PRICE_K = 125.30;
+const MODEL_ANCHOR_MCH_PRICE_K = 125.20;
 const MODEL_ANCHOR_FRT_PRICE_K = 0;
 const MODEL_ANCHOR_MWG_PRICE_K = 0;
 const MODEL_ANCHOR_CMG_PRICE_K = 19.85;
@@ -885,7 +885,7 @@ const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
 const INITIAL_LAST_VALID_BSR_PRICE_K = 22.10;
 const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
 const INITIAL_LAST_VALID_VIC_PRICE_K = 0;
-const INITIAL_LAST_VALID_MCH_PRICE_K = 125.30;
+const INITIAL_LAST_VALID_MCH_PRICE_K = 125.20;
 const INITIAL_LAST_VALID_FRT_PRICE_K = 0;
 const INITIAL_LAST_VALID_MWG_PRICE_K = 0;
 const INITIAL_LAST_VALID_CMG_PRICE_K = 19.85;
@@ -893,7 +893,7 @@ const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
 const INITIAL_LAST_VALID_BSR_LABEL = "09/12 official close @22.10";
 const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH core)";
 const INITIAL_LAST_VALID_VIC_LABEL = "No confirmed VIC quote; wait for live or enter manually";
-const INITIAL_LAST_VALID_MCH_LABEL = "10/12 confirmed MCH buy @125.30";
+const INITIAL_LAST_VALID_MCH_LABEL = "10/12 last listed MCH buy @125.20";
 const INITIAL_LAST_VALID_FRT_LABEL = "No confirmed FRT quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_MWG_LABEL = "No confirmed MWG quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_CMG_LABEL = "10/12 confirmed CMG exit @19.85 (no CMG core)";
@@ -911,7 +911,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Confirmed core for 10/12 12:49: BSR 10,000; MCH 300; all other cores zero.
+// Confirmed core for 10/12 14:26: BSR 10,000; MCH 1,000; all other cores zero.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const FPT_CONFIRMED_BUYS = [];
@@ -980,9 +980,9 @@ const VIC_CACHE_SOURCE_KEY = "megabot_vic_last_valid_v1_source";
 let sessionLastValidVic = null;
 let vicManualOverride = false;
 // Persistent MCH last-valid-price memory. MCH has no core holding; quote retained for future trades.
-const MCH_CACHE_KEY = "megabot_mch_last_valid_v2_k";
-const MCH_CACHE_TS_KEY = "megabot_mch_last_valid_v2_ts";
-const MCH_CACHE_SOURCE_KEY = "megabot_mch_last_valid_v2_source";
+const MCH_CACHE_KEY = "megabot_mch_last_valid_v3_k";
+const MCH_CACHE_TS_KEY = "megabot_mch_last_valid_v3_ts";
+const MCH_CACHE_SOURCE_KEY = "megabot_mch_last_valid_v3_source";
 let sessionLastValidMch = null;
 let mchManualOverride = false;
 // Persistent FRT last-valid-price memory. FRT has no core holding; quote retained for future trades.
@@ -3071,7 +3071,7 @@ async function loadPrices(){
     +' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. 10/12/2026 12:49 intraday estimate; BSR anchor 22.10; MCH 300 shares, anchor 125.30; new-lot financing included once; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; original morning financing charge retained once: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; intraday anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
+    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. 10/12/2026 14:26 intraday estimate; BSR anchor 22.10; MCH 1,000 shares, anchor 125.20 (last listed fill); full MCH new-lot financing included once; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; original morning financing charge retained once: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; intraday anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
 
   btn.disabled=false;
   btn.textContent='↻ Refresh';
