@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 11-12-2026 time 15-49</title>
+<title>Last updated: 14-12-2026 time 14-16</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -232,14 +232,14 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
-  <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 11-12-2026 time 15-49</div>
+  <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
+  <div id="versionLine">Last updated: 14-12-2026 time 14-16</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">BSR & MCH & VIC & FRT & MWG CORE / LIVE PRICE</div>
+        <div class="section">BSR & MCH & VIC & FRT & MWG & FPT CORE / LIVE PRICE</div>
         <div class="grid">
           <div class="box">
             <label>BSR core</label>
@@ -290,6 +290,16 @@ body.locked #pinGate{display:flex}
             <label>Current MWG price</label>
             <input id="mwgPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
             <div id="mwgLive" class="live">price not loaded</div>
+          </div>
+          <div class="box">
+            <label>FPT core</label>
+            <input id="baseFptQty" type="number" value="0" readonly>
+            <div class="unit">0 @ -</div>
+          </div>
+          <div class="box">
+            <label>Current FPT price</label>
+            <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="fptLive" class="live">price not loaded</div>
           </div>
           <div class="box" hidden style="display:none">
             <label>CMG core</label>
@@ -508,6 +518,42 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
+  <div class="indexSection" id="fptIndexSection">
+    <div class="indexTitle">FPT INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">0</div></div>
+        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">0.000</div></div>
+        <div class="result"><div class="k">FPT current value</div><div id="fptCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">FPT market P/L</div><div id="fptMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 FPT BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="fptBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 FPT SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="fptSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional FPT (20%) <span id="fptMaxQuote"></span></div><div id="fptBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional FPT at 20,25%</div><div id="fptBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 20.5% collateral</div><div id="fptBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 21% collateral</div><div id="fptBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 22% collateral</div><div id="fptBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 23% collateral</div><div id="fptBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 24% collateral</div><div id="fptBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 25% collateral</div><div id="fptBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
   <div class="indexSection" id="cmgIndexSection" hidden style="display:none">
     <div class="indexTitle">CMG INDEX</div>
     <div class="indexBody">
@@ -616,42 +662,6 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
-  <div class="indexSection" id="fptIndexSection" hidden style="display:none">
-    <div class="indexTitle">FPT INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">FPT current value</div><div id="fptCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">FPT market P/L</div><div id="fptMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 FPT BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="fptBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 FPT SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="fptSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional FPT (20%) <span id="fptMaxQuote"></span></div><div id="fptBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional FPT at 20,25%</div><div id="fptBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 20.5% collateral</div><div id="fptBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 21% collateral</div><div id="fptBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 22% collateral</div><div id="fptBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 23% collateral</div><div id="fptBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 24% collateral</div><div id="fptBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 25% collateral</div><div id="fptBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
   <div class="indexSection" id="gasIndexSection" hidden style="display:none">
     <div class="indexTitle">GAS INDEX</div>
     <div class="indexBody">
@@ -695,11 +705,6 @@ body.locked #pinGate{display:flex}
         <label>Current BVH price (reference only)</label>
         <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
         <div id="bvhLive" class="live">price not loaded</div>
-      </div>
-      <div class="box">
-        <label>Current FPT price (reference only)</label>
-        <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-        <div id="fptLive" class="live">price not loaded</div>
       </div>
       <div class="box">
         <label>Current GAS price (reference only)</label>
@@ -1193,7 +1198,7 @@ function bootstrapPersistentBsrPrice(){
   let source=safeStorageGet(BSR_CACHE_SOURCE_KEY);
   if(!(Number.isFinite(p)&&p>0)){
     p=INITIAL_LAST_VALID_BSR_PRICE_K;
-    ts=Date.now();
+    ts=Date.parse('2026-12-11T15:49:00+07:00');
     source=INITIAL_LAST_VALID_BSR_LABEL;
     safeStorageSet(BSR_CACHE_KEY,p.toFixed(2));
     safeStorageSet(BSR_CACHE_TS_KEY,ts);
@@ -1351,7 +1356,7 @@ function bootstrapPersistentMchPrice(){
   if(!(Number.isFinite(p)&&p>0)){
     p=INITIAL_LAST_VALID_MCH_PRICE_K;
     if(!(p>0))return;
-    ts=Date.now();
+    ts=Date.parse('2026-12-11T15:49:00+07:00');
     source=INITIAL_LAST_VALID_MCH_LABEL;
     safeStorageSet(MCH_CACHE_KEY,p.toFixed(2));
     safeStorageSet(MCH_CACHE_TS_KEY,ts);
@@ -1640,7 +1645,7 @@ function makeRows(){
     tr.innerHTML=`
       <td class="n">FPT BUY ${i}</td>
       <td><input class="tradeQty buyQty" id="fptBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="fptBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.1" inputmode="decimal"></td>`;
+      <td><input class="tradePrice buyPrice" id="fptBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
     fptBuyTb.appendChild(tr);
   }
 
@@ -1649,7 +1654,7 @@ function makeRows(){
     tr.innerHTML=`
       <td class="n">FPT SELL ${i}</td>
       <td><input class="tradeQty sellQty" id="fptSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="fptSellPrice${i}" type="number" value="0" min="0" step="0.1" inputmode="decimal"></td>`;
+      <td><input class="tradePrice sellPrice" id="fptSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
     fptSellTb.appendChild(tr);
   }
 
@@ -1816,7 +1821,7 @@ function calc(){
     return Number.isFinite(n)&&n>0?n:fallback;
   }
   function readTrade(symbol,side,i,marketPrice){
-    if(!['BSR','MCH','VIC','FRT','MWG'].includes(symbol))return {q:0,pK:0};
+    if(!['BSR','MCH','VIC','FRT','MWG','FPT'].includes(symbol))return {q:0,pK:0};
     const prefix=symbol.toLowerCase()+(side==='BUY'?'Buy':'Sell');
     const q=Number($(prefix+'Qty'+i).value);
     const pK=Number($(prefix+'Price'+i).value);
@@ -2602,35 +2607,63 @@ function calc(){
     const shortfall=REQUIRED_RATIO*totalBuy-nav2;
     $('status').innerHTML='Approximately <b>'+fmtMoney(shortfall)+'</b> is needed to restore the collateral ratio to 20%.'+warningText;
   }else{
-    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | MWG <b>'+fmtShares(canBuyMwg)+'</b>. '
-      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | MWG <b>'+fmtShares(canBuyMwg2025)+'</b>.'+warningText;
+    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | MWG <b>'+fmtShares(canBuyMwg)+'</b> | FPT <b>'+fmtShares(canBuyFpt)+'</b>. '
+      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | MWG <b>'+fmtShares(canBuyMwg2025)+'</b> | FPT <b>'+fmtShares(canBuyFpt2025)+'</b>.'+warningText;
   }
 }
 
-async function fetchJson(url){
-  const options={cache:"no-store",headers:{"Accept":"application/json,text/plain,*/*"}};
+// Bound the complete request, including JSON decoding. A stalled reference cannot
+// indefinitely prevent another symbol from refreshing.
+async function fetchJsonAttempt(url,timeoutMs){
+  const controller=new AbortController();
+  let timer;
   try{
-    const r=await fetch(url,options);
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    return await r.json();
-  }catch(e1){
-    const p="https://api.allorigins.win/raw?url="+encodeURIComponent(url);
-    const r=await fetch(p,{cache:"no-store"});
-    if(!r.ok)throw new Error("Proxy HTTP "+r.status);
-    return await r.json();
+    return await Promise.race([
+      (async()=>{
+        const r=await fetch(url,{cache:'no-store',signal:controller.signal,
+          headers:{Accept:'application/json,text/plain,*/*'}});
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return await r.json();
+      })(),
+      new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error('Request timeout'));},timeoutMs);})
+    ]);
+  }finally{clearTimeout(timer);}
+}
+async function fetchJson(url){
+  try{return await fetchJsonAttempt(url,4000);}
+  catch(e){
+    const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+    return await fetchJsonAttempt(proxy,5000);
   }
 }
-
+function vnMarketDate(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+  const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return {date:d.year+'-'+d.month+'-'+d.day,weekday:d.weekday,minutes:Number(d.hour)*60+Number(d.minute)};
+}
+function tradeDate(row){
+  const d=String(row.TD??row.tradingDate??row.tradeDate??'').trim();
+  const m=d.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if(m)return m[3]+'-'+m[2]+'-'+m[1];
+  const iso=(d||String(row.t??row.timestamp??'')).match(/^\d{4}-\d{2}-\d{2}/);
+  return iso?iso[0]:null;
+}
 async function fetchKBS(symbol){
-  const url="https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/"
-    +encodeURIComponent(symbol)+"?page=1&limit=1&_="+Date.now();
+  const url='https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/'
+    +encodeURIComponent(symbol)+'?page=1&limit=1&_='+Date.now();
   const j=await fetchJson(url);
   const row=Array.isArray(j?.data)&&j.data.length?j.data[0]:null;
-  if(!row)throw new Error("KBS no data");
-  let p=Number(row.FMP??row.price??row.matchPrice);
-  if(!Number.isFinite(p)||p<=0)throw new Error("KBS bad price");
+  if(!row)throw new Error('KBS no data');
+  if(row.SB&&String(row.SB).toUpperCase()!==symbol)throw new Error('KBS wrong symbol');
+  let p=Number(String(row.FMP??row.price??row.matchPrice??'').replace(/,/g,''));
+  if(!Number.isFinite(p)||p<=0)throw new Error('KBS bad price');
   if(p<1000)p*=1000;
-  return p/1000;
+  if(p<100||p>10000000)throw new Error('KBS price out of range');
+  const date=tradeDate(row), market=vnMarketDate();
+  // A prior-session response must not masquerade as today's live trade.
+  if(date && (date>market.date || (date<market.date && !['Sat','Sun'].includes(market.weekday)&&market.minutes>=540)))
+    throw new Error('KBS old/invalid trade date '+date);
+  return {price:p/1000,source:'KBS'+(date?' '+date+(row.FT?' '+row.FT:''):' (trade time unavailable)'),verified:!!date};
 }
 
 function collectObjects(x,out=[]){
@@ -2640,12 +2673,12 @@ function collectObjects(x,out=[]){
   return out;
 }
 function readSymbol(obj){
-  const keys=["symbol","Symbol","code","Code","stockCode","StockCode","ticker","Ticker","MaCK","mack"];
+  const keys=["symbol","Symbol","code","Code","stockCode","StockCode","ticker","Ticker","MaCK","mack","SB","stockSymbol","StockSymbol","Stock"];
   for(const k of keys)if(obj[k]!=null)return String(obj[k]).toUpperCase();
   return "";
 }
 function readPrice(obj,isIndex=false){
-  const keys=["price","Price","matchPrice","MatchPrice","currentPrice","CurrentPrice","lastPrice","LastPrice","closePrice","ClosePrice","close","Close","GiaKhop","giaKhop"];
+  const keys=["matchPrice","MatchPrice","FMP","GiaKhop","giaKhop","lastMatchedPrice","LastMatchedPrice","currentPrice","CurrentPrice","lastPrice","LastPrice","price","Price","GiaHienTai","giaHienTai","closePrice","ClosePrice","close","Close"];
   for(const k of keys){
     if(obj[k]!=null){
       let v=typeof obj[k]==="string"?Number(obj[k].replace(/,/g,"")):Number(obj[k]);
@@ -2656,7 +2689,7 @@ function readPrice(obj,isIndex=false){
           if(v>=500000&&v<=5000000)return v/1000;
         }else{
           if(v<1000)v*=1000;
-          if(v>=10000&&v<=300000)return v/1000;
+          if(v>=100&&v<=10000000)return v/1000;
         }
       }
     }
@@ -2672,7 +2705,11 @@ async function fetchCafeFSymbol(symbol){
   const isIndex=sym==='VNINDEX';
   for(const o of objs){
     const ss=readSymbol(o),p=readPrice(o,isIndex);
-    if(ss===sym&&p)return p;
+    if(ss===sym&&p){
+      const date=tradeDate(o),market=vnMarketDate();
+      if(date&&(date>market.date||(date<market.date&&!['Sat','Sun'].includes(market.weekday)&&market.minutes>=540)))continue;
+      return {price:p,source:'CafeF'+(date?' '+date:' (quote time unavailable)'),verified:!!date};
+    }
   }
   throw new Error("CafeF parse fail for "+sym);
 }
@@ -2741,9 +2778,10 @@ async function getPrice(symbol){
   if(sym==='VNINDEX'){
     return {price:await fetchVNIndex(),source:'CafeF Index'};
   }
-  try{return {price:await fetchKBS(sym),source:"KBS"}}catch(e){}
-  try{return {price:await fetchCafeFSymbol(sym),source:"CafeF"}}catch(e){}
-  throw new Error("No public price source for "+sym);
+  let kbsError,cafeError;
+  try{return await fetchKBS(sym);}catch(e){kbsError=e;}
+  try{return await fetchCafeFSymbol(sym);}catch(e){cafeError=e;}
+  throw new Error('KBS: '+kbsError.message+' | CafeF: '+cafeError.message);
 }
 
 async function loadPrices(){
@@ -2753,77 +2791,31 @@ async function loadPrices(){
   btn.disabled=true;
   btn.textContent='Loading...';
 
-  // FPT is part of the MegaBot/NAV model.
-  let fptOk=false;
-  let fptSource='';
+  let fptOk=false, fptSource='';
+  let gasOk=false, gasSource='';
+  let bsrOk=false, bsrSource='';
+  let bvhOk=false, bvhSource='';
+  let vicOk=false, vicSource='';
+  let mchOk=false, mchSource='';
+  let frtOk=false, frtSource='';
+  let mwgOk=false, mwgSource='';
+  let vnindexOk=false, vnindexSource='';
   try{
-    const x=await getPrice('FPT');
-    $('fptPrice').value=x.price.toFixed(2);
-    saveLastGoodFpt(x.price,'LIVE '+x.source);
-    fptManualOverride=false;
-    $('fptLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
-    $('fptLive').className='live positive';
-    fptSource=x.source;
-    fptOk=true;
-  }catch(e){
-    const cached=getLastGoodFpt();
-    const current=Number($('fptPrice').value);
-    if(fptManualOverride && Number.isFinite(current) && current>0){
-      $('fptLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('fptLive').className='live warning';
-    }else if(cached){
-      $('fptPrice').value=cached.price.toFixed(2);
-      $('fptLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('fptLive').className='live neutral';
-    }else{
-      $('fptPrice').value=INITIAL_LAST_VALID_FPT_PRICE_K.toFixed(2);
-      $('fptLive').textContent='FALLBACK '+INITIAL_LAST_VALID_FPT_PRICE_K.toFixed(2)+' · enter manual price if needed';
-      $('fptLive').className='live warning';
-    }
-  }
-
-  // GAS is a full third MegaBot symbol. With zero core holding it affects NAV only after a GAS BUY lot is entered.
-  let gasOk=false;
-  let gasSource='';
-  try{
-    const x=await getPrice('GAS');
-    $('gasPrice').value=x.price.toFixed(1);
-    saveLastGoodGas(x.price,'LIVE '+x.source);
-    gasManualOverride=false;
-    $('gasLive').textContent='LIVE '+x.source+' '+x.price.toFixed(1);
-    $('gasLive').className='live positive';
-    gasSource=x.source;
-    gasOk=true;
-  }catch(e){
-    const cached=getLastGoodGas();
-    const current=Number($('gasPrice').value);
-    if(gasManualOverride && Number.isFinite(current) && current>0){
-      $('gasLive').textContent='MANUAL '+current.toFixed(1)+' · live feed unavailable';
-      $('gasLive').className='live warning';
-    }else if(cached){
-      $('gasPrice').value=cached.price.toFixed(1);
-      $('gasLive').textContent='LAST VALID '+cached.price.toFixed(1)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('gasLive').className='live neutral';
-    }else{
-      $('gasPrice').value='';
-      $('gasLive').textContent='NO LAST VALID PRICE · enter manual GAS price';
-      $('gasLive').className='live warning';
-    }
-  }
-
+  await Promise.allSettled([
+    (async()=>{
   // BSR is a full fourth MegaBot symbol with a confirmed core holding.
-  let bsrOk=false;
-  let bsrSource='';
   try{
     const x=await getPrice('BSR');
     $('bsrPrice').value=x.price.toFixed(2);
-    saveLastGoodBsr(x.price,'LIVE '+x.source);
+    saveLastGoodBsr(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
     bsrManualOverride=false;
-    $('bsrLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
-    $('bsrLive').className='live positive';
-    bsrSource=x.source;
+    $('bsrLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
+    $('bsrLive').className=x.verified?'live positive':'live warning';
+    bsrSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
     bsrOk=true;
+    $('bsrLive').title=x.source;
   }catch(e){
+    $('bsrLive').title=String(e.message||e);
     const cached=getLastGoodBsr();
     const current=Number($('bsrPrice').value);
     if(bsrManualOverride && Number.isFinite(current) && current>0){
@@ -2832,7 +2824,7 @@ async function loadPrices(){
     }else if(cached){
       $('bsrPrice').value=cached.price.toFixed(2);
       $('bsrLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('bsrLive').className='live neutral';
+      $('bsrLive').className='live warning';
     }else{
       $('bsrPrice').value=INITIAL_LAST_VALID_BSR_PRICE_K.toFixed(2);
       $('bsrLive').textContent='ANCHOR '+INITIAL_LAST_VALID_BSR_PRICE_K.toFixed(2)+' | NO LIVE PRICE · enter manual BSR price';
@@ -2840,46 +2832,51 @@ async function loadPrices(){
     }
   }
 
-  // BVH is a full fifth MegaBot symbol with no initial core holding.
-  let bvhOk=false;
-  let bvhSource='';
+  // Recalculate immediately after BSR returns, without waiting for reference feeds.
+  calc();
+    })(),
+    (async()=>{
+  // MCH is a tradable MegaBot symbol with a confirmed 300-share core.
   try{
-    const x=await getPrice('BVH');
-    $('bvhPrice').value=x.price.toFixed(2);
-    saveLastGoodBvh(x.price,'LIVE '+x.source);
-    bvhManualOverride=false;
-    $('bvhLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
-    $('bvhLive').className='live positive';
-    bvhSource=x.source;
-    bvhOk=true;
+    const x=await getPrice('MCH');
+    $('mchPrice').value=x.price.toFixed(2);
+    saveLastGoodMch(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
+    mchManualOverride=false;
+    $('mchLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
+    $('mchLive').className=x.verified?'live positive':'live warning';
+    mchSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
+    mchOk=true;
+    $('mchLive').title=x.source;
   }catch(e){
-    const cached=getLastGoodBvh();
-    const current=Number($('bvhPrice').value);
-    if(bvhManualOverride && Number.isFinite(current) && current>0){
-      $('bvhLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('bvhLive').className='live warning';
+    $('mchLive').title=String(e.message||e);
+    const cached=getLastGoodMch();
+    const current=Number($('mchPrice').value);
+    if(mchManualOverride && Number.isFinite(current) && current>0){
+      $('mchLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
+      $('mchLive').className='live warning';
     }else if(cached){
-      $('bvhPrice').value=cached.price.toFixed(2);
-      $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('bvhLive').className='live neutral';
+      $('mchPrice').value=cached.price.toFixed(2);
+      $('mchLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('mchLive').className='live warning';
     }else{
-      $('bvhPrice').value='';
-      $('bvhLive').textContent='NO LAST VALID PRICE · enter manual BVH price';
-      $('bvhLive').className='live warning';
+      $('mchPrice').value=INITIAL_LAST_VALID_MCH_PRICE_K.toFixed(2);
+      $('mchLive').textContent='ANCHOR '+INITIAL_LAST_VALID_MCH_PRICE_K.toFixed(2)+' | NO LIVE PRICE · enter manual MCH price';
+      $('mchLive').className='live warning';
     }
   }
-
+  // Recalculate immediately after MCH returns, without waiting for reference feeds.
+  calc();
+    })(),
+    (async()=>{
   // VIC is a tradable MegaBot symbol with no initial core holding.
-  let vicOk=false;
-  let vicSource='';
   try{
     const x=await getPrice('VIC');
     $('vicPrice').value=x.price.toFixed(2);
-    saveLastGoodVic(x.price,'LIVE '+x.source);
+    saveLastGoodVic(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
     vicManualOverride=false;
-    $('vicLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
+    $('vicLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
     $('vicLive').className='live positive';
-    vicSource=x.source;
+    vicSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
     vicOk=true;
   }catch(e){
     const cached=getLastGoodVic();
@@ -2897,45 +2894,17 @@ async function loadPrices(){
       $('vicLive').className='live warning';
     }
   }
-  // MCH is a tradable MegaBot symbol with a confirmed 300-share core.
-  let mchOk=false;
-  let mchSource='';
-  try{
-    const x=await getPrice('MCH');
-    $('mchPrice').value=x.price.toFixed(2);
-    saveLastGoodMch(x.price,'LIVE '+x.source);
-    mchManualOverride=false;
-    $('mchLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
-    $('mchLive').className='live positive';
-    mchSource=x.source;
-    mchOk=true;
-  }catch(e){
-    const cached=getLastGoodMch();
-    const current=Number($('mchPrice').value);
-    if(mchManualOverride && Number.isFinite(current) && current>0){
-      $('mchLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('mchLive').className='live warning';
-    }else if(cached){
-      $('mchPrice').value=cached.price.toFixed(2);
-      $('mchLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('mchLive').className='live neutral';
-    }else{
-      $('mchPrice').value='';
-      $('mchLive').textContent='NO LAST VALID PRICE · enter manual MCH price';
-      $('mchLive').className='live warning';
-    }
-  }
+    })(),
+    (async()=>{
   // FRT is a tradable MegaBot symbol with no initial core holding.
-  let frtOk=false;
-  let frtSource='';
   try{
     const x=await getPrice('FRT');
     $('frtPrice').value=x.price.toFixed(2);
-    saveLastGoodFrt(x.price,'LIVE '+x.source);
+    saveLastGoodFrt(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
     frtManualOverride=false;
-    $('frtLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
+    $('frtLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
     $('frtLive').className='live positive';
-    frtSource=x.source;
+    frtSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
     frtOk=true;
   }catch(e){
     const cached=getLastGoodFrt();
@@ -2954,17 +2923,17 @@ async function loadPrices(){
     }
   }
 
+    })(),
+    (async()=>{
   // MWG is a tradable MegaBot symbol with no initial core holding.
-  let mwgOk=false;
-  let mwgSource='';
   try{
     const x=await getPrice('MWG');
     $('mwgPrice').value=x.price.toFixed(2);
-    saveLastGoodMwg(x.price,'LIVE '+x.source);
+    saveLastGoodMwg(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
     mwgManualOverride=false;
-    $('mwgLive').textContent='LIVE '+x.source+' '+x.price.toFixed(2);
+    $('mwgLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
     $('mwgLive').className='live positive';
-    mwgSource=x.source;
+    mwgSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
     mwgOk=true;
   }catch(e){
     const cached=getLastGoodMwg();
@@ -2983,9 +2952,96 @@ async function loadPrices(){
     }
   }
 
+    })(),
+    (async()=>{
+  // FPT is part of the MegaBot/NAV model.
+  try{
+    const x=await getPrice('FPT');
+    $('fptPrice').value=x.price.toFixed(2);
+    saveLastGoodFpt(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
+    fptManualOverride=false;
+    $('fptLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
+    $('fptLive').className='live positive';
+    fptSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
+    fptOk=true;
+  }catch(e){
+    const cached=getLastGoodFpt();
+    const current=Number($('fptPrice').value);
+    if(fptManualOverride && Number.isFinite(current) && current>0){
+      $('fptLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
+      $('fptLive').className='live warning';
+    }else if(cached){
+      $('fptPrice').value=cached.price.toFixed(2);
+      $('fptLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('fptLive').className='live neutral';
+    }else{
+      $('fptPrice').value=INITIAL_LAST_VALID_FPT_PRICE_K.toFixed(2);
+      $('fptLive').textContent='FALLBACK '+INITIAL_LAST_VALID_FPT_PRICE_K.toFixed(2)+' · enter manual price if needed';
+      $('fptLive').className='live warning';
+    }
+  }
+
+    })(),
+    (async()=>{
+  // GAS is a full third MegaBot symbol. With zero core holding it affects NAV only after a GAS BUY lot is entered.
+  try{
+    const x=await getPrice('GAS');
+    $('gasPrice').value=x.price.toFixed(1);
+    saveLastGoodGas(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
+    gasManualOverride=false;
+    $('gasLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(1);
+    $('gasLive').className='live positive';
+    gasSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
+    gasOk=true;
+  }catch(e){
+    const cached=getLastGoodGas();
+    const current=Number($('gasPrice').value);
+    if(gasManualOverride && Number.isFinite(current) && current>0){
+      $('gasLive').textContent='MANUAL '+current.toFixed(1)+' · live feed unavailable';
+      $('gasLive').className='live warning';
+    }else if(cached){
+      $('gasPrice').value=cached.price.toFixed(1);
+      $('gasLive').textContent='LAST VALID '+cached.price.toFixed(1)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('gasLive').className='live neutral';
+    }else{
+      $('gasPrice').value='';
+      $('gasLive').textContent='NO LAST VALID PRICE · enter manual GAS price';
+      $('gasLive').className='live warning';
+    }
+  }
+
+    })(),
+    (async()=>{
+  // BVH is a full fifth MegaBot symbol with no initial core holding.
+  try{
+    const x=await getPrice('BVH');
+    $('bvhPrice').value=x.price.toFixed(2);
+    saveLastGoodBvh(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
+    bvhManualOverride=false;
+    $('bvhLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
+    $('bvhLive').className='live positive';
+    bvhSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
+    bvhOk=true;
+  }catch(e){
+    const cached=getLastGoodBvh();
+    const current=Number($('bvhPrice').value);
+    if(bvhManualOverride && Number.isFinite(current) && current>0){
+      $('bvhLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
+      $('bvhLive').className='live warning';
+    }else if(cached){
+      $('bvhPrice').value=cached.price.toFixed(2);
+      $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
+      $('bvhLive').className='live neutral';
+    }else{
+      $('bvhPrice').value='';
+      $('bvhLive').textContent='NO LAST VALID PRICE · enter manual BVH price';
+      $('bvhLive').className='live warning';
+    }
+  }
+
+    })(),
+    (async()=>{
   // VNINDEX is completely independent: market reference only, excluded from calc()/NAV.
-  let vnindexOk=false;
-  let vnindexSource='';
   try{
     const x=await getPrice('VNINDEX');
     $('vnindexPrice').value=x.price.toFixed(2);
@@ -2998,14 +3054,16 @@ async function loadPrices(){
     $('vnindexLive').className='live warning';
   }
 
+    })()
+  ]);
   // Only held/simulated symbols affect NAV; references do not trigger portfolio warnings.
   calc();
-  $('errorBanner').style.display=((bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(mwgOk||lastComputedTotalMwg===0))?'none':'block';
+  $('errorBanner').style.display=((bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(mwgOk||lastComputedTotalMwg===0)&&(fptOk||lastComputedTotalFpt===0))?'none':'block';
 
   const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const fptCachedNow=getLastGoodFpt();
   const fptText=fptOk
-    ? 'FPT LIVE '+fptSource+' '+$('fptPrice').value
+    ? 'FPT '+fptSource+' '+$('fptPrice').value
     : (fptManualOverride
       ? 'FPT MANUAL '+$('fptPrice').value
       : (fptCachedNow
@@ -3013,7 +3071,7 @@ async function loadPrices(){
         : 'FPT FALLBACK '+$('fptPrice').value));
   const gasCachedNow=getLastGoodGas();
   const gasText=gasOk
-    ? 'GAS LIVE '+gasSource+' '+$('gasPrice').value
+    ? 'GAS '+gasSource+' '+$('gasPrice').value
     : (gasManualOverride
       ? 'GAS MANUAL '+$('gasPrice').value
       : (gasCachedNow
@@ -3021,7 +3079,7 @@ async function loadPrices(){
         : 'GAS awaiting live/manual price'));
   const bsrCachedNow=getLastGoodBsr();
   const bsrText=bsrOk
-    ? 'BSR LIVE '+bsrSource+' '+$('bsrPrice').value
+    ? 'BSR '+bsrSource+' '+$('bsrPrice').value
     : (bsrManualOverride
       ? 'BSR MANUAL '+$('bsrPrice').value
       : (bsrCachedNow
@@ -3029,7 +3087,7 @@ async function loadPrices(){
         : 'BSR awaiting live/manual price'));
   const bvhCachedNow=getLastGoodBvh();
   const bvhText=bvhOk
-    ? 'BVH LIVE '+bvhSource+' '+$('bvhPrice').value
+    ? 'BVH '+bvhSource+' '+$('bvhPrice').value
     : (bvhManualOverride
       ? 'BVH MANUAL '+$('bvhPrice').value
       : (bvhCachedNow
@@ -3037,7 +3095,7 @@ async function loadPrices(){
         : 'BVH awaiting live/manual price'));
   const vicCachedNow=getLastGoodVic();
   const vicText=vicOk
-    ? 'VIC LIVE '+vicSource+' '+$('vicPrice').value
+    ? 'VIC '+vicSource+' '+$('vicPrice').value
     : (vicManualOverride
       ? 'VIC MANUAL '+$('vicPrice').value
       : (vicCachedNow
@@ -3045,7 +3103,7 @@ async function loadPrices(){
         : 'VIC awaiting live/manual price'));
   const mchCachedNow=getLastGoodMch();
   const mchText=mchOk
-    ? 'MCH LIVE '+mchSource+' '+$('mchPrice').value
+    ? 'MCH '+mchSource+' '+$('mchPrice').value
     : (mchManualOverride
       ? 'MCH MANUAL '+$('mchPrice').value
       : (mchCachedNow
@@ -3053,7 +3111,7 @@ async function loadPrices(){
         : 'MCH awaiting live/manual price'));
   const frtCachedNow=getLastGoodFrt();
   const frtText=frtOk
-    ? 'FRT LIVE '+frtSource+' '+$('frtPrice').value
+    ? 'FRT '+frtSource+' '+$('frtPrice').value
     : (frtManualOverride
       ? 'FRT MANUAL '+$('frtPrice').value
       : (frtCachedNow
@@ -3061,7 +3119,7 @@ async function loadPrices(){
         : 'FRT awaiting live/manual price'));
   const mwgCachedNow=getLastGoodMwg();
   const mwgText=mwgOk
-    ? 'MWG LIVE '+mwgSource+' '+$('mwgPrice').value
+    ? 'MWG '+mwgSource+' '+$('mwgPrice').value
     : (mwgManualOverride
       ? 'MWG MANUAL '+$('mwgPrice').value
       : (mwgCachedNow
@@ -3069,14 +3127,16 @@ async function loadPrices(){
         : 'MWG awaiting live/manual price'));
   const vnindexText=vnindexOk ? 'VNINDEX '+vnindexSource+' '+$('vnindexPrice').value : 'VNINDEX reference unavailable';
   $('source').textContent='Checked '+t+' | '+bsrText+' | '+mchText+' | '+vicText+' | '+frtText+' | '+mwgText+' | '+bvhText+' | '+fptText+' | '+gasText+' | '+vnindexText
-    +' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)
+    +' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
     +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official 11/12 closing snapshot prepared for 14/12/2026: BSR 21.70; MCH 122.00; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; 3 financing days deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
 
-  btn.disabled=false;
-  btn.textContent='↻ Refresh';
-  loading=false;
+  }finally{
+    btn.disabled=false;
+    btn.textContent='↻ Refresh';
+    loading=false;
+  }
 }
 
 makeRows();
@@ -3149,6 +3209,8 @@ $('vnindexPrice').addEventListener("input",()=>{ $('vnindexLive').textContent='m
 calc();
 loadPrices();
 setInterval(loadPrices,AUTO_REFRESH_MS);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPrices();});
+window.addEventListener('online',loadPrices);
 </script>
 </body>
 </html>
