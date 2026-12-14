@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 11-12-2026 time 15-49</title>
+<title>Last updated: 14-12-2026 time 13-26</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -233,13 +233,13 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID PRICE</div>
-  <div id="versionLine">Last updated: 11-12-2026 time 15-49</div>
+  <div id="versionLine">Last updated: 14-12-2026 time 13-26</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">BSR & MCH & VIC & FRT & MWG CORE / LIVE PRICE</div>
+        <div class="section">BSR & MCH & VIC & FRT & MWG & FPT CORE / LIVE PRICE</div>
         <div class="grid">
           <div class="box">
             <label>BSR core</label>
@@ -290,6 +290,16 @@ body.locked #pinGate{display:flex}
             <label>Current MWG price</label>
             <input id="mwgPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
             <div id="mwgLive" class="live">price not loaded</div>
+          </div>
+          <div class="box">
+            <label>FPT core</label>
+            <input id="baseFptQty" type="number" value="0" readonly>
+            <div class="unit">0 @ -</div>
+          </div>
+          <div class="box">
+            <label>Current FPT price</label>
+            <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
+            <div id="fptLive" class="live">price not loaded</div>
           </div>
           <div class="box" hidden style="display:none">
             <label>CMG core</label>
@@ -508,6 +518,42 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
+  <div class="indexSection" id="fptIndexSection">
+    <div class="indexTitle">FPT INDEX</div>
+    <div class="indexBody">
+      <div class="assetSummary">
+        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">0</div></div>
+        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">0.000</div></div>
+        <div class="result"><div class="k">FPT current value</div><div id="fptCurrentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">FPT market P/L</div><div id="fptMarketPnlOut" class="v">-</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="section">2 FPT BUY LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
+          <tbody id="fptBuyRows"></tbody>
+        </table>
+        <div class="section" style="margin-top:8px">2 FPT SELL LOTS</div>
+        <table class="buytable">
+          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
+          <tbody id="fptSellRows"></tbody>
+        </table>
+      </div>
+
+      <div class="assetResults">
+        <div class="result maxAssetCard"><div class="k">Max additional FPT (20%) <span id="fptMaxQuote"></span></div><div id="fptBuyOut" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max additional FPT at 20,25%</div><div id="fptBuy2025Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 20.5% collateral</div><div id="fptBuy205Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 21% collateral</div><div id="fptBuy21Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 22% collateral</div><div id="fptBuy22Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 23% collateral</div><div id="fptBuy23Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 24% collateral</div><div id="fptBuy24Out" class="v">-</div></div>
+        <div class="result maxAssetCard"><div class="k">Max FPT at 25% collateral</div><div id="fptBuy25Out" class="v">-</div></div>
+      </div>
+    </div>
+  </div>
+
   <div class="indexSection" id="cmgIndexSection" hidden style="display:none">
     <div class="indexTitle">CMG INDEX</div>
     <div class="indexBody">
@@ -616,42 +662,6 @@ body.locked #pinGate{display:flex}
     </div>
   </div>
 
-  <div class="indexSection" id="fptIndexSection" hidden style="display:none">
-    <div class="indexTitle">FPT INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total FPT</div><div id="totalFptOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">FPT average cost</div><div id="avgFptCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">FPT current value</div><div id="fptCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">FPT market P/L</div><div id="fptMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 FPT BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="fptBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 FPT SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="fptSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional FPT (20%) <span id="fptMaxQuote"></span></div><div id="fptBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional FPT at 20,25%</div><div id="fptBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 20.5% collateral</div><div id="fptBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 21% collateral</div><div id="fptBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 22% collateral</div><div id="fptBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 23% collateral</div><div id="fptBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 24% collateral</div><div id="fptBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FPT at 25% collateral</div><div id="fptBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
   <div class="indexSection" id="gasIndexSection" hidden style="display:none">
     <div class="indexTitle">GAS INDEX</div>
     <div class="indexBody">
@@ -695,11 +705,6 @@ body.locked #pinGate{display:flex}
         <label>Current BVH price (reference only)</label>
         <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
         <div id="bvhLive" class="live">price not loaded</div>
-      </div>
-      <div class="box">
-        <label>Current FPT price (reference only)</label>
-        <input id="fptPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-        <div id="fptLive" class="live">price not loaded</div>
       </div>
       <div class="box">
         <label>Current GAS price (reference only)</label>
@@ -1640,7 +1645,7 @@ function makeRows(){
     tr.innerHTML=`
       <td class="n">FPT BUY ${i}</td>
       <td><input class="tradeQty buyQty" id="fptBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="fptBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.1" inputmode="decimal"></td>`;
+      <td><input class="tradePrice buyPrice" id="fptBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
     fptBuyTb.appendChild(tr);
   }
 
@@ -1649,7 +1654,7 @@ function makeRows(){
     tr.innerHTML=`
       <td class="n">FPT SELL ${i}</td>
       <td><input class="tradeQty sellQty" id="fptSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="fptSellPrice${i}" type="number" value="0" min="0" step="0.1" inputmode="decimal"></td>`;
+      <td><input class="tradePrice sellPrice" id="fptSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
     fptSellTb.appendChild(tr);
   }
 
@@ -1816,7 +1821,7 @@ function calc(){
     return Number.isFinite(n)&&n>0?n:fallback;
   }
   function readTrade(symbol,side,i,marketPrice){
-    if(!['BSR','MCH','VIC','FRT','MWG'].includes(symbol))return {q:0,pK:0};
+    if(!['BSR','MCH','VIC','FRT','MWG','FPT'].includes(symbol))return {q:0,pK:0};
     const prefix=symbol.toLowerCase()+(side==='BUY'?'Buy':'Sell');
     const q=Number($(prefix+'Qty'+i).value);
     const pK=Number($(prefix+'Price'+i).value);
@@ -2602,8 +2607,8 @@ function calc(){
     const shortfall=REQUIRED_RATIO*totalBuy-nav2;
     $('status').innerHTML='Approximately <b>'+fmtMoney(shortfall)+'</b> is needed to restore the collateral ratio to 20%.'+warningText;
   }else{
-    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | MWG <b>'+fmtShares(canBuyMwg)+'</b>. '
-      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | MWG <b>'+fmtShares(canBuyMwg2025)+'</b>.'+warningText;
+    $('status').innerHTML='Max additional at 20%: BSR <b>'+fmtShares(canBuyBsr)+'</b> | MCH <b>'+fmtShares(canBuyMch)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b> | MWG <b>'+fmtShares(canBuyMwg)+'</b> | FPT <b>'+fmtShares(canBuyFpt)+'</b>. '
+      +'At 20,25%: BSR <b>'+fmtShares(canBuyBsr2025)+'</b> | MCH <b>'+fmtShares(canBuyMch2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b> | MWG <b>'+fmtShares(canBuyMwg2025)+'</b> | FPT <b>'+fmtShares(canBuyFpt2025)+'</b>.'+warningText;
   }
 }
 
@@ -3000,7 +3005,7 @@ async function loadPrices(){
 
   // Only held/simulated symbols affect NAV; references do not trigger portfolio warnings.
   calc();
-  $('errorBanner').style.display=((bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(mwgOk||lastComputedTotalMwg===0))?'none':'block';
+  $('errorBanner').style.display=((bsrOk||lastComputedTotalBsr===0)&&(vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0)&&(mwgOk||lastComputedTotalMwg===0)&&(fptOk||lastComputedTotalFpt===0))?'none':'block';
 
   const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const fptCachedNow=getLastGoodFpt();
@@ -3069,7 +3074,7 @@ async function loadPrices(){
         : 'MWG awaiting live/manual price'));
   const vnindexText=vnindexOk ? 'VNINDEX '+vnindexSource+' '+$('vnindexPrice').value : 'VNINDEX reference unavailable';
   $('source').textContent='Checked '+t+' | '+bsrText+' | '+mchText+' | '+vicText+' | '+frtText+' | '+mwgText+' | '+bvhText+' | '+fptText+' | '+gasText+' | '+vnindexText
-    +' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)
+    +' | Total BSR: '+fmtShares(lastComputedTotalBsr)+' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)+' | Total MWG: '+fmtShares(lastComputedTotalMwg)+' | Total FPT: '+fmtShares(lastComputedTotalFpt)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
     +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official 11/12 closing snapshot prepared for 14/12/2026: BSR 21.70; MCH 122.00; BVH fallback 57.20. NAV1 '+fmtMoneyFull(NAV1)+'; 3 financing days deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
