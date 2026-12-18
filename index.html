@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 17-12-2026 time 08-54</title>
+<title>Last updated: 18-12-2026 time 16-08</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -228,7 +228,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
-  <div id="versionLine">Last updated: 17-12-2026 time 08-54</div>
+  <div id="versionLine">Last updated: 18-12-2026 time 16-08</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -579,7 +579,7 @@ body.locked #pinGate{display:flex}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">Official closing report 16/12/2026; prepared for 17/12/2026. MCH core 2,200 @123.018 (anchor 120.00); all other cores zero. Gross cost 270,640,000; purchase value 271,045,960; NAV1 64,632,700; reported NAV2 56,201,045; open P/L -8,431,655. One financing day deducted: 121,970.682 VND; prepared NAV2 56,079,074.318. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Official closing report 18/12/2026; prepared for 21/12/2026. MCH core 2,200 @123.018 (anchor 113.40); all other cores zero. Gross cost 270,640,000; purchase value 271,045,960; NAV1 64,632,700; reported NAV2 41,486,439; open P/L -23,146,261. Three financing days deducted: 365,912.046 VND; prepared NAV2 41,120,526.954. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
 <script src="https://widget.time.is/t.js"></script>
@@ -682,10 +682,10 @@ document.addEventListener("DOMContentLoaded", initPinGate);
 const COLLATERAL_WITHDRAWAL = 105000000; // tracked withdrawals, including 90,000,000 VND on 04/12/2026; already reflected in account base
 const NET_DEPOSIT_CAPITAL = 1219100456.518321; // historical net contributions less the confirmed 90,000,000 VND withdrawal; withdrawal is not a loss
 
-// Official closing snapshot 16/12/2026. Reserve one financing day for trading 17/12/2026.
+// Official closing snapshot 18/12/2026. Reserve three financing days for trading 21/12/2026.
 // Prior capital withdrawal retained in net contributions. Supersedes all intraday estimates.
 const NAV1 = 64632700;
-const PRIOR_SNAPSHOT_TOTAL_BUY = 246749570; // previous intraday estimate, informational only
+const PRIOR_SNAPSHOT_TOTAL_BUY = 271045960; // previous closing snapshot, informational only
 const SNAPSHOT_TOTAL_BUY = 271045960; // MCH 270,640,000 gross + 0.15% buy fee
 const BASE_VHM_QTY = 0;
 const BASE_GAS_QTY = 0;
@@ -694,13 +694,13 @@ const BASE_VIC_QTY = 0;
 const BASE_MCH_QTY = 2200;
 const BASE_FRT_QTY = 0;
 const BASE_CMG_QTY = 0;
-// Reported NAV2 and open P/L before tomorrow's financing deduction.
-const PRE_INTEREST_NAV2 = 56201045;
-const PRE_INTEREST_OPEN_PNL = -8431655;
-const PREPARED_INTEREST_DAYS = 1;
+// Reported NAV2 and open P/L before the three-day weekend financing deduction.
+const PRE_INTEREST_NAV2 = 41486439;
+const PRE_INTEREST_OPEN_PNL = -23146261;
+const PREPARED_INTEREST_DAYS = 3;
 const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
 const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
-// Deduct exactly one financing day from the new official snapshot.
+// Deduct exactly three financing days from the new official snapshot.
 const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
 const SNAPSHOT_OPEN_PNL = PRE_INTEREST_OPEN_PNL - PREPARED_TOTAL_INTEREST;
 const REALIZED_PNL = NAV1 - NET_DEPOSIT_CAPITAL;
@@ -712,7 +712,7 @@ const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest 
 const SELL_NET_FACTOR = 1 - SELL_FEE;
 const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
 
-// Gross core costs from the official closing report 16/12.
+// Gross core costs from the official closing report 18/12.
 const BASE_VHM_GROSS_COST = 0;
 const BASE_GAS_GROSS_COST = 0;
 const BASE_BVH_GROSS_COST = 0;
@@ -725,7 +725,7 @@ const BASE_CMG_GROSS_COST = 0;
 const MODEL_ANCHOR_VHM_PRICE_K = 55.0;
 const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
 const MODEL_ANCHOR_VIC_PRICE_K = 0;
-const MODEL_ANCHOR_MCH_PRICE_K = 120.00;
+const MODEL_ANCHOR_MCH_PRICE_K = 113.40;
 const MODEL_ANCHOR_FRT_PRICE_K = 0;
 const MODEL_ANCHOR_CMG_PRICE_K = 19.85;
 const INITIAL_LAST_VALID_VHM_PRICE_K = 55.0;
@@ -733,13 +733,13 @@ const INITIAL_LAST_VALID_LABEL = "04/12 close @55.0 (no VHM core)";
 const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
 const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
 const INITIAL_LAST_VALID_VIC_PRICE_K = 0;
-const INITIAL_LAST_VALID_MCH_PRICE_K = 120.00;
+const INITIAL_LAST_VALID_MCH_PRICE_K = 113.40;
 const INITIAL_LAST_VALID_FRT_PRICE_K = 0;
 const INITIAL_LAST_VALID_CMG_PRICE_K = 19.85;
 const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
 const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH core)";
 const INITIAL_LAST_VALID_VIC_LABEL = "No confirmed VIC quote; wait for live or enter manually";
-const INITIAL_LAST_VALID_MCH_LABEL = "16/12 supplied close @120.00";
+const INITIAL_LAST_VALID_MCH_LABEL = "18/12 supplied close @113.40";
 const INITIAL_LAST_VALID_FRT_LABEL = "No confirmed FRT quote; wait for live or enter manually";
 const INITIAL_LAST_VALID_CMG_LABEL = "10/12 confirmed CMG exit @19.85 (no CMG core)";
 
@@ -756,7 +756,7 @@ const TARGET_RATIO_24 = 0.24;
 const TARGET_RATIO_25 = 0.25;
 const AUTO_REFRESH_MS = 5000;
 
-// Prepared core for 17/12: MCH 2,200; all other cores zero.
+// Prepared core for 21/12: MCH 2,200; all other cores zero.
 // Two BUY and two SELL rows remain free for future trades in each symbol.
 const VHM_CONFIRMED_BUYS = [];
 const GAS_CONFIRMED_BUYS = [];
@@ -1065,10 +1065,10 @@ function bootstrapPersistentMchPrice(){
   let p=Number(safeStorageGet(MCH_CACHE_KEY));
   let ts=Number(safeStorageGet(MCH_CACHE_TS_KEY));
   let source=safeStorageGet(MCH_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0) || !(ts>=Date.parse('2026-12-16T17:21:42+07:00'))){
+  if(!(Number.isFinite(p)&&p>0) || !(ts>=Date.parse('2026-12-18T16:08:07+07:00'))){
     p=INITIAL_LAST_VALID_MCH_PRICE_K;
     if(!(p>0))return;
-    ts=Date.parse('2026-12-16T17:21:42+07:00');
+    ts=Date.parse('2026-12-18T16:08:07+07:00');
     source=INITIAL_LAST_VALID_MCH_LABEL;
     safeStorageSet(MCH_CACHE_KEY,p.toFixed(2));
     safeStorageSet(MCH_CACHE_TS_KEY,ts);
@@ -2399,7 +2399,7 @@ async function loadPrices(){
     +' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)
     +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
     +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 16/12/2026; prepared for 17/12/2026: MCH core 2,200, anchor 120.00. NAV1 '+fmtMoneyFull(NAV1)+'; one financing day deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
+    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 18/12/2026; prepared for 21/12/2026: MCH core 2,200, anchor 113.40. NAV1 '+fmtMoneyFull(NAV1)+'; three financing days deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
 
   }finally{
     btn.disabled=false;
