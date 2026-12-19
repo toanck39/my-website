@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Last updated: 18-12-2026 time 16-08</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/XNrnft2oEG4Vv+D0Bq0OXLkmKJ2Q1pg/a6m+DIAyg='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<title>Last updated: 19-12-2026 time 08-59</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -25,15 +29,14 @@ body{display:flex;justify-content:center;transition:background .2s,color .2s}
   border:1px solid var(--line);background:var(--card);border-radius:10px;
   padding:4px 10px;white-space:nowrap;
 }
-#time_is_link{color:var(--muted);text-decoration:none;font-size:18px;font-weight:900;animation:timeBlink 1s ease-in-out infinite}
-#Hanoi_z40a{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1;animation:timeBlink 1s ease-in-out infinite}
+#clockLabel{color:var(--muted);font-size:18px;font-weight:900;animation:timeBlink 1s ease-in-out infinite}
+#clock{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1;animation:timeBlink 1s ease-in-out infinite}
 h1{margin:0;font-size:clamp(17px,3vw,25px);font-weight:800}
 button{
   border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer;
   background:var(--card);color:var(--text);white-space:nowrap
 }
 button:disabled{opacity:.6;cursor:wait}
-.layout{display:grid;grid-template-columns:1fr 1.25fr;gap:6px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px}
 .section{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -52,7 +55,6 @@ input[readonly]{opacity:.85}
 .buytable td{padding:0 3px}
 .buytable .n{width:54px;text-align:center;font-size:11px;color:var(--muted);font-weight:800}
 .buytable input{font-size:16px;padding:5px 4px}
-.results{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center}
 .k{font-size:10px;color:var(--muted);font-weight:800}
 .v{margin-top:4px;font-size:clamp(16px,2.8vw,23px);font-weight:900;line-height:1}
@@ -62,46 +64,8 @@ input[readonly]{opacity:.85}
   display:none;background:#fff1f2;border:2px solid var(--red);color:#b91c1c;
   font-weight:900;text-align:center;border-radius:10px;padding:8px 10px;font-size:clamp(14px,3.5vw,19px)
 }
+#errorBanner.show{display:block}
 body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
-.maxVhmCard{
-  border-width:2px;
-  min-height:92px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.maxVhmCard .k{
-  font-size:14px;
-  font-weight:900;
-  line-height:1.15;
-}
-.maxVhmCard .v{
-  font-size:clamp(24px,4.2vw,34px);
-  font-weight:900;
-  line-height:1.05;
-}
-#collateralCashCard{
-  border-width:1px;
-}
-#collateralCashCard .k{font-size:10px;font-weight:800;line-height:normal}
-#collateralCashCard .v{margin-top:4px;font-size:clamp(16px,2.8vw,23px);font-weight:900;line-height:1}
-@media(max-width:820px){
-  .layout{grid-template-columns:1fr}
-  .results{grid-template-columns:1fr 1fr}
-  .top{align-items:flex-start}
-  .titleClock{gap:7px}
-  .clockWrap{padding:4px 8px}
-  #Hanoi_z40a{font-size:52px}
-  .actions{flex-direction:column}
-  h1{font-size:18px}
-  .maxVhmCard{min-height:104px}
-  .maxVhmCard .k{font-size:16px}
-  .maxVhmCard .v{font-size:32px}
-  #collateralCashCard .k{font-size:10px}
-  #collateralCashCard .v{font-size:clamp(16px,2.8vw,23px)}
-}
-
-
 .indexSection{
   border:1px solid var(--line);
   border-radius:12px;
@@ -118,7 +82,6 @@ body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
   text-align:left;
 }
 .indexBody{padding:7px;display:grid;gap:6px}
-.assetTop{display:grid;grid-template-columns:1fr 1.25fr;gap:6px;align-items:start}
 .assetSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .generalResults{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .assetResults{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
@@ -132,12 +95,16 @@ body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
 .maxAssetCard .k{font-size:13px;font-weight:900;line-height:1.15}
 .maxAssetCard .v{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.05}
 @media(max-width:820px){
-  .assetTop{grid-template-columns:1fr}
+  .top{align-items:flex-start}
+  .titleClock{gap:7px}
+  .clockWrap{padding:4px 8px}
+  #clock{font-size:52px}
+  .actions{flex-direction:column}
+  h1{font-size:18px}
   .assetSummary,.generalResults,.assetResults{grid-template-columns:1fr 1fr}
 }
 @media(max-width:430px){
   .indexTitle{font-size:14px}
-  .assetSummary,.generalResults,.assetResults{grid-template-columns:1fr 1fr}
   .maxAssetCard{min-height:100px}
 }
 
@@ -145,7 +112,7 @@ body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
 body.locked .app{display:none}
 #pinGate{
   display:none;position:fixed;inset:0;z-index:9999;
-  background:#ffffff;align-items:center;justify-content:center;padding:20px;
+  background:#ffffff;align-items:center;justify-content:center
 }
 body.locked #pinGate{display:flex}
 .pinCard{
@@ -166,17 +133,8 @@ body.locked #pinGate{display:flex}
 #pinMsg{min-height:18px;margin-top:8px;font-size:12px;font-weight:800;color:#dc2626}
 .lockBtn{font-size:12px;padding:7px 9px}
 
-
-.stressLow{
-  font-size:12px !important;
-  font-weight:700 !important;
-  opacity:.78;
-}
-#status,#source{
-  font-size:10px !important;
-  font-weight:500;
-  opacity:.78;
-}
+.stressLow{font-size:12px !important;font-weight:700 !important;opacity:.78}
+#status,#source{font-size:10px !important;font-weight:500;opacity:.78}
 #versionLine{
   font-size:12px;
   line-height:1.2;
@@ -189,14 +147,8 @@ body.locked #pinGate{display:flex}
   background:var(--card);
   letter-spacing:.3px;
 }
-@keyframes timeBlink{
-  0%,100%{opacity:1}
-  50%{opacity:.30}
-}
-@media (max-width:430px){
-  #versionLine{font-size:12px;padding:10px 7px;}
-}
-
+@keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
+@media(max-width:430px){#versionLine{padding:10px 7px}}
 </style>
 </head>
 <body class="locked">
@@ -205,9 +157,9 @@ body.locked #pinGate{display:flex}
   <div class="pinCard">
     <div class="pinTitle">Portfolio Access</div>
     <div class="pinSub">Enter PIN to unlock</div>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="••••">
-    <button class="pinBtn" onclick="unlockPage()">Unlock</button>
-    <div id="pinMsg"></div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN">
+    <button class="pinBtn" id="unlockBtn" type="button">Unlock</button>
+    <div id="pinMsg" role="alert"></div>
   </div>
 </div>
 
@@ -216,1534 +168,365 @@ body.locked #pinGate{display:flex}
     <div class="titleClock">
       <h1>Portfolio Capacity Monitor</h1>
       <div class="clockWrap">
-        <a href="https://time.is/Hanoi" id="time_is_link" rel="nofollow">Time.is</a>
-        <span id="Hanoi_z40a"></span>
+        <span id="clockLabel">Hanoi</span>
+        <span id="clock"></span>
       </div>
     </div>
     <div class="actions">
-      <button id="themeBtn" onclick="toggleTheme()">☾ Dark</button>
-      <button id="refreshBtn" onclick="loadPrices()">↻ Refresh</button>
-      <button class="lockBtn" onclick="lockPage()">🔒 Lock</button>
+      <button id="themeBtn" type="button">☾ Dark</button>
+      <button id="refreshBtn" type="button">↻ Refresh</button>
+      <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
-  <div id="versionLine">Last updated: 18-12-2026 time 16-08</div>
+  <div id="versionLine">Last updated: 19-12-2026 time 08-59</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
     <div class="indexBody">
       <div class="panel">
-        <div class="section">MCH & VIC & FRT CORE / LIVE PRICE</div>
-        <div class="grid">
-          <div class="box">
-            <label>MCH core</label>
-            <input id="baseMchQty" type="number" value="2200" readonly>
-            <div class="unit">2,200 @ 123.018</div>
-          </div>
-          <div class="box">
-            <label>Current MCH price</label>
-            <input id="mchPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="mchLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>VIC core</label>
-            <input id="baseVicQty" type="number" value="0" readonly>
-            <div class="unit">0 @ -</div>
-          </div>
-          <div class="box">
-            <label>Current VIC price</label>
-            <input id="vicPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="vicLive" class="live">price not loaded</div>
-          </div>
-          <div class="box">
-            <label>FRT core</label>
-            <input id="baseFrtQty" type="number" value="0" readonly>
-            <div class="unit">0 @ -</div>
-          </div>
-          <div class="box">
-            <label>Current FRT price</label>
-            <input id="frtPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-            <div id="frtLive" class="live">price not loaded</div>
-          </div>
-          <div class="box" hidden style="display:none">
-            <label>CMG core</label>
-            <input id="baseCmgQty" type="number" value="0" readonly>
-            <div class="unit">0 @ -</div>
-          </div>
-          <div class="box" hidden style="display:none">
-            <label>Current CMG price</label>
-            <input id="cmgPrice" type="number" value="" placeholder="Last valid / live" step="0.01" min="0" inputmode="decimal">
-            <div id="cmgLive" class="live">price not loaded</div>
-          </div>
-          <div class="box" hidden style="display:none">
-            <label>VHM core</label>
-            <input id="baseVhmQty" type="number" value="0" readonly>
-            <div class="unit">0 @ -</div>
-          </div>
-          <div class="box" hidden style="display:none">
-            <label>Current VHM price</label>
-            <input id="vhmPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
-            <div id="vhmLive" class="live">price not loaded</div>
-          </div>
-
-        </div>
+        <div class="section" id="coreTitle"></div>
+        <div class="grid" id="coreGrid"></div>
       </div>
 
       <div class="generalResults">
-        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">271,045,960</div></div>
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
         <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
         <div class="result"><div class="k">Collateral ratio</div><div id="ratioOut" class="v">-</div></div>
         <div class="result"><div class="k">Open P/L</div><div id="openPnlOut" class="v stressLow">-</div></div>
         <div class="result"><div class="k">Total account P/L</div><div id="totalPnlOut" class="v stressLow">-</div></div>
-        <div class="result" id="collateralCashCard"><div class="k">Collateral to add / available to withdraw</div><div id="collateralCashOut" class="v">-</div></div>
+        <div class="result"><div class="k">Collateral to add / available to withdraw</div><div id="collateralCashOut" class="v">-</div></div>
         <div class="result"><div class="k">Buying power (VND)</div><div id="bpOut" class="v">-</div></div>
         <div class="result"><div class="k">Daily financing interest 0.045%</div><div id="dailyInterestOut" class="v warning">-</div></div>
       </div>
     </div>
   </div>
 
-  <div class="indexSection" id="mchIndexSection">
-    <div class="indexTitle">MCH INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total MCH</div><div id="totalMchOut" class="v neutral">2,200</div></div>
-        <div class="result"><div class="k">MCH average cost</div><div id="avgMchCostOut" class="v neutral">123.018</div></div>
-        <div class="result"><div class="k">MCH current value</div><div id="mchCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">MCH market P/L</div><div id="mchMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 MCH BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="mchBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 MCH SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="mchSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional MCH (20%) <span id="mchMaxQuote"></span></div><div id="mchBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional MCH at 20,25%</div><div id="mchBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 20.5% collateral</div><div id="mchBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 21% collateral</div><div id="mchBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 22% collateral</div><div id="mchBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 23% collateral</div><div id="mchBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 24% collateral</div><div id="mchBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max MCH at 25% collateral</div><div id="mchBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="indexSection" id="vicIndexSection">
-    <div class="indexTitle">VIC INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total VIC</div><div id="totalVicOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">VIC average cost</div><div id="avgVicCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">VIC current value</div><div id="vicCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">VIC market P/L</div><div id="vicMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 VIC BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="vicBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 VIC SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="vicSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional VIC (20%) <span id="vicMaxQuote"></span></div><div id="vicBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional VIC at 20,25%</div><div id="vicBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 20.5% collateral</div><div id="vicBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 21% collateral</div><div id="vicBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 22% collateral</div><div id="vicBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 23% collateral</div><div id="vicBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 24% collateral</div><div id="vicBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VIC at 25% collateral</div><div id="vicBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="indexSection" id="frtIndexSection">
-    <div class="indexTitle">FRT INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total FRT</div><div id="totalFrtOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">FRT average cost</div><div id="avgFrtCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">FRT current value</div><div id="frtCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">FRT market P/L</div><div id="frtMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 FRT BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="frtBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 FRT SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="frtSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional FRT (20%) <span id="frtMaxQuote"></span></div><div id="frtBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional FRT at 20,25%</div><div id="frtBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 20.5% collateral</div><div id="frtBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 21% collateral</div><div id="frtBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 22% collateral</div><div id="frtBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 23% collateral</div><div id="frtBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 24% collateral</div><div id="frtBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max FRT at 25% collateral</div><div id="frtBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="indexSection" id="cmgIndexSection" hidden style="display:none">
-    <div class="indexTitle">CMG INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total CMG</div><div id="totalCmgOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">CMG average cost</div><div id="avgCmgCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">CMG current value</div><div id="cmgCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">CMG market P/L</div><div id="cmgMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 CMG BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="cmgBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 CMG SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="cmgSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional CMG (20%) <span id="cmgMaxQuote"></span></div><div id="cmgBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional CMG at 20,25%</div><div id="cmgBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 20.5% collateral</div><div id="cmgBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 21% collateral</div><div id="cmgBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 22% collateral</div><div id="cmgBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 23% collateral</div><div id="cmgBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 24% collateral</div><div id="cmgBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max CMG at 25% collateral</div><div id="cmgBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="indexSection" id="vhmIndexSection" hidden style="display:none">
-    <div class="indexTitle">VHM INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total VHM</div><div id="totalVhmOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">VHM average cost</div><div id="avgVhmCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">VHM current value</div><div id="vhmCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">VHM market P/L</div><div id="vhmMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 VHM BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="buyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 VHM SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="sellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional VHM (20%) <span id="vhmMaxQuote"></span></div><div id="vhmBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional VHM at 20,25%</div><div id="vhmBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 20.5% collateral</div><div id="vhmBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 21% collateral</div><div id="vhmBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 22% collateral</div><div id="vhmBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 23% collateral</div><div id="vhmBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 24% collateral</div><div id="vhmBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max VHM at 25% collateral</div><div id="vhmBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="indexSection" id="bvhIndexSection" hidden style="display:none">
-    <div class="indexTitle">BVH INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total BVH</div><div id="totalBvhOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">BVH average cost</div><div id="avgBvhCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">BVH current value</div><div id="bvhCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">BVH market P/L</div><div id="bvhMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 BVH BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="bvhBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 BVH SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="bvhSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional BVH (20%) <span id="bvhMaxQuote"></span></div><div id="bvhBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional BVH at 20,25%</div><div id="bvhBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 20.5% collateral</div><div id="bvhBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 21% collateral</div><div id="bvhBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 22% collateral</div><div id="bvhBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 23% collateral</div><div id="bvhBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 24% collateral</div><div id="bvhBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max BVH at 25% collateral</div><div id="bvhBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="indexSection" id="gasIndexSection" hidden style="display:none">
-    <div class="indexTitle">GAS INDEX</div>
-    <div class="indexBody">
-      <div class="assetSummary">
-        <div class="result"><div class="k">Total GAS</div><div id="totalGasOut" class="v neutral">0</div></div>
-        <div class="result"><div class="k">GAS average cost</div><div id="avgGasCostOut" class="v neutral">0.000</div></div>
-        <div class="result"><div class="k">GAS current value</div><div id="gasCurrentValueOut" class="v neutral">-</div></div>
-        <div class="result"><div class="k">GAS market P/L</div><div id="gasMarketPnlOut" class="v">-</div></div>
-      </div>
-
-      <div class="panel">
-        <div class="section">2 GAS BUY LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Buy quantity</th><th>Buy price (k)</th></tr></thead>
-          <tbody id="gasBuyRows"></tbody>
-        </table>
-        <div class="section" style="margin-top:8px">2 GAS SELL LOTS</div>
-        <table class="buytable">
-          <thead><tr><th>Symbol / lot</th><th>Sell quantity</th><th>Sell price (k)</th></tr></thead>
-          <tbody id="gasSellRows"></tbody>
-        </table>
-      </div>
-
-      <div class="assetResults">
-        <div class="result maxAssetCard"><div class="k">Max additional GAS (20%) <span id="gasMaxQuote"></span></div><div id="gasBuyOut" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max additional GAS at 20,25%</div><div id="gasBuy2025Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 20.5% collateral</div><div id="gasBuy205Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 21% collateral</div><div id="gasBuy21Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 22% collateral</div><div id="gasBuy22Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 23% collateral</div><div id="gasBuy23Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 24% collateral</div><div id="gasBuy24Out" class="v">-</div></div>
-        <div class="result maxAssetCard"><div class="k">Max GAS at 25% collateral</div><div id="gasBuy25Out" class="v">-</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="section">MARKET REFERENCES</div>
-    <div class="grid">
-      <div class="box">
-        <label>Current BVH price (reference only)</label>
-        <input id="bvhPrice" type="number" value="" placeholder="Last valid / live" step="0.05" min="0" inputmode="decimal">
-        <div id="bvhLive" class="live">price not loaded</div>
-      </div>
-      <div class="box">
-        <label>Current GAS price (reference only)</label>
-        <input id="gasPrice" type="number" value="" placeholder="Last valid / live" step="0.1" min="0" inputmode="decimal">
-        <div id="gasLive" class="live">price not loaded</div>
-      </div>
-      <div class="box">
-        <label>Current VNINDEX (reference only)</label>
-        <input id="vnindexPrice" type="number" value="0" step="0.01" min="0" inputmode="decimal">
-        <div id="vnindexLive" class="live">index not loaded</div>
-        <div class="unit">Market reference only; excluded from NAV</div>
-      </div>
-    </div>
-  </div>
+  <div id="assetSections"></div>
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
   <div id="source" class="footer">Official closing report 18/12/2026; prepared for 21/12/2026. MCH core 2,200 @123.018 (anchor 113.40); all other cores zero. Gross cost 270,640,000; purchase value 271,045,960; NAV1 64,632,700; reported NAV2 41,486,439; open P/L -23,146,261. Three financing days deducted: 365,912.046 VND; prepared NAV2 41,120,526.954. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 
-<script src="https://widget.time.is/t.js"></script>
 <script>
-time_is_widget.init({
-  Hanoi_z40a:{time_format:"hours:minutes:seconds"}
-});
-</script>
+"use strict";
+(function(){
 
-<script>
+/* ───────── Anti-framing (clickjacking) ───────── */
+try{ if(window.top!==window.self) throw 0; }
+catch(e){ document.documentElement.textContent=""; throw new Error("Framing blocked"); }
 
-const PIN_HASH = "2cec8cf0e321c284fa0c2ebef804aac18bf1cbb85546f89e7e3d0b6aa8b9d2cf";
-const AUTH_DATE_KEY = "pcm_pin_ok_date";
-let midnightTimer = null;
-
-function localDateKey(){
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,"0");
-  const day = String(d.getDate()).padStart(2,"0");
-  return `${y}-${m}-${day}`;
-}
-
-async function sha256Hex(s){
-  const data = new TextEncoder().encode(s);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-
-function scheduleMidnightReset(){
-  if(midnightTimer) clearTimeout(midnightTimer);
-
-  const now = new Date();
-  const nextMidnight = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()+1,
-    0, 0, 0, 100
-  );
-
-  midnightTimer = setTimeout(()=>{
-    localStorage.removeItem(AUTH_DATE_KEY);
-    lockPage(false);
-    scheduleMidnightReset();
-  }, nextMidnight.getTime() - now.getTime());
-}
-
-async function unlockPage(){
-  const input = document.getElementById("pinInput");
-  const msg = document.getElementById("pinMsg");
-  const entered = (input.value || "").trim();
-
-  if(await sha256Hex(entered) === PIN_HASH){
-    localStorage.setItem(AUTH_DATE_KEY, localDateKey());
-    document.body.classList.remove("locked");
-    msg.textContent="";
-    input.value="";
-    scheduleMidnightReset();
-  } else {
-    msg.textContent="Incorrect PIN";
-    input.select();
+/* ───────── Helpers ───────── */
+const $=id=>document.getElementById(id);
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,String(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function el(tag,props,...kids){
+  const e=document.createElement(tag);
+  if(props)for(const [k,v] of Object.entries(props)){
+    if(k==="class")e.className=v;
+    else if(k==="text")e.textContent=v;
+    else e.setAttribute(k,v);
   }
+  for(const c of kids)if(c!=null)e.append(c);
+  return e;
 }
-
-function lockPage(clearDailyAuth=true){
-  if(clearDailyAuth) localStorage.removeItem(AUTH_DATE_KEY);
-
-  document.body.classList.add("locked");
-  const input=document.getElementById("pinInput");
-  const msg=document.getElementById("pinMsg");
-
-  if(msg) msg.textContent="";
-  if(input){
-    input.value="";
-    setTimeout(()=>input.focus(),50);
-  }
-}
-
-function initPinGate(){
-  const unlockedToday = localStorage.getItem(AUTH_DATE_KEY) === localDateKey();
-
-  if(unlockedToday){
-    document.body.classList.remove("locked");
-  } else {
-    localStorage.removeItem(AUTH_DATE_KEY);
-    document.body.classList.add("locked");
-    setTimeout(()=>document.getElementById("pinInput")?.focus(),50);
-  }
-
-  const input=document.getElementById("pinInput");
-  input?.addEventListener("keydown",e=>{
-    if(e.key==="Enter") unlockPage();
-  });
-
-  scheduleMidnightReset();
-}
-
-document.addEventListener("DOMContentLoaded", initPinGate);
-
-const COLLATERAL_WITHDRAWAL = 105000000; // tracked withdrawals, including 90,000,000 VND on 04/12/2026; already reflected in account base
-const NET_DEPOSIT_CAPITAL = 1219100456.518321; // historical net contributions less the confirmed 90,000,000 VND withdrawal; withdrawal is not a loss
-
-// Official closing snapshot 18/12/2026. Reserve three financing days for trading 21/12/2026.
-// Prior capital withdrawal retained in net contributions. Supersedes all intraday estimates.
-const NAV1 = 64632700;
-const PRIOR_SNAPSHOT_TOTAL_BUY = 271045960; // previous closing snapshot, informational only
-const SNAPSHOT_TOTAL_BUY = 271045960; // MCH 270,640,000 gross + 0.15% buy fee
-const BASE_VHM_QTY = 0;
-const BASE_GAS_QTY = 0;
-const BASE_BVH_QTY = 0;
-const BASE_VIC_QTY = 0;
-const BASE_MCH_QTY = 2200;
-const BASE_FRT_QTY = 0;
-const BASE_CMG_QTY = 0;
-// Reported NAV2 and open P/L before the three-day weekend financing deduction.
-const PRE_INTEREST_NAV2 = 41486439;
-const PRE_INTEREST_OPEN_PNL = -23146261;
-const PREPARED_INTEREST_DAYS = 3;
-const PREPARED_DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * 0.00045;
-const PREPARED_TOTAL_INTEREST = PREPARED_DAILY_INTEREST * PREPARED_INTEREST_DAYS;
-// Deduct exactly three financing days from the new official snapshot.
-const SNAPSHOT_NAV2 = PRE_INTEREST_NAV2 - PREPARED_TOTAL_INTEREST;
-const SNAPSHOT_OPEN_PNL = PRE_INTEREST_OPEN_PNL - PREPARED_TOTAL_INTEREST;
-const REALIZED_PNL = NAV1 - NET_DEPOSIT_CAPITAL;
-
-const BUY_FEE = 0.0015;                 // 0.15%
-const SELL_FEE = 0.0025;                // 0.25%
-const DAILY_RATE = 0.00045;             // 0.045% per day
-const SETTLEMENT_DAYS = 2;              // MegaBot mark-to-liquidation interest reserve
-const SELL_NET_FACTOR = 1 - SELL_FEE;
-const MARK_TO_LIQUIDATION_FACTOR = SELL_NET_FACTOR * (1 - DAILY_RATE * SETTLEMENT_DAYS);
-
-// Gross core costs from the official closing report 18/12.
-const BASE_VHM_GROSS_COST = 0;
-const BASE_GAS_GROSS_COST = 0;
-const BASE_BVH_GROSS_COST = 0;
-const BASE_VIC_GROSS_COST = 0;
-const BASE_MCH_GROSS_COST = 270640000;
-const BASE_FRT_GROSS_COST = 0;
-const BASE_CMG_GROSS_COST = 0;
-
-// Official MCH closing price as reference anchor; other fallbacks unchanged.
-const MODEL_ANCHOR_VHM_PRICE_K = 55.0;
-const MODEL_ANCHOR_BVH_PRICE_K = 57.20;
-const MODEL_ANCHOR_VIC_PRICE_K = 0;
-const MODEL_ANCHOR_MCH_PRICE_K = 113.40;
-const MODEL_ANCHOR_FRT_PRICE_K = 0;
-const MODEL_ANCHOR_CMG_PRICE_K = 19.85;
-const INITIAL_LAST_VALID_VHM_PRICE_K = 55.0;
-const INITIAL_LAST_VALID_LABEL = "04/12 close @55.0 (no VHM core)";
-const INITIAL_LAST_VALID_GAS_PRICE_K = 0;
-const INITIAL_LAST_VALID_BVH_PRICE_K = 57.20;
-const INITIAL_LAST_VALID_VIC_PRICE_K = 0;
-const INITIAL_LAST_VALID_MCH_PRICE_K = 113.40;
-const INITIAL_LAST_VALID_FRT_PRICE_K = 0;
-const INITIAL_LAST_VALID_CMG_PRICE_K = 19.85;
-const INITIAL_LAST_VALID_GAS_LABEL = "no GAS base position";
-const INITIAL_LAST_VALID_BVH_LABEL = "04/12 confirmed BVH exit @57.20 (no BVH core)";
-const INITIAL_LAST_VALID_VIC_LABEL = "No confirmed VIC quote; wait for live or enter manually";
-const INITIAL_LAST_VALID_MCH_LABEL = "18/12 supplied close @113.40";
-const INITIAL_LAST_VALID_FRT_LABEL = "No confirmed FRT quote; wait for live or enter manually";
-const INITIAL_LAST_VALID_CMG_LABEL = "10/12 confirmed CMG exit @19.85 (no CMG core)";
-
-const REMAINING_TOTAL_BUY = SNAPSHOT_TOTAL_BUY;
-const DAILY_INTEREST = SNAPSHOT_TOTAL_BUY * DAILY_RATE;
-
-const REQUIRED_RATIO = 0.20;
-const TARGET_RATIO_2025 = 0.2025;
-const TARGET_RATIO_205 = 0.205;
-const TARGET_RATIO_21 = 0.21;
-const TARGET_RATIO_22 = 0.22;
-const TARGET_RATIO_23 = 0.23;
-const TARGET_RATIO_24 = 0.24;
-const TARGET_RATIO_25 = 0.25;
-const AUTO_REFRESH_MS = 5000;
-
-// Prepared core for 21/12: MCH 2,200; all other cores zero.
-// Two BUY and two SELL rows remain free for future trades in each symbol.
-const VHM_CONFIRMED_BUYS = [];
-const GAS_CONFIRMED_BUYS = [];
-const BVH_CONFIRMED_BUYS = [];
-const VIC_CONFIRMED_BUYS = [];
-const MCH_CONFIRMED_BUYS = [];
-const FRT_CONFIRMED_BUYS = [];
-const CMG_CONFIRMED_BUYS = [];
-let lastComputedTotalBuy = SNAPSHOT_TOTAL_BUY;
-let lastComputedTotalVhm = BASE_VHM_QTY;
-let lastComputedTotalGas = BASE_GAS_QTY;
-let lastComputedTotalBvh = BASE_BVH_QTY;
-let lastComputedTotalVic = BASE_VIC_QTY;
-let lastComputedTotalMch = BASE_MCH_QTY;
-let lastComputedTotalFrt = BASE_FRT_QTY;
-let lastComputedTotalCmg = BASE_CMG_QTY;
-
-// Persistent VHM last-valid-price memory for Android/desktop.
-// Priority on feed failure: explicit manual override -> persistent last valid price.
-// Confirmed VHM exit anchor at 55.4 bootstraps an empty cache;
-// every successful LIVE quote permanently replaces it, including tomorrow's close.
-const VHM_CACHE_KEY = "megabot_vhm_last_valid_v40_k";
-const VHM_CACHE_TS_KEY = "megabot_vhm_last_valid_v40_ts";
-const VHM_CACHE_SOURCE_KEY = "megabot_vhm_last_valid_v40_source";
-let sessionLastValidVhm = null;
-let vhmManualOverride = false;
-
-
-// Persistent GAS last-valid-price memory. GAS starts with no core holding and becomes part of NAV only after a GAS BUY lot is entered.
-const GAS_CACHE_KEY = "megabot_gas_last_valid_v1_k";
-const GAS_CACHE_TS_KEY = "megabot_gas_last_valid_v1_ts";
-const GAS_CACHE_SOURCE_KEY = "megabot_gas_last_valid_v1_source";
-let sessionLastValidGas = null;
-let gasManualOverride = false;
-
-
-// Persistent BVH last-valid-price memory. BVH has no core holding; quote retained for future trades.
-const BVH_CACHE_KEY = "megabot_bvh_last_valid_v9_k";
-const BVH_CACHE_TS_KEY = "megabot_bvh_last_valid_v9_ts";
-const BVH_CACHE_SOURCE_KEY = "megabot_bvh_last_valid_v9_source";
-let sessionLastValidBvh = null;
-let bvhManualOverride = false;
-
-// Persistent VIC last-valid-price memory. VIC has no core holding; quote retained for future trades.
-const VIC_CACHE_KEY = "megabot_vic_last_valid_v1_k";
-const VIC_CACHE_TS_KEY = "megabot_vic_last_valid_v1_ts";
-const VIC_CACHE_SOURCE_KEY = "megabot_vic_last_valid_v1_source";
-let sessionLastValidVic = null;
-let vicManualOverride = false;
-// Persistent MCH last-valid-price memory for live/manual valuation.
-const MCH_CACHE_KEY = "megabot_mch_last_valid_v8_k";
-const MCH_CACHE_TS_KEY = "megabot_mch_last_valid_v8_ts";
-const MCH_CACHE_SOURCE_KEY = "megabot_mch_last_valid_v8_source";
-let sessionLastValidMch = null;
-let mchManualOverride = false;
-// Persistent FRT last-valid-price memory. FRT has no core holding; quote retained for future trades.
-const FRT_CACHE_KEY = "megabot_frt_last_valid_v1_k";
-const FRT_CACHE_TS_KEY = "megabot_frt_last_valid_v1_ts";
-const FRT_CACHE_SOURCE_KEY = "megabot_frt_last_valid_v1_source";
-let sessionLastValidFrt = null;
-let frtManualOverride = false;
-
-
-// Persistent CMG last-valid-price memory. CMG has a confirmed core holding.
-const CMG_CACHE_KEY = "megabot_cmg_last_valid_v6_k";
-const CMG_CACHE_TS_KEY = "megabot_cmg_last_valid_v6_ts";
-const CMG_CACHE_SOURCE_KEY = "megabot_cmg_last_valid_v6_source";
-let sessionLastValidCmg = null;
-let cmgManualOverride = false;
-
-const $ = id => document.getElementById(id);
-let loading=false;
-
-function safeStorageGet(key){
-  try{return localStorage.getItem(key)}catch(e){return null}
-}
-function safeStorageSet(key,value){
-  try{localStorage.setItem(key,String(value));return true}catch(e){return false}
-}
-// Start a fresh persistent cache from the latest 30/10 user-reported execution price.
-// This deliberately ignores older cache namespaces so Android cannot resurrect a stale intraday price.
-function bootstrapPersistentVhmPrice(){
-  let p=Number(safeStorageGet(VHM_CACHE_KEY));
-  let ts=Number(safeStorageGet(VHM_CACHE_TS_KEY));
-  let source=safeStorageGet(VHM_CACHE_SOURCE_KEY);
-
-  if(!(Number.isFinite(p)&&p>0)){
-    p=INITIAL_LAST_VALID_VHM_PRICE_K;
-    ts=Date.now();
-    source=INITIAL_LAST_VALID_LABEL;
-    safeStorageSet(VHM_CACHE_KEY,p.toFixed(1));
-    safeStorageSet(VHM_CACHE_TS_KEY,ts);
-    safeStorageSet(VHM_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidVhm={price:p,ts,source};
-  try{
-    [
-      "megabot_vhm_last_good_k","megabot_vhm_last_good_ts",
-      "megabot_vhm_last_good_v2_k","megabot_vhm_last_good_v2_ts",
-      "megabot_vhm_last_valid_v3_k","megabot_vhm_last_valid_v3_ts","megabot_vhm_last_valid_v3_source",
-      "megabot_vhm_last_valid_v7_k","megabot_vhm_last_valid_v7_ts","megabot_vhm_last_valid_v7_source"
-    ].forEach(k=>localStorage.removeItem(k));
-  }catch(e){}
-}
-function saveLastGoodVhm(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidVhm={price:p,ts,source};
-  safeStorageSet(VHM_CACHE_KEY,p.toFixed(1));
-  safeStorageSet(VHM_CACHE_TS_KEY,ts);
-  safeStorageSet(VHM_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodVhm(){
-  const p=Number(safeStorageGet(VHM_CACHE_KEY));
-  const ts=Number(safeStorageGet(VHM_CACHE_TS_KEY));
-  const source=safeStorageGet(VHM_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidVhm={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidVhm && Number.isFinite(sessionLastValidVhm.price) && sessionLastValidVhm.price>0){
-    return {...sessionLastValidVhm,age:Math.max(0,Date.now()-sessionLastValidVhm.ts)};
-  }
-  return null;
-}
-function formatCacheAge(ms){
-  const sec=Math.floor(ms/1000);
-  if(sec<60)return sec+'s old';
-  const min=Math.floor(sec/60);
-  if(min<60)return min+'m old';
-  const hr=Math.floor(min/60);
-  if(hr<24)return hr+'h '+(min%60)+'m old';
-  const day=Math.floor(hr/24);
-  return day+'d '+(hr%24)+'h old';
-}
-function restoreLastGoodVhm(){
-  bootstrapPersistentVhmPrice();
-  const cached=getLastGoodVhm();
-  if(cached){
-    $('vhmPrice').value=cached.price.toFixed(1);
-    $('vhmLive').textContent='LAST VALID '+cached.price.toFixed(1)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('vhmLive').className='live neutral';
-    return true;
-  }
-  $('vhmLive').textContent='NO LAST VALID PRICE · enter manual price';
-  $('vhmLive').className='live warning';
-  return false;
-}
-
-function bootstrapPersistentGasPrice(){
-  let p=Number(safeStorageGet(GAS_CACHE_KEY));
-  let ts=Number(safeStorageGet(GAS_CACHE_TS_KEY));
-  let source=safeStorageGet(GAS_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0)){
-    sessionLastValidGas=null;
-    return;
-  }
-  sessionLastValidGas={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodGas(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidGas={price:p,ts,source};
-  safeStorageSet(GAS_CACHE_KEY,p.toFixed(1));
-  safeStorageSet(GAS_CACHE_TS_KEY,ts);
-  safeStorageSet(GAS_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodGas(){
-  const p=Number(safeStorageGet(GAS_CACHE_KEY));
-  const ts=Number(safeStorageGet(GAS_CACHE_TS_KEY));
-  const source=safeStorageGet(GAS_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidGas={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidGas && Number.isFinite(sessionLastValidGas.price) && sessionLastValidGas.price>0){
-    return {...sessionLastValidGas,age:Math.max(0,Date.now()-sessionLastValidGas.ts)};
-  }
-  return null;
-}
-function restoreLastGoodGas(){
-  bootstrapPersistentGasPrice();
-  const cached=getLastGoodGas();
-  if(cached){
-    $('gasPrice').value=cached.price.toFixed(1);
-    $('gasLive').textContent='LAST VALID '+cached.price.toFixed(1)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('gasLive').className='live neutral';
-    return true;
-  }
-  $('gasPrice').value='';
-  $('gasLive').textContent='NO LAST VALID PRICE · waiting for live GAS';
-  $('gasLive').className='live warning';
-  return false;
-}
-
-function bootstrapPersistentBvhPrice(){
-  let p=Number(safeStorageGet(BVH_CACHE_KEY));
-  let ts=Number(safeStorageGet(BVH_CACHE_TS_KEY));
-  let source=safeStorageGet(BVH_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0)){
-    p=INITIAL_LAST_VALID_BVH_PRICE_K;
-    if(!(p>0))return;
-    ts=Date.now();
-    source=INITIAL_LAST_VALID_BVH_LABEL;
-    safeStorageSet(BVH_CACHE_KEY,p.toFixed(2));
-    safeStorageSet(BVH_CACHE_TS_KEY,ts);
-    safeStorageSet(BVH_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidBvh={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodBvh(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidBvh={price:p,ts,source};
-  safeStorageSet(BVH_CACHE_KEY,p.toFixed(2));
-  safeStorageSet(BVH_CACHE_TS_KEY,ts);
-  safeStorageSet(BVH_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodBvh(){
-  const p=Number(safeStorageGet(BVH_CACHE_KEY));
-  const ts=Number(safeStorageGet(BVH_CACHE_TS_KEY));
-  const source=safeStorageGet(BVH_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidBvh={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidBvh && Number.isFinite(sessionLastValidBvh.price) && sessionLastValidBvh.price>0){
-    return {...sessionLastValidBvh,age:Math.max(0,Date.now()-sessionLastValidBvh.ts)};
-  }
-  return null;
-}
-function restoreLastGoodBvh(){
-  bootstrapPersistentBvhPrice();
-  const cached=getLastGoodBvh();
-  if(cached){
-    $('bvhPrice').value=cached.price.toFixed(2);
-    $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('bvhLive').className='live neutral';
-    return true;
-  }
-  $('bvhPrice').value='';
-  $('bvhLive').textContent='NO LAST VALID PRICE · waiting for live BVH';
-  $('bvhLive').className='live warning';
-  return false;
-}
-
-function bootstrapPersistentVicPrice(){
-  let p=Number(safeStorageGet(VIC_CACHE_KEY));
-  let ts=Number(safeStorageGet(VIC_CACHE_TS_KEY));
-  let source=safeStorageGet(VIC_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0)){
-    p=INITIAL_LAST_VALID_VIC_PRICE_K;
-    if(!(p>0))return;
-    ts=Date.now();
-    source=INITIAL_LAST_VALID_VIC_LABEL;
-    safeStorageSet(VIC_CACHE_KEY,p.toFixed(2));
-    safeStorageSet(VIC_CACHE_TS_KEY,ts);
-    safeStorageSet(VIC_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidVic={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodVic(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidVic={price:p,ts,source};
-  safeStorageSet(VIC_CACHE_KEY,p.toFixed(2));
-  safeStorageSet(VIC_CACHE_TS_KEY,ts);
-  safeStorageSet(VIC_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodVic(){
-  const p=Number(safeStorageGet(VIC_CACHE_KEY));
-  const ts=Number(safeStorageGet(VIC_CACHE_TS_KEY));
-  const source=safeStorageGet(VIC_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidVic={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidVic && Number.isFinite(sessionLastValidVic.price) && sessionLastValidVic.price>0){
-    return {...sessionLastValidVic,age:Math.max(0,Date.now()-sessionLastValidVic.ts)};
-  }
-  return null;
-}
-function restoreLastGoodVic(){
-  bootstrapPersistentVicPrice();
-  const cached=getLastGoodVic();
-  if(cached){
-    $('vicPrice').value=cached.price.toFixed(2);
-    $('vicLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('vicLive').className='live neutral';
-    return true;
-  }
-  $('vicPrice').value='';
-  $('vicLive').textContent='NO LAST VALID PRICE · waiting for live VIC';
-  $('vicLive').className='live warning';
-  return false;
-}
-function bootstrapPersistentMchPrice(){
-  let p=Number(safeStorageGet(MCH_CACHE_KEY));
-  let ts=Number(safeStorageGet(MCH_CACHE_TS_KEY));
-  let source=safeStorageGet(MCH_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0) || !(ts>=Date.parse('2026-12-18T16:08:07+07:00'))){
-    p=INITIAL_LAST_VALID_MCH_PRICE_K;
-    if(!(p>0))return;
-    ts=Date.parse('2026-12-18T16:08:07+07:00');
-    source=INITIAL_LAST_VALID_MCH_LABEL;
-    safeStorageSet(MCH_CACHE_KEY,p.toFixed(2));
-    safeStorageSet(MCH_CACHE_TS_KEY,ts);
-    safeStorageSet(MCH_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidMch={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodMch(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidMch={price:p,ts,source};
-  safeStorageSet(MCH_CACHE_KEY,p.toFixed(2));
-  safeStorageSet(MCH_CACHE_TS_KEY,ts);
-  safeStorageSet(MCH_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodMch(){
-  const p=Number(safeStorageGet(MCH_CACHE_KEY));
-  const ts=Number(safeStorageGet(MCH_CACHE_TS_KEY));
-  const source=safeStorageGet(MCH_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidMch={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidMch && Number.isFinite(sessionLastValidMch.price) && sessionLastValidMch.price>0){
-    return {...sessionLastValidMch,age:Math.max(0,Date.now()-sessionLastValidMch.ts)};
-  }
-  return null;
-}
-function restoreLastGoodMch(){
-  bootstrapPersistentMchPrice();
-  const cached=getLastGoodMch();
-  if(cached){
-    $('mchPrice').value=cached.price.toFixed(2);
-    $('mchLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('mchLive').className='live neutral';
-    return true;
-  }
-  $('mchPrice').value='';
-  $('mchLive').textContent='NO LAST VALID PRICE · waiting for live MCH';
-  $('mchLive').className='live warning';
-  return false;
-}
-function bootstrapPersistentFrtPrice(){
-  let p=Number(safeStorageGet(FRT_CACHE_KEY));
-  let ts=Number(safeStorageGet(FRT_CACHE_TS_KEY));
-  let source=safeStorageGet(FRT_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0)){
-    p=INITIAL_LAST_VALID_FRT_PRICE_K;
-    if(!(p>0))return;
-    ts=Date.now();
-    source=INITIAL_LAST_VALID_FRT_LABEL;
-    safeStorageSet(FRT_CACHE_KEY,p.toFixed(2));
-    safeStorageSet(FRT_CACHE_TS_KEY,ts);
-    safeStorageSet(FRT_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidFrt={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodFrt(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidFrt={price:p,ts,source};
-  safeStorageSet(FRT_CACHE_KEY,p.toFixed(2));
-  safeStorageSet(FRT_CACHE_TS_KEY,ts);
-  safeStorageSet(FRT_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodFrt(){
-  const p=Number(safeStorageGet(FRT_CACHE_KEY));
-  const ts=Number(safeStorageGet(FRT_CACHE_TS_KEY));
-  const source=safeStorageGet(FRT_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidFrt={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidFrt && Number.isFinite(sessionLastValidFrt.price) && sessionLastValidFrt.price>0){
-    return {...sessionLastValidFrt,age:Math.max(0,Date.now()-sessionLastValidFrt.ts)};
-  }
-  return null;
-}
-function restoreLastGoodFrt(){
-  bootstrapPersistentFrtPrice();
-  const cached=getLastGoodFrt();
-  if(cached){
-    $('frtPrice').value=cached.price.toFixed(2);
-    $('frtLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('frtLive').className='live neutral';
-    return true;
-  }
-  $('frtPrice').value='';
-  $('frtLive').textContent='NO LAST VALID PRICE · waiting for live FRT';
-  $('frtLive').className='live warning';
-  return false;
-}
-
-function bootstrapPersistentCmgPrice(){
-  let p=Number(safeStorageGet(CMG_CACHE_KEY));
-  let ts=Number(safeStorageGet(CMG_CACHE_TS_KEY));
-  let source=safeStorageGet(CMG_CACHE_SOURCE_KEY);
-  if(!(Number.isFinite(p)&&p>0)){
-    p=INITIAL_LAST_VALID_CMG_PRICE_K;
-    if(!(p>0))return;
-    ts=Date.now();
-    source=INITIAL_LAST_VALID_CMG_LABEL;
-    safeStorageSet(CMG_CACHE_KEY,p.toFixed(2));
-    safeStorageSet(CMG_CACHE_TS_KEY,ts);
-    safeStorageSet(CMG_CACHE_SOURCE_KEY,source);
-  }
-  sessionLastValidCmg={price:p,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),source:source||'last valid'};
-}
-function saveLastGoodCmg(priceK,source='live'){
-  const p=Number(priceK);
-  if(!Number.isFinite(p)||p<=0)return;
-  const ts=Date.now();
-  sessionLastValidCmg={price:p,ts,source};
-  safeStorageSet(CMG_CACHE_KEY,p.toFixed(2));
-  safeStorageSet(CMG_CACHE_TS_KEY,ts);
-  safeStorageSet(CMG_CACHE_SOURCE_KEY,source);
-}
-function getLastGoodCmg(){
-  const p=Number(safeStorageGet(CMG_CACHE_KEY));
-  const ts=Number(safeStorageGet(CMG_CACHE_TS_KEY));
-  const source=safeStorageGet(CMG_CACHE_SOURCE_KEY)||'last valid';
-  if(Number.isFinite(p)&&p>0){
-    const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
-    sessionLastValidCmg={price:p,ts:validTs,source};
-    return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source};
-  }
-  if(sessionLastValidCmg && Number.isFinite(sessionLastValidCmg.price) && sessionLastValidCmg.price>0){
-    return {...sessionLastValidCmg,age:Math.max(0,Date.now()-sessionLastValidCmg.ts)};
-  }
-  return null;
-}
-function restoreLastGoodCmg(){
-  bootstrapPersistentCmgPrice();
-  const cached=getLastGoodCmg();
-  if(cached){
-    $('cmgPrice').value=cached.price.toFixed(2);
-    $('cmgLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-    $('cmgLive').className='live neutral';
-    return true;
-  }
-  $('cmgPrice').value='';
-  $('cmgLive').textContent='NO LAST VALID PRICE · waiting for live CMG';
-  $('cmgLive').className='live warning';
-  return false;
-}
-
-function applyTheme(theme){
-  document.body.classList.toggle("dark", theme==="dark");
-  $("themeBtn").textContent = theme==="dark" ? "☀ Light" : "☾ Dark";
-  localStorage.setItem("theme",theme);
-}
-function toggleTheme(){applyTheme(document.body.classList.contains("dark")?"light":"dark")}
-applyTheme(localStorage.getItem("theme")||"light");
-
 function fmtMoney(n){
   const sign=n<0?"-":"",x=Math.abs(n);
   if(x>=1e9)return sign+(x/1e9).toFixed(3)+" B";
   if(x>=1e6)return sign+(x/1e6).toFixed(1);
   return Math.round(n).toLocaleString("en-US");
 }
-function fmtShares(n){return Math.max(0,Math.floor(n)).toLocaleString("en-US")}
-function fmtMoneyFull(n){return Math.round(n).toLocaleString("en-US")}
-function fmtK(v){return (Math.round(v)/1000).toFixed(3)}
+const fmtShares=n=>Math.max(0,Math.floor(n)).toLocaleString("en-US");
+const fmtMoneyFull=n=>Math.round(n).toLocaleString("en-US");
+const fmtK=v=>(Math.round(v)/1000).toFixed(3);
+function formatCacheAge(ms){
+  const sec=Math.floor(ms/1000);
+  if(sec<60)return sec+"s old";
+  const min=Math.floor(sec/60);
+  if(min<60)return min+"m old";
+  const hr=Math.floor(min/60);
+  if(hr<24)return hr+"h "+(min%60)+"m old";
+  const day=Math.floor(hr/24);
+  return day+"d "+(hr%24)+"h old";
+}
+const isLocked=()=>document.body.classList.contains("locked");
 
-function makeRows(){
-  const buyTb=$("buyRows");
-  const sellTb=$("sellRows");
-  const gasBuyTb=$("gasBuyRows");
-  const bvhBuyTb=$("bvhBuyRows");
-  const vicBuyTb=$("vicBuyRows");
-  const mchBuyTb=$("mchBuyRows");
-  const frtBuyTb=$("frtBuyRows");
-  const cmgBuyTb=$("cmgBuyRows");
-  const gasSellTb=$("gasSellRows");
-  const bvhSellTb=$("bvhSellRows");
-  const vicSellTb=$("vicSellRows");
-  const mchSellTb=$("mchSellRows");
-  const frtSellTb=$("frtSellRows");
-  const cmgSellTb=$("cmgSellRows");
-  buyTb.innerHTML="";
-  sellTb.innerHTML="";
-  gasBuyTb.innerHTML="";
-  bvhBuyTb.innerHTML="";
-  vicBuyTb.innerHTML="";
-  mchBuyTb.innerHTML="";
-  frtBuyTb.innerHTML="";
-  cmgBuyTb.innerHTML="";
-  gasSellTb.innerHTML="";
-  bvhSellTb.innerHTML="";
-  vicSellTb.innerHTML="";
-  mchSellTb.innerHTML="";
-  frtSellTb.innerHTML="";
-  cmgSellTb.innerHTML="";
+/* ───────── Security settings ───────── */
+const PIN_HASH="2cec8cf0e321c284fa0c2ebef804aac18bf1cbb85546f89e7e3d0b6aa8b9d2cf";
+const AUTH_DATE_KEY="pcm_pin_ok_date";
+const FAIL_KEY="pcm_pin_fail";
+const MAX_FREE_TRIES=5;                 // wrong PINs allowed before a delay starts
+const IDLE_LOCK_MS=15*60*1000;          // auto-lock after 15 minutes without interaction
+const ALLOW_PROXY_FALLBACK=true;        // set false to never send price requests through a third-party proxy
 
-  for(let i=1;i<=2;i++){
-    const preset=VHM_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">VHM BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="vhmBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="vhmBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.1" inputmode="decimal"></td>`;
-    buyTb.appendChild(tr);
+/* ───────── Account snapshot (official close 18/12/2026, prepared for 21/12/2026) ───────── */
+// Prior capital withdrawals (incl. 90,000,000 VND on 04/12/2026; total 105,000,000) are already
+// reflected in NET_DEPOSIT_CAPITAL and are not a loss.
+const NET_DEPOSIT_CAPITAL=1219100456.518321;
+const NAV1=64632700;
+const SNAPSHOT_TOTAL_BUY=271045960;     // MCH 270,640,000 gross + 0.15% buy fee
+const PRE_INTEREST_NAV2=41486439;       // reported NAV2 before the weekend financing deduction
+const PRE_INTEREST_OPEN_PNL=-23146261;
+const PREPARED_INTEREST_DAYS=3;
+
+const BUY_FEE=0.0015;
+const SELL_FEE=0.0025;
+const DAILY_RATE=0.00045;
+const SETTLEMENT_DAYS=2;
+const SELL_NET_FACTOR=1-SELL_FEE;
+const MARK_TO_LIQUIDATION_FACTOR=SELL_NET_FACTOR*(1-DAILY_RATE*SETTLEMENT_DAYS);
+
+const PREPARED_TOTAL_INTEREST=SNAPSHOT_TOTAL_BUY*DAILY_RATE*PREPARED_INTEREST_DAYS;
+const SNAPSHOT_NAV2=PRE_INTEREST_NAV2-PREPARED_TOTAL_INTEREST;
+const SNAPSHOT_OPEN_PNL=PRE_INTEREST_OPEN_PNL-PREPARED_TOTAL_INTEREST;
+const REALIZED_PNL=NAV1-NET_DEPOSIT_CAPITAL;
+
+const REQUIRED_RATIO=0.20;
+const AUTO_REFRESH_MS=5000;
+
+/* Max-additional-shares tiles (key is used in element ids) */
+const TARGETS=[
+  {key:"",     ratio:REQUIRED_RATIO, label:(s,q)=>["Max additional "+s+" (20%) ",q]},
+  {key:"2025", ratio:0.2025, label:s=>["Max additional "+s+" at 20,25%"]},
+  {key:"205",  ratio:0.205,  label:s=>["Max "+s+" at 20.5% collateral"]},
+  {key:"21",   ratio:0.21,   label:s=>["Max "+s+" at 21% collateral"]},
+  {key:"22",   ratio:0.22,   label:s=>["Max "+s+" at 22% collateral"]},
+  {key:"23",   ratio:0.23,   label:s=>["Max "+s+" at 23% collateral"]},
+  {key:"24",   ratio:0.24,   label:s=>["Max "+s+" at 24% collateral"]},
+  {key:"25",   ratio:0.25,   label:s=>["Max "+s+" at 25% collateral"]}
+];
+
+/* ───────── Symbols: add a new symbol by adding one entry here ───────── */
+const SYMBOLS={
+  MCH:{
+    baseQty:2200, baseGross:270640000,        // core position and gross cost (before buy fee)
+    anchorK:113.40,                           // official close used as NAV anchor
+    initialK:113.40, initialLabel:"18/12 supplied close @113.40",
+    snapshotTs:Date.parse("2026-12-18T16:08:07+07:00"), // older cached prices are discarded
+    cacheKey:"megabot_mch_last_valid_v8", stepK:0.05, confirmedBuys:[]
+  },
+  VIC:{
+    baseQty:0, baseGross:0, anchorK:0,
+    initialK:0, initialLabel:"No confirmed VIC quote; wait for live or enter manually",
+    cacheKey:"megabot_vic_last_valid_v1", stepK:0.05, confirmedBuys:[]
+  },
+  FRT:{
+    baseQty:0, baseGross:0, anchorK:0,
+    initialK:0, initialLabel:"No confirmed FRT quote; wait for live or enter manually",
+    cacheKey:"megabot_frt_last_valid_v1", stepK:0.05, confirmedBuys:[]
+  }
+};
+const SYM_LIST=Object.keys(SYMBOLS);
+const lc=s=>s.toLowerCase();
+const manualOverride={};
+for(const s of SYM_LIST)manualOverride[s]=false;
+
+/* ───────── Build UI from config ───────── */
+function buildUI(){
+  $("coreTitle").textContent=SYM_LIST.join(" & ")+" CORE / LIVE PRICE";
+  const grid=$("coreGrid");
+  const sections=$("assetSections");
+  for(const s of SYM_LIST){
+    const c=SYMBOLS[s],l=lc(s);
+
+    // core + current price boxes
+    grid.append(
+      el("div",{class:"box"},
+        el("label",{for:"base"+s+"Qty",text:s+" core"}),
+        el("input",{id:"base"+s+"Qty",type:"number",value:c.baseQty,readonly:""}),
+        el("div",{class:"unit",text:c.baseQty>0?fmtShares(c.baseQty)+" @ "+fmtK(c.baseGross/c.baseQty):"0 @ -"})),
+      el("div",{class:"box"},
+        el("label",{for:l+"Price",text:"Current "+s+" price"}),
+        el("input",{id:l+"Price",type:"number",value:"",placeholder:"Last valid / live",step:c.stepK,min:"0",inputmode:"decimal"}),
+        el("div",{id:l+"Live",class:"live",text:"price not loaded"})));
+
+    // per-symbol section
+    const summary=el("div",{class:"assetSummary"},
+      ...[["Total "+s,"total"+s+"Out","v neutral"],
+          [s+" average cost","avg"+s+"CostOut","v neutral"],
+          [s+" current value",l+"CurrentValueOut","v neutral"],
+          [s+" market P/L",l+"MarketPnlOut","v"]].map(([k,id,cls])=>
+        el("div",{class:"result"},el("div",{class:"k",text:k}),el("div",{id,class:cls,text:"-"}))));
+
+    const lots=el("div",{class:"panel"},
+      el("div",{class:"section",text:"2 "+s+" BUY LOTS"}),
+      lotTable("Buy",s,"BUY"),
+      el("div",{class:"section",style:"margin-top:8px",text:"2 "+s+" SELL LOTS"}),
+      lotTable("Sell",s,"SELL"));
+
+    const results=el("div",{class:"assetResults"},
+      ...TARGETS.map(t=>{
+        const quote=t.key===""?el("span",{id:l+"MaxQuote"}):null;
+        return el("div",{class:"result maxAssetCard"},
+          el("div",{class:"k"},...t.label(s,quote)),
+          el("div",{id:l+"Buy"+t.key+"Out",class:"v",text:"-"}));
+      }));
+
+    sections.append(el("div",{class:"indexSection",id:l+"IndexSection"},
+      el("div",{class:"indexTitle",text:s+" INDEX"}),
+      el("div",{class:"indexBody"},summary,lots,results)));
   }
 
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">VHM SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="vhmSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="vhmSellPrice${i}" type="number" value="0" min="0" step="0.1" inputmode="decimal"></td>`;
-    sellTb.appendChild(tr);
-  }
-
-
-
-  for(let i=1;i<=2;i++){
-    const preset=GAS_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">GAS BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="gasBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="gasBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.1" inputmode="decimal"></td>`;
-    gasBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">GAS SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="gasSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="gasSellPrice${i}" type="number" value="0" min="0" step="0.1" inputmode="decimal"></td>`;
-    gasSellTb.appendChild(tr);
-  }
-
-
-
-  for(let i=1;i<=2;i++){
-    const preset=BVH_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">BVH BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="bvhBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="bvhBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
-    bvhBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">BVH SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="bvhSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="bvhSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
-    bvhSellTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const preset=VIC_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">VIC BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="vicBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="vicBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
-    vicBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">VIC SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="vicSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="vicSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
-    vicSellTb.appendChild(tr);
-  }
-  for(let i=1;i<=2;i++){
-    const preset=MCH_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">MCH BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="mchBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="mchBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
-    mchBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">MCH SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="mchSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="mchSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
-    mchSellTb.appendChild(tr);
-  }
-  for(let i=1;i<=2;i++){
-    const preset=FRT_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">FRT BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="frtBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="frtBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.05" inputmode="decimal"></td>`;
-    frtBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">FRT SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="frtSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="frtSellPrice${i}" type="number" value="0" min="0" step="0.05" inputmode="decimal"></td>`;
-    frtSellTb.appendChild(tr);
-  }
-
-
-
-  for(let i=1;i<=2;i++){
-    const preset=CMG_CONFIRMED_BUYS[i-1] || {qty:0,price:0};
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">CMG BUY ${i}</td>
-      <td><input class="tradeQty buyQty" id="cmgBuyQty${i}" type="number" value="${preset.qty}" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice buyPrice" id="cmgBuyPrice${i}" type="number" value="${preset.price}" min="0" step="0.01" inputmode="decimal"></td>`;
-    cmgBuyTb.appendChild(tr);
-  }
-
-  for(let i=1;i<=2;i++){
-    const tr=document.createElement("tr");
-    tr.innerHTML=`
-      <td class="n">CMG SELL ${i}</td>
-      <td><input class="tradeQty sellQty" id="cmgSellQty${i}" type="number" value="0" min="0" step="100" inputmode="numeric"></td>
-      <td><input class="tradePrice sellPrice" id="cmgSellPrice${i}" type="number" value="0" min="0" step="0.01" inputmode="decimal"></td>`;
-    cmgSellTb.appendChild(tr);
-  }
-
-  document.querySelectorAll(".tradeQty,.tradePrice").forEach(el=>{
-    el.addEventListener("input",calc);
-    el.addEventListener("focus",e=>e.target.select());
+  document.querySelectorAll(".tradeQty,.tradePrice").forEach(inp=>{
+    inp.addEventListener("input",calc);
+    inp.addEventListener("focus",e=>e.target.select());
   });
+}
+function lotTable(word,sym,side){
+  const c=SYMBOLS[sym],l=lc(sym);
+  const tbody=el("tbody",{id:l+word+"Rows"});
+  for(let i=1;i<=2;i++){
+    const preset=side==="BUY"?(c.confirmedBuys[i-1]||{qty:0,price:0}):{qty:0,price:0};
+    tbody.append(el("tr",null,
+      el("td",{class:"n",text:sym+" "+side+" "+i}),
+      el("td",null,el("input",{class:"tradeQty",id:l+word+"Qty"+i,type:"number",value:preset.qty,min:"0",step:"100",inputmode:"numeric","aria-label":sym+" "+side+" "+i+" quantity"})),
+      el("td",null,el("input",{class:"tradePrice",id:l+word+"Price"+i,type:"number",value:preset.price,min:"0",step:c.stepK,inputmode:"decimal","aria-label":sym+" "+side+" "+i+" price (k VND)"}))));
+  }
+  return el("table",{class:"buytable"},
+    el("thead",null,el("tr",null,
+      el("th",{text:"Symbol / lot"}),el("th",{text:word+" quantity"}),el("th",{text:word+" price (k)"}))),
+    tbody);
+}
+
+/* ───────── Theme ───────── */
+function applyTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+  $("themeBtn").textContent=theme==="dark"?"☀ Light":"☾ Dark";
+  store.set("theme",theme);
+}
+const toggleTheme=()=>applyTheme(document.body.classList.contains("dark")?"light":"dark");
+
+/* ───────── Persistent last-valid price cache (one implementation for every symbol) ───────── */
+function cacheKeys(s){const k=SYMBOLS[s].cacheKey;return {p:k+"_k",ts:k+"_ts",src:k+"_source"};}
+function cacheWrite(s,priceK,source){
+  const p=Number(priceK);
+  if(!Number.isFinite(p)||p<=0)return;
+  const k=cacheKeys(s);
+  store.set(k.p,p.toFixed(2));
+  store.set(k.ts,Date.now());
+  store.set(k.src,source);
+}
+function cacheRead(s){
+  const k=cacheKeys(s);
+  const p=Number(store.get(k.p)),ts=Number(store.get(k.ts));
+  if(!(Number.isFinite(p)&&p>0&&p<100000))return null;
+  const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
+  return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source:store.get(k.src)||"last valid"};
+}
+function cacheBootstrap(s){
+  const c=SYMBOLS[s],k=cacheKeys(s);
+  const p=Number(store.get(k.p)),ts=Number(store.get(k.ts));
+  const stale=!(Number.isFinite(p)&&p>0)||(c.snapshotTs&&!(ts>=c.snapshotTs));
+  if(stale&&c.initialK>0){
+    store.set(k.p,c.initialK.toFixed(2));
+    store.set(k.ts,c.snapshotTs||Date.now());
+    store.set(k.src,c.initialLabel);
+  }
+}
+function setLive(s,text,cls){const n=$(lc(s)+"Live");n.textContent=text;n.className="live "+cls;}
+function restoreCache(s){
+  cacheBootstrap(s);
+  const cached=cacheRead(s),input=$(lc(s)+"Price");
+  if(cached){
+    input.value=cached.price.toFixed(2);
+    setLive(s,"LAST VALID "+cached.price.toFixed(2)+" · "+cached.source+" · "+formatCacheAge(cached.age),"neutral");
+  }else{
+    input.value="";
+    setLive(s,"NO LAST VALID PRICE · waiting for live "+s,"warning");
+  }
+}
+
+/* ───────── Calculation ───────── */
+let lastTotals={};
+let lastTotalBuy=SNAPSHOT_TOTAL_BUY;
+
+function priceInputK(s){
+  const n=Number($(lc(s)+"Price").value);
+  return Number.isFinite(n)&&n>0?n:SYMBOLS[s].initialK;
+}
+
+function computeSymbol(s,warnings){
+  const c=SYMBOLS[s],l=lc(s);
+  const pK=priceInputK(s),p=pK*1000;
+
+  function readTrade(side){
+    const out=[];
+    for(let i=1;i<=2;i++){
+      const w=side==="BUY"?"Buy":"Sell";
+      const q=Number($(l+w+"Qty"+i).value);
+      const tpK=Number($(l+w+"Price"+i).value);
+      if(q===0){out.push({q:0,pK:0});continue;}
+      if(!Number.isFinite(q)||q<0||!Number.isInteger(q)||!Number.isFinite(tpK)||tpK<=0){
+        warnings.push(s+" "+side+" "+i+": enter a valid quantity and execution price (k VND); order ignored.");
+        out.push({q:0,pK:0});continue;
+      }
+      if(!(p>0)){
+        warnings.push(s+" "+side+" "+i+": enter a valid current price first; order ignored.");
+        out.push({q:0,pK:0});continue;
+      }
+      out.push({q,pK:tpK});
+    }
+    return out;
+  }
+
+  // BUY lots
+  let extraQty=0,extraGross=0;
+  for(const {q,pK:tp} of readTrade("BUY")){extraQty+=q;extraGross+=q*tp*1000;}
+  const preSellQty=c.baseQty+extraQty;
+  const preSellGross=c.baseGross+extraGross;
+  const preSellAvg=preSellQty>0?preSellGross/preSellQty:0;
+
+  // SELL lots, applied sequentially and capped at holdings
+  let sellQty=0,sellExecAdj=0,capacity=preSellQty,requestedSell=0;
+  for(const {q:req,pK:tp} of readTrade("SELL")){
+    requestedSell+=req;
+    const q=Math.min(req,capacity);
+    capacity-=q;sellQty+=q;
+    if(q>0&&tp>0)sellExecAdj+=q*((tp*1000)-p)*MARK_TO_LIQUIDATION_FACTOR;
+  }
+  if(requestedSell>preSellQty)warnings.push(s+" sell quantity capped at "+fmtShares(preSellQty)+".");
+
+  const totalQty=Math.max(0,preSellQty-sellQty);
+  const gross=Math.max(0,preSellGross-sellQty*preSellAvg);
+  const currentValue=totalQty*p;
+
+  // P/L contribution versus the official snapshot
+  const movePnl=c.baseQty*(p-c.anchorK*1000)*MARK_TO_LIQUIDATION_FACTOR;
+  const extraBuyCost=extraGross*(1+BUY_FEE);
+  const extraSellNet=extraQty*p*SELL_NET_FACTOR;
+  const extraPnl=extraSellNet-extraBuyCost-extraBuyCost*DAILY_RATE-extraSellNet*DAILY_RATE*SETTLEMENT_DAYS;
+
+  return {
+    p,totalQty,gross,currentValue,
+    buyValue:gross*(1+BUY_FEE),
+    avgCost:totalQty>0?gross/totalQty:0,
+    marketPnl:currentValue-gross,
+    pnlDelta:movePnl+extraPnl+sellExecAdj
+  };
 }
 
 function calc(){
-  const tradeWarnings=[];
-  function currentPriceK(id,fallback=0){
-    const n=Number($(id).value);
-    return Number.isFinite(n)&&n>0?n:fallback;
+  const warnings=[];
+  const R={};
+  let totalBuy=0,currentValue=0,pnlDelta=0;
+  for(const s of SYM_LIST){
+    R[s]=computeSymbol(s,warnings);
+    totalBuy+=R[s].buyValue;
+    currentValue+=R[s].currentValue;
+    pnlDelta+=R[s].pnlDelta;
   }
-  function readTrade(symbol,side,i,marketPrice){
-    if(!['MCH','VIC','FRT'].includes(symbol))return {q:0,pK:0};
-    const prefix=symbol.toLowerCase()+(side==='BUY'?'Buy':'Sell');
-    const q=Number($(prefix+'Qty'+i).value);
-    const pK=Number($(prefix+'Price'+i).value);
-    if(q===0)return {q:0,pK:0};
-    if(!Number.isFinite(q)||q<0||!Number.isInteger(q)||!Number.isFinite(pK)||pK<=0){
-      tradeWarnings.push(symbol+' '+side+' '+i+': enter a valid quantity and execution price (k VND); order ignored.');
-      return {q:0,pK:0};
-    }
-    if(!(Number.isFinite(marketPrice)&&marketPrice>0)){
-      tradeWarnings.push(symbol+' '+side+' '+i+': enter a valid current price first; order ignored.');
-      return {q:0,pK:0};
-    }
-    return {q,pK};
-  }
-  const vpK=currentPriceK('vhmPrice',INITIAL_LAST_VALID_VHM_PRICE_K), vp=vpK*1000;
-  const gpK=currentPriceK('gasPrice',0), gp=gpK*1000;
-  const bvhpK=currentPriceK('bvhPrice',INITIAL_LAST_VALID_BVH_PRICE_K), bvhp=bvhpK*1000;
-  const vicpK=currentPriceK('vicPrice',INITIAL_LAST_VALID_VIC_PRICE_K), vicp=vicpK*1000;
-  const mchpK=currentPriceK('mchPrice',INITIAL_LAST_VALID_MCH_PRICE_K), mchp=mchpK*1000;
-  const frtpK=currentPriceK('frtPrice',INITIAL_LAST_VALID_FRT_PRICE_K), frtp=frtpK*1000;
-  const cmgpK=currentPriceK('cmgPrice',INITIAL_LAST_VALID_CMG_PRICE_K), cmgp=cmgpK*1000;
+  lastTotalBuy=totalBuy;
+  for(const s of SYM_LIST)lastTotals[s]=R[s].totalQty;
 
-  // VHM: two future BUY lots.
-  let extraVhmQty=0;
-  let extraVhmGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('VHM','BUY',i,vp);
-    extraVhmQty+=q;
-    extraVhmGrossCost+=q*pK*1000;
-  }
-  const preSellVhmQty=BASE_VHM_QTY+extraVhmQty;
-  const preSellVhmGrossCost=BASE_VHM_GROSS_COST+extraVhmGrossCost;
-  const preSellVhmAvgGrossCost=preSellVhmQty>0?preSellVhmGrossCost/preSellVhmQty:0;
-
-  // VHM: two future SELL lots, applied sequentially and capped at holdings.
-  let sellVhmQty=0;
-  let vhmSellExecutionAdjustment=0;
-  let remainingVhmSellCapacity=preSellVhmQty;
-  let requestedVhmSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('VHM','SELL',i,vp);
-    requestedVhmSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingVhmSellCapacity);
-    remainingVhmSellCapacity-=q;
-    sellVhmQty+=q;
-    if(q>0 && pK>0){
-      vhmSellExecutionAdjustment+=q*((pK*1000)-vp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldVhmGrossCost=sellVhmQty*preSellVhmAvgGrossCost;
-  const totalVhmQty=Math.max(0,preSellVhmQty-sellVhmQty);
-  const vhmGrossCost=Math.max(0,preSellVhmGrossCost-soldVhmGrossCost);
-  const vhmBuyValue=vhmGrossCost*(1+BUY_FEE);
-
-  // GAS: two future BUY lots, then two SELL lots. Core GAS starts at zero.
-  let extraGasQty=0;
-  let extraGasGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('GAS','BUY',i,gp);
-    extraGasQty+=q;
-    extraGasGrossCost+=q*pK*1000;
-  }
-  const preSellGasQty=BASE_GAS_QTY+extraGasQty;
-  const preSellGasGrossCost=BASE_GAS_GROSS_COST+extraGasGrossCost;
-  const preSellGasAvgGrossCost=preSellGasQty>0?preSellGasGrossCost/preSellGasQty:0;
-  let sellGasQty=0;
-  let gasSellExecutionAdjustment=0;
-  let remainingGasSellCapacity=preSellGasQty;
-  let requestedGasSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('GAS','SELL',i,gp);
-    requestedGasSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingGasSellCapacity);
-    remainingGasSellCapacity-=q;
-    sellGasQty+=q;
-    if(q>0 && pK>0){
-      gasSellExecutionAdjustment+=q*((pK*1000)-gp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldGasGrossCost=sellGasQty*preSellGasAvgGrossCost;
-  const totalGasQty=Math.max(0,preSellGasQty-sellGasQty);
-  const gasGrossCost=Math.max(0,preSellGasGrossCost-soldGasGrossCost);
-  const gasBuyValue=gasGrossCost*(1+BUY_FEE);
-
-  // BVH: two future BUY lots and two SELL lots on top of the confirmed core.
-  let extraBvhQty=0;
-  let extraBvhGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('BVH','BUY',i,bvhp);
-    extraBvhQty+=q;
-    extraBvhGrossCost+=q*pK*1000;
-  }
-  const preSellBvhQty=BASE_BVH_QTY+extraBvhQty;
-  const preSellBvhGrossCost=BASE_BVH_GROSS_COST+extraBvhGrossCost;
-  const preSellBvhAvgGrossCost=preSellBvhQty>0?preSellBvhGrossCost/preSellBvhQty:0;
-  let sellBvhQty=0;
-  let bvhSellExecutionAdjustment=0;
-  let remainingBvhSellCapacity=preSellBvhQty;
-  let requestedBvhSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('BVH','SELL',i,bvhp);
-    requestedBvhSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingBvhSellCapacity);
-    remainingBvhSellCapacity-=q;
-    sellBvhQty+=q;
-    if(q>0 && pK>0){
-      bvhSellExecutionAdjustment+=q*((pK*1000)-bvhp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldBvhGrossCost=sellBvhQty*preSellBvhAvgGrossCost;
-  const totalBvhQty=Math.max(0,preSellBvhQty-sellBvhQty);
-  const bvhGrossCost=Math.max(0,preSellBvhGrossCost-soldBvhGrossCost);
-  const bvhBuyValue=bvhGrossCost*(1+BUY_FEE);
-
-  // VIC: two future BUY lots and two SELL lots on top of the confirmed core.
-  let extraVicQty=0;
-  let extraVicGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('VIC','BUY',i,vicp);
-    extraVicQty+=q;
-    extraVicGrossCost+=q*pK*1000;
-  }
-  const preSellVicQty=BASE_VIC_QTY+extraVicQty;
-  const preSellVicGrossCost=BASE_VIC_GROSS_COST+extraVicGrossCost;
-  const preSellVicAvgGrossCost=preSellVicQty>0?preSellVicGrossCost/preSellVicQty:0;
-  let sellVicQty=0;
-  let vicSellExecutionAdjustment=0;
-  let remainingVicSellCapacity=preSellVicQty;
-  let requestedVicSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('VIC','SELL',i,vicp);
-    requestedVicSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingVicSellCapacity);
-    remainingVicSellCapacity-=q;
-    sellVicQty+=q;
-    if(q>0 && pK>0){
-      vicSellExecutionAdjustment+=q*((pK*1000)-vicp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldVicGrossCost=sellVicQty*preSellVicAvgGrossCost;
-  const totalVicQty=Math.max(0,preSellVicQty-sellVicQty);
-  const vicGrossCost=Math.max(0,preSellVicGrossCost-soldVicGrossCost);
-  const vicBuyValue=vicGrossCost*(1+BUY_FEE);
-  // MCH: two future BUY lots and two SELL lots on top of the confirmed core.
-  let extraMchQty=0;
-  let extraMchGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('MCH','BUY',i,mchp);
-    extraMchQty+=q;
-    extraMchGrossCost+=q*pK*1000;
-  }
-  const preSellMchQty=BASE_MCH_QTY+extraMchQty;
-  const preSellMchGrossCost=BASE_MCH_GROSS_COST+extraMchGrossCost;
-  const preSellMchAvgGrossCost=preSellMchQty>0?preSellMchGrossCost/preSellMchQty:0;
-  let sellMchQty=0;
-  let mchSellExecutionAdjustment=0;
-  let remainingMchSellCapacity=preSellMchQty;
-  let requestedMchSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('MCH','SELL',i,mchp);
-    requestedMchSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingMchSellCapacity);
-    remainingMchSellCapacity-=q;
-    sellMchQty+=q;
-    if(q>0 && pK>0){
-      mchSellExecutionAdjustment+=q*((pK*1000)-mchp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldMchGrossCost=sellMchQty*preSellMchAvgGrossCost;
-  const totalMchQty=Math.max(0,preSellMchQty-sellMchQty);
-  const mchGrossCost=Math.max(0,preSellMchGrossCost-soldMchGrossCost);
-  const mchBuyValue=mchGrossCost*(1+BUY_FEE);
-  // FRT: two future BUY lots and two SELL lots on top of the confirmed core.
-  let extraFrtQty=0;
-  let extraFrtGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('FRT','BUY',i,frtp);
-    extraFrtQty+=q;
-    extraFrtGrossCost+=q*pK*1000;
-  }
-  const preSellFrtQty=BASE_FRT_QTY+extraFrtQty;
-  const preSellFrtGrossCost=BASE_FRT_GROSS_COST+extraFrtGrossCost;
-  const preSellFrtAvgGrossCost=preSellFrtQty>0?preSellFrtGrossCost/preSellFrtQty:0;
-  let sellFrtQty=0;
-  let frtSellExecutionAdjustment=0;
-  let remainingFrtSellCapacity=preSellFrtQty;
-  let requestedFrtSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('FRT','SELL',i,frtp);
-    requestedFrtSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingFrtSellCapacity);
-    remainingFrtSellCapacity-=q;
-    sellFrtQty+=q;
-    if(q>0 && pK>0){
-      frtSellExecutionAdjustment+=q*((pK*1000)-frtp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldFrtGrossCost=sellFrtQty*preSellFrtAvgGrossCost;
-  const totalFrtQty=Math.max(0,preSellFrtQty-sellFrtQty);
-  const frtGrossCost=Math.max(0,preSellFrtGrossCost-soldFrtGrossCost);
-  const frtBuyValue=frtGrossCost*(1+BUY_FEE);
-
-  // CMG: two future BUY lots and two SELL lots on top of the confirmed core.
-  let extraCmgQty=0;
-  let extraCmgGrossCost=0;
-  for(let i=1;i<=2;i++){
-    const {q,pK}=readTrade('CMG','BUY',i,cmgp);
-    extraCmgQty+=q;
-    extraCmgGrossCost+=q*pK*1000;
-  }
-  const preSellCmgQty=BASE_CMG_QTY+extraCmgQty;
-  const preSellCmgGrossCost=BASE_CMG_GROSS_COST+extraCmgGrossCost;
-  const preSellCmgAvgGrossCost=preSellCmgQty>0?preSellCmgGrossCost/preSellCmgQty:0;
-  let sellCmgQty=0;
-  let cmgSellExecutionAdjustment=0;
-  let remainingCmgSellCapacity=preSellCmgQty;
-  let requestedCmgSellQty=0;
-  for(let i=1;i<=2;i++){
-    const {q:qRequested,pK}=readTrade('CMG','SELL',i,cmgp);
-    requestedCmgSellQty+=qRequested;
-    const q=Math.min(qRequested,remainingCmgSellCapacity);
-    remainingCmgSellCapacity-=q;
-    sellCmgQty+=q;
-    if(q>0 && pK>0){
-      cmgSellExecutionAdjustment+=q*((pK*1000)-cmgp)*MARK_TO_LIQUIDATION_FACTOR;
-    }
-  }
-  const soldCmgGrossCost=sellCmgQty*preSellCmgAvgGrossCost;
-  const totalCmgQty=Math.max(0,preSellCmgQty-sellCmgQty);
-  const cmgGrossCost=Math.max(0,preSellCmgGrossCost-soldCmgGrossCost);
-  const cmgBuyValue=cmgGrossCost*(1+BUY_FEE);
-
-  const totalBuy=vhmBuyValue+gasBuyValue+bvhBuyValue+vicBuyValue+mchBuyValue+frtBuyValue+cmgBuyValue;
-  const vhmCurrentValue=totalVhmQty*vp;
-  const gasCurrentValue=totalGasQty*gp;
-  const bvhCurrentValue=totalBvhQty*bvhp;
-  const vicCurrentValue=totalVicQty*vicp;
-  const mchCurrentValue=totalMchQty*mchp;
-  const frtCurrentValue=totalFrtQty*frtp;
-  const cmgCurrentValue=totalCmgQty*cmgp;
-  const currentValue=vhmCurrentValue+gasCurrentValue+bvhCurrentValue+vicCurrentValue+mchCurrentValue+frtCurrentValue+cmgCurrentValue;
-  const vhmMarketPnl=vhmCurrentValue-vhmGrossCost;
-  const gasMarketPnl=gasCurrentValue-gasGrossCost;
-  const bvhMarketPnl=bvhCurrentValue-bvhGrossCost;
-  const vicMarketPnl=vicCurrentValue-vicGrossCost;
-  const mchMarketPnl=mchCurrentValue-mchGrossCost;
-  const frtMarketPnl=frtCurrentValue-frtGrossCost;
-  const cmgMarketPnl=cmgCurrentValue-cmgGrossCost;
-  const avgVhmCost=totalVhmQty>0?vhmGrossCost/totalVhmQty:0;
-  const avgGasCost=totalGasQty>0?gasGrossCost/totalGasQty:0;
-  const avgBvhCost=totalBvhQty>0?bvhGrossCost/totalBvhQty:0;
-  const avgVicCost=totalVicQty>0?vicGrossCost/totalVicQty:0;
-  const avgMchCost=totalMchQty>0?mchGrossCost/totalMchQty:0;
-  const avgFrtCost=totalFrtQty>0?frtGrossCost/totalFrtQty:0;
-  const avgCmgCost=totalCmgQty>0?cmgGrossCost/totalCmgQty:0;
-  lastComputedTotalBuy=totalBuy;
-  lastComputedTotalVhm=totalVhmQty;
-  lastComputedTotalGas=totalGasQty;
-  lastComputedTotalBvh=totalBvhQty;
-  lastComputedTotalVic=totalVicQty;
-  lastComputedTotalMch=totalMchQty;
-  lastComputedTotalFrt=totalFrtQty;
-  lastComputedTotalCmg=totalCmgQty;
-
-  // Base positions move from the updated anchors using MegaBot mark-to-liquidation assumptions.
-  const basePrice=MODEL_ANCHOR_VHM_PRICE_K*1000;
-  const baseMovePnl=BASE_VHM_QTY*(vp-basePrice)*MARK_TO_LIQUIDATION_FACTOR;
-  const bvhMovePnl=BASE_BVH_QTY*(bvhp-MODEL_ANCHOR_BVH_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
-  const vicMovePnl=BASE_VIC_QTY*(vicp-MODEL_ANCHOR_VIC_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
-  const mchMovePnl=BASE_MCH_QTY*(mchp-MODEL_ANCHOR_MCH_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
-  const frtMovePnl=BASE_FRT_QTY*(frtp-MODEL_ANCHOR_FRT_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
-  const cmgMovePnl=BASE_CMG_QTY*(cmgp-MODEL_ANCHOR_CMG_PRICE_K*1000)*MARK_TO_LIQUIDATION_FACTOR;
-
-  // New VHM buys: buy fee + one current-day financing charge + liquidation assumptions.
-  const extraVhmBuyCost=extraVhmGrossCost*(1+BUY_FEE);
-  const extraVhmSellNet=extraVhmQty*vp*SELL_NET_FACTOR;
-  const extraVhmDayInterest=extraVhmBuyCost*DAILY_RATE;
-  const extraVhmSettlementInterest=extraVhmSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraVhmPnl=extraVhmSellNet-extraVhmBuyCost-extraVhmDayInterest-extraVhmSettlementInterest;
-
-
-  // New GAS buys use the same MegaBot fee/interest mechanics.
-  const extraGasBuyCost=extraGasGrossCost*(1+BUY_FEE);
-  const extraGasSellNet=extraGasQty*gp*SELL_NET_FACTOR;
-  const extraGasDayInterest=extraGasBuyCost*DAILY_RATE;
-  const extraGasSettlementInterest=extraGasSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraGasPnl=extraGasSellNet-extraGasBuyCost-extraGasDayInterest-extraGasSettlementInterest;
-
-
-  // New BVH buys use the same MegaBot fee/interest mechanics.
-  const extraBvhBuyCost=extraBvhGrossCost*(1+BUY_FEE);
-  const extraBvhSellNet=extraBvhQty*bvhp*SELL_NET_FACTOR;
-  const extraBvhDayInterest=extraBvhBuyCost*DAILY_RATE;
-  const extraBvhSettlementInterest=extraBvhSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraBvhPnl=extraBvhSellNet-extraBvhBuyCost-extraBvhDayInterest-extraBvhSettlementInterest;
-
-  // New VIC buys use the same MegaBot fee/interest mechanics.
-  const extraVicBuyCost=extraVicGrossCost*(1+BUY_FEE);
-  const extraVicSellNet=extraVicQty*vicp*SELL_NET_FACTOR;
-  const extraVicDayInterest=extraVicBuyCost*DAILY_RATE;
-  const extraVicSettlementInterest=extraVicSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraVicPnl=extraVicSellNet-extraVicBuyCost-extraVicDayInterest-extraVicSettlementInterest;
-  // New MCH buys use the same MegaBot fee/interest mechanics.
-  const extraMchBuyCost=extraMchGrossCost*(1+BUY_FEE);
-  const extraMchSellNet=extraMchQty*mchp*SELL_NET_FACTOR;
-  const extraMchDayInterest=extraMchBuyCost*DAILY_RATE;
-  const extraMchSettlementInterest=extraMchSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraMchPnl=extraMchSellNet-extraMchBuyCost-extraMchDayInterest-extraMchSettlementInterest;
-  // New FRT buys use the same MegaBot fee/interest mechanics.
-  const extraFrtBuyCost=extraFrtGrossCost*(1+BUY_FEE);
-  const extraFrtSellNet=extraFrtQty*frtp*SELL_NET_FACTOR;
-  const extraFrtDayInterest=extraFrtBuyCost*DAILY_RATE;
-  const extraFrtSettlementInterest=extraFrtSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraFrtPnl=extraFrtSellNet-extraFrtBuyCost-extraFrtDayInterest-extraFrtSettlementInterest;
-
-
-  // New CMG buys use the same MegaBot fee/interest mechanics.
-  const extraCmgBuyCost=extraCmgGrossCost*(1+BUY_FEE);
-  const extraCmgSellNet=extraCmgQty*cmgp*SELL_NET_FACTOR;
-  const extraCmgDayInterest=extraCmgBuyCost*DAILY_RATE;
-  const extraCmgSettlementInterest=extraCmgSellNet*DAILY_RATE*SETTLEMENT_DAYS;
-  const extraCmgPnl=extraCmgSellNet-extraCmgBuyCost-extraCmgDayInterest-extraCmgSettlementInterest;
-
-  const openPnl=SNAPSHOT_OPEN_PNL+baseMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+cmgMovePnl+extraVhmPnl+extraGasPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraCmgPnl+vhmSellExecutionAdjustment+gasSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+cmgSellExecutionAdjustment;
-  const nav2=SNAPSHOT_NAV2+baseMovePnl+bvhMovePnl+vicMovePnl+mchMovePnl+frtMovePnl+cmgMovePnl+extraVhmPnl+extraGasPnl+extraBvhPnl+extraVicPnl+extraMchPnl+extraFrtPnl+extraCmgPnl+vhmSellExecutionAdjustment+gasSellExecutionAdjustment+bvhSellExecutionAdjustment+vicSellExecutionAdjustment+mchSellExecutionAdjustment+frtSellExecutionAdjustment+cmgSellExecutionAdjustment;
-
+  const openPnl=SNAPSHOT_OPEN_PNL+pnlDelta;
+  const nav2=SNAPSHOT_NAV2+pnlDelta;
   const totalPnl=REALIZED_PNL+openPnl;
   const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
   const ratio=totalBuy>0?nav2/totalBuy:0;
@@ -1751,9 +534,7 @@ function calc(){
   const collateralCashHeadroom=nav2-REQUIRED_RATIO*totalBuy;
   const collateralCashAmount=Math.abs(collateralCashHeadroom);
 
-  // Maximum additional shares are bounded by the collateral headroom after valid simulated orders.
-  // For a purchase at the current quote, the same per-share NAV drag as the BUY calculation applies.
-  // At 20%, headroom equals Buying Power / 5; proceeds are not added to NAV a second time.
+  // Max additional shares: bounded by collateral headroom and by buying power.
   function maxAdditionalAtTarget(price,target){
     if(!Number.isFinite(price)||price<=0||!Number.isFinite(nav2)||!Number.isFinite(totalBuy)||target<=0)return 0;
     const cost=price*(1+BUY_FEE);
@@ -1763,300 +544,128 @@ function calc(){
     const denominator=target*cost+drag;
     if(headroom<=0||denominator<=0)return 0;
     const ratioLimit=Math.floor(headroom/denominator);
-    // Independent financing ceiling: no new gross purchase can exceed current buying power.
     const powerLimit=Math.floor(Math.max(0,buyingPower)/cost);
     return Math.max(0,Math.min(ratioLimit,powerLimit));
   }
-  const canBuyVhm=maxAdditionalAtTarget(vp,REQUIRED_RATIO);
-  const canBuyVhm2025=maxAdditionalAtTarget(vp,TARGET_RATIO_2025);
-  const canBuyVhm205=maxAdditionalAtTarget(vp,TARGET_RATIO_205);
-  const canBuyVhm21=maxAdditionalAtTarget(vp,TARGET_RATIO_21);
-  const canBuyVhm22=maxAdditionalAtTarget(vp,TARGET_RATIO_22);
-  const canBuyVhm23=maxAdditionalAtTarget(vp,TARGET_RATIO_23);
-  const canBuyVhm24=maxAdditionalAtTarget(vp,TARGET_RATIO_24);
-  const canBuyVhm25=maxAdditionalAtTarget(vp,TARGET_RATIO_25);
 
-
-  const canBuyGas=maxAdditionalAtTarget(gp,REQUIRED_RATIO);
-  const canBuyGas2025=maxAdditionalAtTarget(gp,TARGET_RATIO_2025);
-  const canBuyGas205=maxAdditionalAtTarget(gp,TARGET_RATIO_205);
-  const canBuyGas21=maxAdditionalAtTarget(gp,TARGET_RATIO_21);
-  const canBuyGas22=maxAdditionalAtTarget(gp,TARGET_RATIO_22);
-  const canBuyGas23=maxAdditionalAtTarget(gp,TARGET_RATIO_23);
-  const canBuyGas24=maxAdditionalAtTarget(gp,TARGET_RATIO_24);
-  const canBuyGas25=maxAdditionalAtTarget(gp,TARGET_RATIO_25);
-
-
-  const canBuyBvh=maxAdditionalAtTarget(bvhp,REQUIRED_RATIO);
-  const canBuyBvh2025=maxAdditionalAtTarget(bvhp,TARGET_RATIO_2025);
-  const canBuyBvh205=maxAdditionalAtTarget(bvhp,TARGET_RATIO_205);
-  const canBuyBvh21=maxAdditionalAtTarget(bvhp,TARGET_RATIO_21);
-  const canBuyBvh22=maxAdditionalAtTarget(bvhp,TARGET_RATIO_22);
-  const canBuyBvh23=maxAdditionalAtTarget(bvhp,TARGET_RATIO_23);
-  const canBuyBvh24=maxAdditionalAtTarget(bvhp,TARGET_RATIO_24);
-  const canBuyBvh25=maxAdditionalAtTarget(bvhp,TARGET_RATIO_25);
-  const canBuyVic=maxAdditionalAtTarget(vicp,REQUIRED_RATIO);
-  const canBuyVic2025=maxAdditionalAtTarget(vicp,TARGET_RATIO_2025);
-  const canBuyVic205=maxAdditionalAtTarget(vicp,TARGET_RATIO_205);
-  const canBuyVic21=maxAdditionalAtTarget(vicp,TARGET_RATIO_21);
-  const canBuyVic22=maxAdditionalAtTarget(vicp,TARGET_RATIO_22);
-  const canBuyVic23=maxAdditionalAtTarget(vicp,TARGET_RATIO_23);
-  const canBuyVic24=maxAdditionalAtTarget(vicp,TARGET_RATIO_24);
-  const canBuyVic25=maxAdditionalAtTarget(vicp,TARGET_RATIO_25);
-  const canBuyMch=maxAdditionalAtTarget(mchp,REQUIRED_RATIO);
-  const canBuyMch2025=maxAdditionalAtTarget(mchp,TARGET_RATIO_2025);
-  const canBuyMch205=maxAdditionalAtTarget(mchp,TARGET_RATIO_205);
-  const canBuyMch21=maxAdditionalAtTarget(mchp,TARGET_RATIO_21);
-  const canBuyMch22=maxAdditionalAtTarget(mchp,TARGET_RATIO_22);
-  const canBuyMch23=maxAdditionalAtTarget(mchp,TARGET_RATIO_23);
-  const canBuyMch24=maxAdditionalAtTarget(mchp,TARGET_RATIO_24);
-  const canBuyMch25=maxAdditionalAtTarget(mchp,TARGET_RATIO_25);
-  const canBuyFrt=maxAdditionalAtTarget(frtp,REQUIRED_RATIO);
-  const canBuyFrt2025=maxAdditionalAtTarget(frtp,TARGET_RATIO_2025);
-  const canBuyFrt205=maxAdditionalAtTarget(frtp,TARGET_RATIO_205);
-  const canBuyFrt21=maxAdditionalAtTarget(frtp,TARGET_RATIO_21);
-  const canBuyFrt22=maxAdditionalAtTarget(frtp,TARGET_RATIO_22);
-  const canBuyFrt23=maxAdditionalAtTarget(frtp,TARGET_RATIO_23);
-  const canBuyFrt24=maxAdditionalAtTarget(frtp,TARGET_RATIO_24);
-  const canBuyFrt25=maxAdditionalAtTarget(frtp,TARGET_RATIO_25);
-  const canBuyCmg=maxAdditionalAtTarget(cmgp,REQUIRED_RATIO);
-  const canBuyCmg2025=maxAdditionalAtTarget(cmgp,TARGET_RATIO_2025);
-  const canBuyCmg205=maxAdditionalAtTarget(cmgp,TARGET_RATIO_205);
-  const canBuyCmg21=maxAdditionalAtTarget(cmgp,TARGET_RATIO_21);
-  const canBuyCmg22=maxAdditionalAtTarget(cmgp,TARGET_RATIO_22);
-  const canBuyCmg23=maxAdditionalAtTarget(cmgp,TARGET_RATIO_23);
-  const canBuyCmg24=maxAdditionalAtTarget(cmgp,TARGET_RATIO_24);
-  const canBuyCmg25=maxAdditionalAtTarget(cmgp,TARGET_RATIO_25);
-
-  $('totalVhmOut').textContent=fmtShares(totalVhmQty);
-  $('avgVhmCostOut').textContent=fmtK(avgVhmCost);
-  $('vhmCurrentValueOut').textContent=fmtMoneyFull(vhmCurrentValue);
-  $('vhmMarketPnlOut').textContent=fmtMoneyFull(vhmMarketPnl);
-  $('vhmMarketPnlOut').className='v '+(vhmMarketPnl>=0?'positive':'negative');
-  $('totalGasOut').textContent=fmtShares(totalGasQty);
-  $('avgGasCostOut').textContent=fmtK(avgGasCost);
-  $('gasCurrentValueOut').textContent=fmtMoneyFull(gasCurrentValue);
-  $('gasMarketPnlOut').textContent=fmtMoneyFull(gasMarketPnl);
-  $('gasMarketPnlOut').className='v '+(gasMarketPnl>=0?'positive':'negative');
-  $('totalBvhOut').textContent=fmtShares(totalBvhQty);
-  $('avgBvhCostOut').textContent=fmtK(avgBvhCost);
-  $('bvhCurrentValueOut').textContent=fmtMoneyFull(bvhCurrentValue);
-  $('bvhMarketPnlOut').textContent=fmtMoneyFull(bvhMarketPnl);
-  $('bvhMarketPnlOut').className='v '+(bvhMarketPnl>=0?'positive':'negative');
-  $('totalVicOut').textContent=fmtShares(totalVicQty);
-  $('avgVicCostOut').textContent=fmtK(avgVicCost);
-  $('vicCurrentValueOut').textContent=fmtMoneyFull(vicCurrentValue);
-  $('vicMarketPnlOut').textContent=fmtMoneyFull(vicMarketPnl);
-  $('vicMarketPnlOut').className='v '+(vicMarketPnl>=0?'positive':'negative');
-  $('totalMchOut').textContent=fmtShares(totalMchQty);
-  $('avgMchCostOut').textContent=fmtK(avgMchCost);
-  $('mchCurrentValueOut').textContent=fmtMoneyFull(mchCurrentValue);
-  $('mchMarketPnlOut').textContent=fmtMoneyFull(mchMarketPnl);
-  $('mchMarketPnlOut').className='v '+(mchMarketPnl>=0?'positive':'negative');
-  $('totalFrtOut').textContent=fmtShares(totalFrtQty);
-  $('avgFrtCostOut').textContent=fmtK(avgFrtCost);
-  $('frtCurrentValueOut').textContent=fmtMoneyFull(frtCurrentValue);
-  $('frtMarketPnlOut').textContent=fmtMoneyFull(frtMarketPnl);
-  $('frtMarketPnlOut').className='v '+(frtMarketPnl>=0?'positive':'negative');
-  $('totalCmgOut').textContent=fmtShares(totalCmgQty);
-  $('avgCmgCostOut').textContent=fmtK(avgCmgCost);
-  $('cmgCurrentValueOut').textContent=fmtMoneyFull(cmgCurrentValue);
-  $('cmgMarketPnlOut').textContent=fmtMoneyFull(cmgMarketPnl);
-  $('cmgMarketPnlOut').className='v '+(cmgMarketPnl>=0?'positive':'negative');
-  $('megaBotTotalBuyOut').textContent=fmtMoneyFull(totalBuy);
-  $('currentValueOut').textContent=fmtMoneyFull(currentValue);
-  $('nav2Out').textContent=fmtMoneyFull(nav2);
-  $('openPnlOut').textContent=fmtMoney(openPnl);
-  $('totalPnlOut').textContent=fmtMoney(totalPnl);
-  $('netWorthOut').textContent=fmtMoneyFull(netWorth);
-  $('openPnlOut').className='v stressLow '+(openPnl>=0?'positive':'negative');
-  $('totalPnlOut').className='v stressLow '+(totalPnl>=0?'positive':'negative');
-  $('ratioOut').textContent=(ratio*100).toFixed(2)+'%';
-  if(collateralCashHeadroom>0.5){
-    $('collateralCashOut').textContent='+'+fmtMoneyFull(collateralCashAmount);
-    $('collateralCashOut').className='v positive';
-  }else if(collateralCashHeadroom<-0.5){
-    $('collateralCashOut').textContent='-'+fmtMoneyFull(collateralCashAmount);
-    $('collateralCashOut').className='v negative';
-  }else{
-    $('collateralCashOut').textContent='0';
-    $('collateralCashOut').className='v neutral';
+  const maxBy={};
+  for(const s of SYM_LIST){
+    const r=R[s],l=lc(s);
+    $("total"+s+"Out").textContent=fmtShares(r.totalQty);
+    $("avg"+s+"CostOut").textContent=fmtK(r.avgCost);
+    $(l+"CurrentValueOut").textContent=fmtMoneyFull(r.currentValue);
+    $(l+"MarketPnlOut").textContent=fmtMoneyFull(r.marketPnl);
+    $(l+"MarketPnlOut").className="v "+(r.marketPnl>=0?"positive":"negative");
+    $(l+"MaxQuote").textContent=r.p>0?"@ "+(r.p/1000).toFixed(2)+"k":"(no price)";
+    maxBy[s]={};
+    for(const t of TARGETS){
+      const v=maxAdditionalAtTarget(r.p,t.ratio);
+      maxBy[s][t.key]=v;
+      const node=$(l+"Buy"+t.key+"Out");
+      node.textContent=fmtShares(v);
+      node.className="v "+(v>0?"positive":"negative");
+    }
   }
-  $('bpOut').textContent=fmtMoneyFull(buyingPower);
-  $('dailyInterestOut').textContent=fmtMoneyFull(totalBuy*DAILY_RATE);
-  $('vhmBuyOut').textContent=fmtShares(canBuyVhm);
-  $('vhmMaxQuote').textContent=vp>0?'@ '+(vp/1000).toFixed(2)+'k':'(no price)';
-  $('vhmBuy2025Out').textContent=fmtShares(canBuyVhm2025);
-  $('vhmBuy205Out').textContent=fmtShares(canBuyVhm205);
-  $('vhmBuy21Out').textContent=fmtShares(canBuyVhm21);
-  $('vhmBuy22Out').textContent=fmtShares(canBuyVhm22);
-  $('vhmBuy23Out').textContent=fmtShares(canBuyVhm23);
-  $('vhmBuy24Out').textContent=fmtShares(canBuyVhm24);
-  $('vhmBuy25Out').textContent=fmtShares(canBuyVhm25);
-  $('gasBuyOut').textContent=fmtShares(canBuyGas);
-  $('gasMaxQuote').textContent=gp>0?'@ '+(gp/1000).toFixed(2)+'k':'(no price)';
-  $('gasBuy2025Out').textContent=fmtShares(canBuyGas2025);
-  $('gasBuy205Out').textContent=fmtShares(canBuyGas205);
-  $('gasBuy21Out').textContent=fmtShares(canBuyGas21);
-  $('gasBuy22Out').textContent=fmtShares(canBuyGas22);
-  $('gasBuy23Out').textContent=fmtShares(canBuyGas23);
-  $('gasBuy24Out').textContent=fmtShares(canBuyGas24);
-  $('gasBuy25Out').textContent=fmtShares(canBuyGas25);
 
-  $('bvhBuyOut').textContent=fmtShares(canBuyBvh);
-  $('bvhMaxQuote').textContent=bvhp>0?'@ '+(bvhp/1000).toFixed(2)+'k':'(no price)';
-  $('bvhBuy2025Out').textContent=fmtShares(canBuyBvh2025);
-  $('bvhBuy205Out').textContent=fmtShares(canBuyBvh205);
-  $('bvhBuy21Out').textContent=fmtShares(canBuyBvh21);
-  $('bvhBuy22Out').textContent=fmtShares(canBuyBvh22);
-  $('bvhBuy23Out').textContent=fmtShares(canBuyBvh23);
-  $('bvhBuy24Out').textContent=fmtShares(canBuyBvh24);
-  $('bvhBuy25Out').textContent=fmtShares(canBuyBvh25);
-  $('vicBuyOut').textContent=fmtShares(canBuyVic);
-  $('vicMaxQuote').textContent=vicp>0?'@ '+(vicp/1000).toFixed(2)+'k':'(no price)';
-  $('vicBuy2025Out').textContent=fmtShares(canBuyVic2025);
-  $('vicBuy205Out').textContent=fmtShares(canBuyVic205);
-  $('vicBuy21Out').textContent=fmtShares(canBuyVic21);
-  $('vicBuy22Out').textContent=fmtShares(canBuyVic22);
-  $('vicBuy23Out').textContent=fmtShares(canBuyVic23);
-  $('vicBuy24Out').textContent=fmtShares(canBuyVic24);
-  $('vicBuy25Out').textContent=fmtShares(canBuyVic25);
-  $('mchBuyOut').textContent=fmtShares(canBuyMch);
-  $('mchMaxQuote').textContent=mchp>0?'@ '+(mchp/1000).toFixed(2)+'k':'(no price)';
-  $('mchBuy2025Out').textContent=fmtShares(canBuyMch2025);
-  $('mchBuy205Out').textContent=fmtShares(canBuyMch205);
-  $('mchBuy21Out').textContent=fmtShares(canBuyMch21);
-  $('mchBuy22Out').textContent=fmtShares(canBuyMch22);
-  $('mchBuy23Out').textContent=fmtShares(canBuyMch23);
-  $('mchBuy24Out').textContent=fmtShares(canBuyMch24);
-  $('mchBuy25Out').textContent=fmtShares(canBuyMch25);
-  $('frtBuyOut').textContent=fmtShares(canBuyFrt);
-  $('frtMaxQuote').textContent=frtp>0?'@ '+(frtp/1000).toFixed(2)+'k':'(no price)';
-  $('frtBuy2025Out').textContent=fmtShares(canBuyFrt2025);
-  $('frtBuy205Out').textContent=fmtShares(canBuyFrt205);
-  $('frtBuy21Out').textContent=fmtShares(canBuyFrt21);
-  $('frtBuy22Out').textContent=fmtShares(canBuyFrt22);
-  $('frtBuy23Out').textContent=fmtShares(canBuyFrt23);
-  $('frtBuy24Out').textContent=fmtShares(canBuyFrt24);
-  $('frtBuy25Out').textContent=fmtShares(canBuyFrt25);
-  $('cmgBuyOut').textContent=fmtShares(canBuyCmg);
-  $('cmgMaxQuote').textContent=cmgp>0?'@ '+(cmgp/1000).toFixed(2)+'k':'(no price)';
-  $('cmgBuy2025Out').textContent=fmtShares(canBuyCmg2025);
-  $('cmgBuy205Out').textContent=fmtShares(canBuyCmg205);
-  $('cmgBuy21Out').textContent=fmtShares(canBuyCmg21);
-  $('cmgBuy22Out').textContent=fmtShares(canBuyCmg22);
-  $('cmgBuy23Out').textContent=fmtShares(canBuyCmg23);
-  $('cmgBuy24Out').textContent=fmtShares(canBuyCmg24);
-  $('cmgBuy25Out').textContent=fmtShares(canBuyCmg25);
+  $("megaBotTotalBuyOut").textContent=fmtMoneyFull(totalBuy);
+  $("currentValueOut").textContent=fmtMoneyFull(currentValue);
+  $("nav2Out").textContent=fmtMoneyFull(nav2);
+  $("openPnlOut").textContent=fmtMoney(openPnl);
+  $("totalPnlOut").textContent=fmtMoney(totalPnl);
+  $("netWorthOut").textContent=fmtMoneyFull(netWorth);
+  $("openPnlOut").className="v stressLow "+(openPnl>=0?"positive":"negative");
+  $("totalPnlOut").className="v stressLow "+(totalPnl>=0?"positive":"negative");
+  $("ratioOut").textContent=(ratio*100).toFixed(2)+"%";
+  $("ratioOut").className="v "+(ratio>=REQUIRED_RATIO?"positive":"negative");
+  const cash=$("collateralCashOut");
+  if(collateralCashHeadroom>0.5){cash.textContent="+"+fmtMoneyFull(collateralCashAmount);cash.className="v positive";}
+  else if(collateralCashHeadroom<-0.5){cash.textContent="-"+fmtMoneyFull(collateralCashAmount);cash.className="v negative";}
+  else{cash.textContent="0";cash.className="v neutral";}
+  $("bpOut").textContent=fmtMoneyFull(buyingPower);
+  $("bpOut").className="v "+(buyingPower>=0?"positive":"negative");
+  $("dailyInterestOut").textContent=fmtMoneyFull(totalBuy*DAILY_RATE);
 
-  $('ratioOut').className='v '+(ratio>=REQUIRED_RATIO?'positive':'negative');
-  $('bpOut').className='v '+(buyingPower>=0?'positive':'negative');
-  [
-    ['vhmBuyOut',canBuyVhm],['vhmBuy2025Out',canBuyVhm2025],['vhmBuy205Out',canBuyVhm205],
-    ['vhmBuy21Out',canBuyVhm21],['vhmBuy22Out',canBuyVhm22],['vhmBuy23Out',canBuyVhm23],
-    ['vhmBuy24Out',canBuyVhm24],['vhmBuy25Out',canBuyVhm25],
-    ['gasBuyOut',canBuyGas],['gasBuy2025Out',canBuyGas2025],['gasBuy205Out',canBuyGas205],
-    ['gasBuy21Out',canBuyGas21],['gasBuy22Out',canBuyGas22],['gasBuy23Out',canBuyGas23],
-    ['gasBuy24Out',canBuyGas24],['gasBuy25Out',canBuyGas25],
-    ['bvhBuyOut',canBuyBvh],['bvhBuy2025Out',canBuyBvh2025],['bvhBuy205Out',canBuyBvh205],
-    ['bvhBuy21Out',canBuyBvh21],['bvhBuy22Out',canBuyBvh22],['bvhBuy23Out',canBuyBvh23],
-    ['bvhBuy24Out',canBuyBvh24],['bvhBuy25Out',canBuyBvh25],
-    ['vicBuyOut',canBuyVic],['vicBuy2025Out',canBuyVic2025],['vicBuy205Out',canBuyVic205],
-    ['vicBuy21Out',canBuyVic21],['vicBuy22Out',canBuyVic22],['vicBuy23Out',canBuyVic23],
-    ['vicBuy24Out',canBuyVic24],['vicBuy25Out',canBuyVic25],
-    ['mchBuyOut',canBuyMch],['mchBuy2025Out',canBuyMch2025],['mchBuy205Out',canBuyMch205],
-    ['mchBuy21Out',canBuyMch21],['mchBuy22Out',canBuyMch22],['mchBuy23Out',canBuyMch23],
-    ['mchBuy24Out',canBuyMch24],['mchBuy25Out',canBuyMch25],
-    ['frtBuyOut',canBuyFrt],['frtBuy2025Out',canBuyFrt2025],['frtBuy205Out',canBuyFrt205],
-    ['frtBuy21Out',canBuyFrt21],['frtBuy22Out',canBuyFrt22],['frtBuy23Out',canBuyFrt23],
-    ['frtBuy24Out',canBuyFrt24],['frtBuy25Out',canBuyFrt25],
-    ['cmgBuyOut',canBuyCmg],['cmgBuy2025Out',canBuyCmg2025],['cmgBuy205Out',canBuyCmg205],
-    ['cmgBuy21Out',canBuyCmg21],['cmgBuy22Out',canBuyCmg22],['cmgBuy23Out',canBuyCmg23],
-    ['cmgBuy24Out',canBuyCmg24],['cmgBuy25Out',canBuyCmg25]
-  ].forEach(([id,val])=>$(id).className='v '+(val>0?'positive':'negative'));
-
-  const warnings=[...tradeWarnings];
-  if(requestedVhmSellQty>preSellVhmQty) warnings.push('VHM sell quantity capped at '+fmtShares(preSellVhmQty)+'.');
-  if(requestedGasSellQty>preSellGasQty) warnings.push('GAS sell quantity capped at '+fmtShares(preSellGasQty)+'.');
-  if(requestedBvhSellQty>preSellBvhQty) warnings.push('BVH sell quantity capped at '+fmtShares(preSellBvhQty)+'.');
-  if(extraBvhQty>0 && bvhp<=0) warnings.push('BVH price unavailable: enter a current BVH price before using the trade simulation.');
-  if(requestedVicSellQty>preSellVicQty) warnings.push('VIC sell quantity capped at '+fmtShares(preSellVicQty)+'.');
-  if(extraVicQty>0 && vicp<=0) warnings.push('VIC price unavailable: enter a current VIC price before using the trade simulation.');
-  if(requestedMchSellQty>preSellMchQty) warnings.push('MCH sell quantity capped at '+fmtShares(preSellMchQty)+'.');
-  if(extraMchQty>0 && mchp<=0) warnings.push('MCH price unavailable: enter a current MCH price before using the trade simulation.');
-  if(requestedFrtSellQty>preSellFrtQty) warnings.push('FRT sell quantity capped at '+fmtShares(preSellFrtQty)+'.');
-  if(extraFrtQty>0 && frtp<=0) warnings.push('FRT price unavailable: enter a current FRT price before using the trade simulation.');
-  if(requestedCmgSellQty>preSellCmgQty) warnings.push('CMG sell quantity capped at '+fmtShares(preSellCmgQty)+'.');
-  if(extraCmgQty>0 && cmgp<=0) warnings.push('CMG price unavailable: enter a current CMG price before using the trade simulation.');
-  const warningText=warnings.length?' '+warnings.join(' '):'';
-
+  // Status line (built with DOM nodes, never innerHTML)
+  const status=$("status");
+  status.replaceChildren();
+  const bold=t=>el("b",{text:t});
+  const warningText=warnings.length?" "+warnings.join(" "):"";
   if(ratio<REQUIRED_RATIO){
     const shortfall=REQUIRED_RATIO*totalBuy-nav2;
-    $('status').innerHTML='Approximately <b>'+fmtMoney(shortfall)+'</b> is needed to restore the collateral ratio to 20%.'+warningText;
+    status.append("Approximately ",bold(fmtMoney(shortfall))," is needed to restore the collateral ratio to 20%."+warningText);
   }else{
-    $('status').innerHTML='Max additional at 20%: MCH <b>'+fmtShares(canBuyMch)+'</b> | VIC <b>'+fmtShares(canBuyVic)+'</b> | FRT <b>'+fmtShares(canBuyFrt)+'</b>. '
-      +'At 20,25%: MCH <b>'+fmtShares(canBuyMch2025)+'</b> | VIC <b>'+fmtShares(canBuyVic2025)+'</b> | FRT <b>'+fmtShares(canBuyFrt2025)+'</b>.'+warningText;
+    const line=(label,key)=>{
+      status.append(label);
+      SYM_LIST.forEach((s,i)=>{
+        status.append((i?" | ":"")+s+" ",bold(fmtShares(maxBy[s][key])));
+      });
+    };
+    line("Max additional at 20%: ","");
+    status.append(". ");
+    line("At 20,25%: ","2025");
+    status.append("."+warningText);
   }
 }
 
-// Bound the complete request, including JSON decoding. A stalled reference cannot
-// indefinitely prevent another symbol from refreshing.
+/* ───────── Price feeds ───────── */
 async function fetchJsonAttempt(url,timeoutMs){
   const controller=new AbortController();
   let timer;
   try{
     return await Promise.race([
       (async()=>{
-        const r=await fetch(url,{cache:'no-store',signal:controller.signal,
-          headers:{Accept:'application/json,text/plain,*/*'}});
-        if(!r.ok)throw new Error('HTTP '+r.status);
+        const r=await fetch(url,{cache:"no-store",signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",
+          headers:{Accept:"application/json,text/plain,*/*"}});
+        if(!r.ok)throw new Error("HTTP "+r.status);
         return await r.json();
       })(),
-      new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error('Request timeout'));},timeoutMs);})
+      new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error("Request timeout"));},timeoutMs);})
     ]);
   }finally{clearTimeout(timer);}
 }
 async function fetchJson(url){
   try{return await fetchJsonAttempt(url,4000);}
   catch(e){
-    const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
-    return await fetchJsonAttempt(proxy,5000);
+    if(!ALLOW_PROXY_FALLBACK)throw e;
+    return await fetchJsonAttempt("https://api.allorigins.win/raw?url="+encodeURIComponent(url),5000);
   }
 }
 function vnMarketDate(now=new Date()){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
   const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
-  return {date:d.year+'-'+d.month+'-'+d.day,weekday:d.weekday,minutes:Number(d.hour)*60+Number(d.minute)};
+  return {date:d.year+"-"+d.month+"-"+d.day,weekday:d.weekday,minutes:Number(d.hour)*60+Number(d.minute)};
 }
 function tradeDate(row){
-  const d=String(row.TD??row.tradingDate??row.tradeDate??'').trim();
+  const d=String(row.TD??row.tradingDate??row.tradeDate??"").trim();
   const m=d.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-  if(m)return m[3]+'-'+m[2]+'-'+m[1];
-  const iso=(d||String(row.t??row.timestamp??'')).match(/^\d{4}-\d{2}-\d{2}/);
+  if(m)return m[3]+"-"+m[2]+"-"+m[1];
+  const iso=(d||String(row.t??row.timestamp??"")).match(/^\d{4}-\d{2}-\d{2}/);
   return iso?iso[0]:null;
 }
+// A prior-session quote must not masquerade as today's live trade.
+function isStaleDate(date){
+  const market=vnMarketDate();
+  return !!date&&(date>market.date||(date<market.date&&!["Sat","Sun"].includes(market.weekday)&&market.minutes>=540));
+}
 async function fetchKBS(symbol){
-  const url='https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/'
-    +encodeURIComponent(symbol)+'?page=1&limit=1&_='+Date.now();
+  const url="https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/"
+    +encodeURIComponent(symbol)+"?page=1&limit=1&_="+Date.now();
   const j=await fetchJson(url);
   const row=Array.isArray(j?.data)&&j.data.length?j.data[0]:null;
-  if(!row)throw new Error('KBS no data');
-  if(row.SB&&String(row.SB).toUpperCase()!==symbol)throw new Error('KBS wrong symbol');
-  let p=Number(String(row.FMP??row.price??row.matchPrice??'').replace(/,/g,''));
-  if(!Number.isFinite(p)||p<=0)throw new Error('KBS bad price');
+  if(!row)throw new Error("KBS no data");
+  if(row.SB&&String(row.SB).toUpperCase()!==symbol)throw new Error("KBS wrong symbol");
+  let p=Number(String(row.FMP??row.price??row.matchPrice??"").replace(/,/g,""));
+  if(!Number.isFinite(p)||p<=0)throw new Error("KBS bad price");
   if(p<1000)p*=1000;
-  if(p<100||p>10000000)throw new Error('KBS price out of range');
-  const date=tradeDate(row), market=vnMarketDate();
-  // A prior-session response must not masquerade as today's live trade.
-  if(date && (date>market.date || (date<market.date && !['Sat','Sun'].includes(market.weekday)&&market.minutes>=540)))
-    throw new Error('KBS old/invalid trade date '+date);
-  return {price:p/1000,source:'KBS'+(date?' '+date+(row.FT?' '+row.FT:''):' (trade time unavailable)'),verified:!!date};
+  if(p<100||p>10000000)throw new Error("KBS price out of range");
+  const date=tradeDate(row);
+  if(isStaleDate(date))throw new Error("KBS old/invalid trade date "+date);
+  return {price:p/1000,source:"KBS"+(date?" "+date+(row.FT?" "+row.FT:""):" (trade time unavailable)"),verified:!!date};
 }
-
-function collectObjects(x,out=[]){
-  if(!x||typeof x!=="object")return out;
-  if(Array.isArray(x)){for(const v of x)collectObjects(v,out)}
-  else{out.push(x);for(const k of Object.keys(x))collectObjects(x[k],out)}
+function collectObjects(x,out=[],depth=0){
+  if(!x||typeof x!=="object"||depth>12||out.length>5000)return out;
+  if(Array.isArray(x)){for(const v of x)collectObjects(v,out,depth+1);}
+  else{out.push(x);for(const k of Object.keys(x))collectObjects(x[k],out,depth+1);}
   return out;
 }
 function readSymbol(obj){
@@ -2064,398 +673,232 @@ function readSymbol(obj){
   for(const k of keys)if(obj[k]!=null)return String(obj[k]).toUpperCase();
   return "";
 }
-function readPrice(obj,isIndex=false){
+function readPrice(obj){
   const keys=["matchPrice","MatchPrice","FMP","GiaKhop","giaKhop","lastMatchedPrice","LastMatchedPrice","currentPrice","CurrentPrice","lastPrice","LastPrice","price","Price","GiaHienTai","giaHienTai","closePrice","ClosePrice","close","Close"];
   for(const k of keys){
     if(obj[k]!=null){
       let v=typeof obj[k]==="string"?Number(obj[k].replace(/,/g,"")):Number(obj[k]);
       if(Number.isFinite(v)&&v>0){
-        if(isIndex){
-          // VNINDEX is an index level, not a stock price in thousands of VND.
-          if(v>=500&&v<=5000)return v;
-          if(v>=500000&&v<=5000000)return v/1000;
-        }else{
-          if(v<1000)v*=1000;
-          if(v>=100&&v<=10000000)return v/1000;
-        }
+        if(v<1000)v*=1000;
+        if(v>=100&&v<=10000000)return v/1000;
       }
     }
   }
   return null;
 }
-async function fetchCafeFSymbol(symbol){
-  const sym=String(symbol||'').toUpperCase();
+async function fetchCafeF(symbol){
   const url="https://cafef.vn/du-lieu/Ajax/PageNew/RealtimePricesHeader.ashx?symbols="
-    +encodeURIComponent(sym)+"&_="+Date.now();
+    +encodeURIComponent(symbol)+"&_="+Date.now();
   const j=await fetchJson(url);
-  const objs=collectObjects(j);
-  const isIndex=sym==='VNINDEX';
-  for(const o of objs){
-    const ss=readSymbol(o),p=readPrice(o,isIndex);
-    if(ss===sym&&p){
-      const date=tradeDate(o),market=vnMarketDate();
-      if(date&&(date>market.date||(date<market.date&&!['Sat','Sun'].includes(market.weekday)&&market.minutes>=540)))continue;
-      return {price:p,source:'CafeF'+(date?' '+date:' (quote time unavailable)'),verified:!!date};
+  for(const o of collectObjects(j)){
+    const p=readPrice(o);
+    if(readSymbol(o)===symbol&&p){
+      const date=tradeDate(o);
+      if(isStaleDate(date))continue;
+      return {price:p,source:"CafeF"+(date?" "+date:" (quote time unavailable)"),verified:!!date};
     }
   }
-  throw new Error("CafeF parse fail for "+sym);
+  throw new Error("CafeF parse fail for "+symbol);
 }
-
-function normalizeVNIndexValue(v){
-  if(typeof v==='string'){
-    v=v.trim().replace(/\s/g,'').replace(/,/g,'');
-  }
-  let n=Number(v);
-  if(!Number.isFinite(n)||n<=0)return null;
-  if(n>=500&&n<=5000)return n;
-  if(n>=500000&&n<=5000000)return n/1000;
-  return null;
-}
-
-function parseVNIndexPayload(payload){
-  const preferredKeys=[
-    'indexValue','IndexValue','currentIndex','CurrentIndex','currentValue','CurrentValue',
-    'value','Value','price','Price','last','Last','close','Close','closePrice','ClosePrice',
-    'point','Point','index','Index','vnindex','VNINDEX'
-  ];
-  const objs=collectObjects(payload);
-
-  // First pass: prefer semantically relevant index/value fields.
-  for(const o of objs){
-    for(const k of preferredKeys){
-      if(Object.prototype.hasOwnProperty.call(o,k)){
-        const n=normalizeVNIndexValue(o[k]);
-        if(n)return n;
-      }
-    }
-  }
-
-  // Second pass: tolerate CafeF field-name changes while rejecting timestamps/volumes.
-  for(const o of objs){
-    for(const [k,v] of Object.entries(o)){
-      const lk=String(k).toLowerCase();
-      if(!/(index|point|price|close|value|last)/.test(lk))continue;
-      if(/(time|date|volume|qty|quantity|change|percent|pct)/.test(lk))continue;
-      const n=normalizeVNIndexValue(v);
-      if(n)return n;
-    }
-  }
-  throw new Error('CafeF VNINDEX parse fail');
-}
-
-async function fetchVNIndex(){
-  const urls=[
-    'https://cafef.vn/du-lieu/Ajax/PageNew/RealtimeChartHeader.ashx?index=1&type=chart&_='+Date.now(),
-    'https://msh-datacenter.cafef.vn/price/api/v1/CompanyCompac/RealTimeChartHeader?index=1&_='+Date.now()
-  ];
-  let lastErr=null;
-  for(const url of urls){
-    try{
-      const j=await fetchJson(url);
-      return parseVNIndexPayload(j);
-    }catch(e){
-      lastErr=e;
-    }
-  }
-  throw lastErr||new Error('VNINDEX feed unavailable');
-}
-
 async function getPrice(symbol){
-  const sym=String(symbol||'').toUpperCase();
-  if(sym==='VNINDEX'){
-    return {price:await fetchVNIndex(),source:'CafeF Index'};
-  }
+  const sym=String(symbol||"").toUpperCase();
+  if(!SYMBOLS[sym])throw new Error("Unknown symbol");   // only configured tickers are ever requested
   let kbsError,cafeError;
   try{return await fetchKBS(sym);}catch(e){kbsError=e;}
-  try{return await fetchCafeFSymbol(sym);}catch(e){cafeError=e;}
-  throw new Error('KBS: '+kbsError.message+' | CafeF: '+cafeError.message);
+  try{return await fetchCafeF(sym);}catch(e){cafeError=e;}
+  throw new Error("KBS: "+kbsError.message+" | CafeF: "+cafeError.message);
 }
 
+/* One loader for every symbol */
+async function loadSymbol(s,res){
+  const c=SYMBOLS[s],l=lc(s),input=$(l+"Price");
+  try{
+    const x=await getPrice(s);
+    const tag=(x.verified?"LIVE ":"QUOTE ")+x.source;
+    input.value=x.price.toFixed(2);
+    cacheWrite(s,x.price,tag);
+    manualOverride[s]=false;
+    setLive(s,tag+" "+x.price.toFixed(2),x.verified?"positive":"warning");
+    $(l+"Live").title=x.source;
+    res[s]={ok:true,text:s+" "+tag+" "+input.value};
+  }catch(e){
+    $(l+"Live").title=String(e.message||e);
+    const cached=cacheRead(s),current=Number(input.value);
+    if(manualOverride[s]&&Number.isFinite(current)&&current>0){
+      setLive(s,"MANUAL "+current.toFixed(2)+" · live feed unavailable","warning");
+      res[s]={ok:false,text:s+" MANUAL "+input.value};
+    }else if(cached){
+      input.value=cached.price.toFixed(2);
+      setLive(s,"LAST VALID "+cached.price.toFixed(2)+" · "+cached.source+" · "+formatCacheAge(cached.age),"warning");
+      res[s]={ok:false,text:s+" LAST VALID "+input.value+" ("+cached.source+", "+formatCacheAge(cached.age)+")"};
+    }else if(c.initialK>0){
+      input.value=c.initialK.toFixed(2);
+      setLive(s,"ANCHOR "+c.initialK.toFixed(2)+" | NO LIVE PRICE · enter manual "+s+" price","warning");
+      res[s]={ok:false,text:s+" ANCHOR "+input.value};
+    }else{
+      input.value="";
+      setLive(s,"NO LAST VALID PRICE · enter manual "+s+" price","warning");
+      res[s]={ok:false,text:s+" awaiting live/manual price"};
+    }
+  }
+  calc();
+}
+
+let loading=false;
 async function loadPrices(){
-  if(loading)return;
+  if(loading||isLocked())return;        // no network activity while the page is locked
   loading=true;
-  const btn=$('refreshBtn');
+  const btn=$("refreshBtn");
   btn.disabled=true;
-  btn.textContent='Loading...';
-
-  let gasOk=false, gasSource='';
-  let bvhOk=false, bvhSource='';
-  let vicOk=false, vicSource='';
-  let mchOk=false, mchSource='';
-  let frtOk=false, frtSource='';
-  let vnindexOk=false, vnindexSource='';
+  btn.textContent="Loading...";
+  const res={};
   try{
-  await Promise.allSettled([
-    (async()=>{
-  // MCH is a tradable MegaBot symbol with a confirmed 300-share core.
-  try{
-    const x=await getPrice('MCH');
-    $('mchPrice').value=x.price.toFixed(2);
-    saveLastGoodMch(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
-    mchManualOverride=false;
-    $('mchLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
-    $('mchLive').className=x.verified?'live positive':'live warning';
-    mchSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
-    mchOk=true;
-    $('mchLive').title=x.source;
-  }catch(e){
-    $('mchLive').title=String(e.message||e);
-    const cached=getLastGoodMch();
-    const current=Number($('mchPrice').value);
-    if(mchManualOverride && Number.isFinite(current) && current>0){
-      $('mchLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('mchLive').className='live warning';
-    }else if(cached){
-      $('mchPrice').value=cached.price.toFixed(2);
-      $('mchLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('mchLive').className='live warning';
-    }else{
-      $('mchPrice').value=INITIAL_LAST_VALID_MCH_PRICE_K.toFixed(2);
-      $('mchLive').textContent='ANCHOR '+INITIAL_LAST_VALID_MCH_PRICE_K.toFixed(2)+' | NO LIVE PRICE · enter manual MCH price';
-      $('mchLive').className='live warning';
-    }
-  }
-  // Recalculate immediately after MCH returns, without waiting for reference feeds.
-  calc();
-    })(),
-    (async()=>{
-  // VIC is a tradable MegaBot symbol with no initial core holding.
-  try{
-    const x=await getPrice('VIC');
-    $('vicPrice').value=x.price.toFixed(2);
-    saveLastGoodVic(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
-    vicManualOverride=false;
-    $('vicLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
-    $('vicLive').className='live positive';
-    vicSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
-    vicOk=true;
-  }catch(e){
-    const cached=getLastGoodVic();
-    const current=Number($('vicPrice').value);
-    if(vicManualOverride && Number.isFinite(current) && current>0){
-      $('vicLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('vicLive').className='live warning';
-    }else if(cached){
-      $('vicPrice').value=cached.price.toFixed(2);
-      $('vicLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('vicLive').className='live neutral';
-    }else{
-      $('vicPrice').value='';
-      $('vicLive').textContent='NO LAST VALID PRICE · enter manual VIC price';
-      $('vicLive').className='live warning';
-    }
-  }
-    })(),
-    (async()=>{
-  // FRT is a tradable MegaBot symbol with no initial core holding.
-  try{
-    const x=await getPrice('FRT');
-    $('frtPrice').value=x.price.toFixed(2);
-    saveLastGoodFrt(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
-    frtManualOverride=false;
-    $('frtLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
-    $('frtLive').className='live positive';
-    frtSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
-    frtOk=true;
-  }catch(e){
-    const cached=getLastGoodFrt();
-    const current=Number($('frtPrice').value);
-    if(frtManualOverride && Number.isFinite(current) && current>0){
-      $('frtLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('frtLive').className='live warning';
-    }else if(cached){
-      $('frtPrice').value=cached.price.toFixed(2);
-      $('frtLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('frtLive').className='live neutral';
-    }else{
-      $('frtPrice').value='';
-      $('frtLive').textContent='NO LAST VALID PRICE · enter manual FRT price';
-      $('frtLive').className='live warning';
-    }
-  }
+    await Promise.allSettled(SYM_LIST.map(s=>loadSymbol(s,res)));
+    calc();
+    const feedOk=SYM_LIST.every(s=>(res[s]&&res[s].ok)||lastTotals[s]===0);
+    $("errorBanner").classList.toggle("show",!feedOk);
 
-    })(),
-    (async()=>{
-  // GAS is a full third MegaBot symbol. With zero core holding it affects NAV only after a GAS BUY lot is entered.
-  try{
-    const x=await getPrice('GAS');
-    $('gasPrice').value=x.price.toFixed(1);
-    saveLastGoodGas(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
-    gasManualOverride=false;
-    $('gasLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(1);
-    $('gasLive').className='live positive';
-    gasSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
-    gasOk=true;
-  }catch(e){
-    const cached=getLastGoodGas();
-    const current=Number($('gasPrice').value);
-    if(gasManualOverride && Number.isFinite(current) && current>0){
-      $('gasLive').textContent='MANUAL '+current.toFixed(1)+' · live feed unavailable';
-      $('gasLive').className='live warning';
-    }else if(cached){
-      $('gasPrice').value=cached.price.toFixed(1);
-      $('gasLive').textContent='LAST VALID '+cached.price.toFixed(1)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('gasLive').className='live neutral';
-    }else{
-      $('gasPrice').value='';
-      $('gasLive').textContent='NO LAST VALID PRICE · enter manual GAS price';
-      $('gasLive').className='live warning';
-    }
-  }
-
-    })(),
-    (async()=>{
-  // BVH is a full fifth MegaBot symbol with no initial core holding.
-  try{
-    const x=await getPrice('BVH');
-    $('bvhPrice').value=x.price.toFixed(2);
-    saveLastGoodBvh(x.price,(x.verified?'LIVE ':'QUOTE ')+x.source);
-    bvhManualOverride=false;
-    $('bvhLive').textContent=(x.verified?'LIVE ':'QUOTE ')+x.source+' '+x.price.toFixed(2);
-    $('bvhLive').className='live positive';
-    bvhSource=(x.verified?'LIVE ':'QUOTE ')+x.source;
-    bvhOk=true;
-  }catch(e){
-    const cached=getLastGoodBvh();
-    const current=Number($('bvhPrice').value);
-    if(bvhManualOverride && Number.isFinite(current) && current>0){
-      $('bvhLive').textContent='MANUAL '+current.toFixed(2)+' · live feed unavailable';
-      $('bvhLive').className='live warning';
-    }else if(cached){
-      $('bvhPrice').value=cached.price.toFixed(2);
-      $('bvhLive').textContent='LAST VALID '+cached.price.toFixed(2)+' · '+cached.source+' · '+formatCacheAge(cached.age);
-      $('bvhLive').className='live neutral';
-    }else{
-      $('bvhPrice').value='';
-      $('bvhLive').textContent='NO LAST VALID PRICE · enter manual BVH price';
-      $('bvhLive').className='live warning';
-    }
-  }
-
-    })(),
-    (async()=>{
-  // VNINDEX is completely independent: market reference only, excluded from calc()/NAV.
-  try{
-    const x=await getPrice('VNINDEX');
-    $('vnindexPrice').value=x.price.toFixed(2);
-    $('vnindexLive').textContent='✓ '+x.source+' '+x.price.toFixed(2);
-    $('vnindexLive').className='live positive';
-    vnindexSource=x.source;
-    vnindexOk=true;
-  }catch(e){
-    $('vnindexLive').textContent='⚠ reference feed unavailable';
-    $('vnindexLive').className='live warning';
-  }
-
-    })()
-  ]);
-  // Only held/simulated symbols affect NAV; references do not trigger portfolio warnings.
-  calc();
-  $('errorBanner').style.display=((vicOk||lastComputedTotalVic===0)&&(mchOk||lastComputedTotalMch===0)&&(frtOk||lastComputedTotalFrt===0))?'none':'block';
-
-  const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  const gasCachedNow=getLastGoodGas();
-  const gasText=gasOk
-    ? 'GAS '+gasSource+' '+$('gasPrice').value
-    : (gasManualOverride
-      ? 'GAS MANUAL '+$('gasPrice').value
-      : (gasCachedNow
-        ? 'GAS LAST VALID '+$('gasPrice').value+' ('+gasCachedNow.source+', '+formatCacheAge(gasCachedNow.age)+')'
-        : 'GAS awaiting live/manual price'));
-  const bvhCachedNow=getLastGoodBvh();
-  const bvhText=bvhOk
-    ? 'BVH '+bvhSource+' '+$('bvhPrice').value
-    : (bvhManualOverride
-      ? 'BVH MANUAL '+$('bvhPrice').value
-      : (bvhCachedNow
-        ? 'BVH LAST VALID '+$('bvhPrice').value+' ('+bvhCachedNow.source+', '+formatCacheAge(bvhCachedNow.age)+')'
-        : 'BVH awaiting live/manual price'));
-  const vicCachedNow=getLastGoodVic();
-  const vicText=vicOk
-    ? 'VIC '+vicSource+' '+$('vicPrice').value
-    : (vicManualOverride
-      ? 'VIC MANUAL '+$('vicPrice').value
-      : (vicCachedNow
-        ? 'VIC LAST VALID '+$('vicPrice').value+' ('+vicCachedNow.source+', '+formatCacheAge(vicCachedNow.age)+')'
-        : 'VIC awaiting live/manual price'));
-  const mchCachedNow=getLastGoodMch();
-  const mchText=mchOk
-    ? 'MCH '+mchSource+' '+$('mchPrice').value
-    : (mchManualOverride
-      ? 'MCH MANUAL '+$('mchPrice').value
-      : (mchCachedNow
-        ? 'MCH LAST VALID '+$('mchPrice').value+' ('+mchCachedNow.source+', '+formatCacheAge(mchCachedNow.age)+')'
-        : 'MCH awaiting live/manual price'));
-  const frtCachedNow=getLastGoodFrt();
-  const frtText=frtOk
-    ? 'FRT '+frtSource+' '+$('frtPrice').value
-    : (frtManualOverride
-      ? 'FRT MANUAL '+$('frtPrice').value
-      : (frtCachedNow
-        ? 'FRT LAST VALID '+$('frtPrice').value+' ('+frtCachedNow.source+', '+formatCacheAge(frtCachedNow.age)+')'
-        : 'FRT awaiting live/manual price'));
-  const vnindexText=vnindexOk ? 'VNINDEX '+vnindexSource+' '+$('vnindexPrice').value : 'VNINDEX reference unavailable';
-  $('source').textContent='Checked '+t+' | '+mchText+' | '+vicText+' | '+frtText+' | '+bvhText+' | '+gasText+' | '+vnindexText
-    +' | Total MCH: '+fmtShares(lastComputedTotalMch)+' | Total VIC: '+fmtShares(lastComputedTotalVic)+' | Total FRT: '+fmtShares(lastComputedTotalFrt)
-    +' | MegaBot purchase value: '+fmtMoneyFull(lastComputedTotalBuy)
-    +' | Daily interest at 0.045%: '+fmtMoney(lastComputedTotalBuy*DAILY_RATE)
-    +'. Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 18/12/2026; prepared for 21/12/2026: MCH core 2,200, anchor 113.40. NAV1 '+fmtMoneyFull(NAV1)+'; three financing days deducted: '+fmtMoneyFull(PREPARED_TOTAL_INTEREST)+'; prepared anchor NAV2 '+fmtMoneyFull(SNAPSHOT_NAV2)+'. Prior capital withdrawal retained.';
-
+    const t=new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    const cores=SYM_LIST.filter(s=>SYMBOLS[s].baseQty>0)
+      .map(s=>s+" core "+fmtShares(SYMBOLS[s].baseQty)+", anchor "+SYMBOLS[s].anchorK.toFixed(2)).join("; ");
+    $("source").textContent="Checked "+t+" | "
+      +SYM_LIST.map(s=>res[s]?res[s].text:s+" awaiting").join(" | ")
+      +" | "+SYM_LIST.map(s=>"Total "+s+": "+fmtShares(lastTotals[s])).join(" | ")
+      +" | MegaBot purchase value: "+fmtMoneyFull(lastTotalBuy)
+      +" | Daily interest at 0.045%: "+fmtMoney(lastTotalBuy*DAILY_RATE)
+      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 18/12/2026; prepared for 21/12/2026: "+cores
+      +". NAV1 "+fmtMoneyFull(NAV1)+"; three financing days deducted: "+fmtMoneyFull(PREPARED_TOTAL_INTEREST)
+      +"; prepared anchor NAV2 "+fmtMoneyFull(SNAPSHOT_NAV2)+". Prior capital withdrawal retained.";
   }finally{
     btn.disabled=false;
-    btn.textContent='↻ Refresh';
+    btn.textContent="↻ Refresh";
     loading=false;
   }
 }
 
-makeRows();
-restoreLastGoodGas();
-restoreLastGoodBvh();
-restoreLastGoodVic();
-restoreLastGoodMch();
-restoreLastGoodFrt();
-$('gasPrice').addEventListener("input",()=>{
-  gasManualOverride=true;
-  $('gasLive').textContent='MANUAL '+$('gasPrice').value;
-  $('gasLive').className='live neutral';
-  calc();
-});
-$('gasPrice').addEventListener("focus",e=>e.target.select());
-$('bvhPrice').addEventListener("input",()=>{
-  bvhManualOverride=true;
-  $('bvhLive').textContent='MANUAL '+$('bvhPrice').value;
-  $('bvhLive').className='live neutral';
-  calc();
-});
-$('bvhPrice').addEventListener("focus",e=>e.target.select());
-$('vicPrice').addEventListener("input",()=>{
-  vicManualOverride=true;
-  $('vicLive').textContent='MANUAL '+$('vicPrice').value;
-  $('vicLive').className='live neutral';
-  calc();
-});
-$('vicPrice').addEventListener("focus",e=>e.target.select());
-$('mchPrice').addEventListener("input",()=>{
-  mchManualOverride=true;
-  $('mchLive').textContent='MANUAL '+$('mchPrice').value;
-  $('mchLive').className='live neutral';
-  calc();
-});
-$('mchPrice').addEventListener("focus",e=>e.target.select());
-$('frtPrice').addEventListener("input",()=>{
-  frtManualOverride=true;
-  $('frtLive').textContent='MANUAL '+$('frtPrice').value;
-  $('frtLive').className='live neutral';
-  calc();
-});
-$('frtPrice').addEventListener("focus",e=>e.target.select());
-$('vnindexPrice').addEventListener("focus",e=>e.target.select());
-$('vnindexPrice').addEventListener("input",()=>{ $('vnindexLive').textContent='manual reference'; $('vnindexLive').className='live neutral'; });
+/* ───────── PIN gate ───────── */
+let midnightTimer=null,idleTimer=null,lockCountdown=null;
+
+function localDateKey(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+async function sha256Hex(s){
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function safeEqual(a,b){
+  if(a.length!==b.length)return false;
+  let d=0;
+  for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
+  return d===0;
+}
+function readFail(){
+  try{const o=JSON.parse(store.get(FAIL_KEY)||"{}");return {n:Math.max(0,Number(o.n)||0),until:Number(o.until)||0};}
+  catch(e){return {n:0,until:0};}
+}
+function registerFail(){
+  const f=readFail();
+  f.n++;
+  if(f.n>=MAX_FREE_TRIES)f.until=Date.now()+Math.min(15*60*1000,30000*Math.pow(2,f.n-MAX_FREE_TRIES));
+  store.set(FAIL_KEY,JSON.stringify(f));
+}
+function showLockoutCountdown(){
+  clearInterval(lockCountdown);
+  const msg=$("pinMsg"),btn=$("unlockBtn");
+  const tick=()=>{
+    const left=Math.ceil(Math.max(0,readFail().until-Date.now())/1000);
+    if(left<=0){clearInterval(lockCountdown);msg.textContent="";btn.disabled=false;return;}
+    btn.disabled=true;
+    msg.textContent="Too many attempts. Try again in "+left+"s";
+  };
+  tick();
+  lockCountdown=setInterval(tick,1000);
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(!isLocked())idleTimer=setTimeout(()=>lockPage(),IDLE_LOCK_MS);
+}
+function scheduleMidnightReset(){
+  clearTimeout(midnightTimer);
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,100);
+  midnightTimer=setTimeout(()=>{store.del(AUTH_DATE_KEY);lockPage(false);scheduleMidnightReset();},next-now);
+}
+async function unlockPage(){
+  const input=$("pinInput"),msg=$("pinMsg");
+  if(readFail().until>Date.now()){showLockoutCountdown();return;}
+  if(!(window.crypto&&crypto.subtle)){msg.textContent="Secure context (HTTPS) required.";return;}
+  const entered=(input.value||"").trim();
+  input.value="";
+  if(safeEqual(await sha256Hex(entered),PIN_HASH)){
+    store.set(AUTH_DATE_KEY,localDateKey());
+    store.del(FAIL_KEY);
+    document.body.classList.remove("locked");
+    msg.textContent="";
+    scheduleMidnightReset();
+    resetIdle();
+    loadPrices();
+  }else{
+    registerFail();
+    if(readFail().until>Date.now())showLockoutCountdown();
+    else msg.textContent="Incorrect PIN";
+    input.focus();
+  }
+}
+function lockPage(clearDailyAuth=true){
+  if(clearDailyAuth)store.del(AUTH_DATE_KEY);
+  clearTimeout(idleTimer);
+  document.body.classList.add("locked");
+  const input=$("pinInput");
+  $("pinMsg").textContent="";
+  input.value="";
+  setTimeout(()=>input.focus(),50);
+  if(readFail().until>Date.now())showLockoutCountdown();
+}
+function initPinGate(){
+  if(store.get(AUTH_DATE_KEY)===localDateKey()){
+    document.body.classList.remove("locked");
+    resetIdle();
+  }else{
+    store.del(AUTH_DATE_KEY);
+    lockPage(false);
+  }
+  scheduleMidnightReset();
+}
+
+/* ───────── Clock (local, Asia/Ho_Chi_Minh; no third-party script) ───────── */
+const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+function tickClock(){$("clock").textContent=clockFmt.format(new Date());}
+
+/* ───────── Init ───────── */
+buildUI();
+applyTheme(store.get("theme")==="dark"?"dark":"light");
+SYM_LIST.forEach(restoreCache);
+for(const s of SYM_LIST){
+  const input=$(lc(s)+"Price");
+  input.addEventListener("input",()=>{
+    manualOverride[s]=true;
+    setLive(s,"MANUAL "+input.value,"neutral");
+    calc();
+  });
+  input.addEventListener("focus",e=>e.target.select());
+}
+$("themeBtn").addEventListener("click",toggleTheme);
+$("refreshBtn").addEventListener("click",loadPrices);
+$("lockBtn").addEventListener("click",()=>lockPage());
+$("unlockBtn").addEventListener("click",unlockPage);
+$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlockPage();});
+["pointerdown","keydown","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));
+tickClock();
+setInterval(tickClock,1000);
+initPinGate();
 calc();
 loadPrices();
 setInterval(loadPrices,AUTO_REFRESH_MS);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPrices();});
-window.addEventListener('online',loadPrices);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadPrices();});
+window.addEventListener("online",loadPrices);
+})();
 </script>
 </body>
 </html>
