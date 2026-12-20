@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/XNrnft2oEG4Vv+D0Bq0OXLkmKJ2Q1pg/a6m+DIAyg=' 'sha256-/DcqBwtEZaku/X0CMklbgTUqkyHqxVKDMqlC++f6KGs='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/XNrnft2oEG4Vv+D0Bq0OXLkmKJ2Q1pg/a6m+DIAyg=' 'sha256-MTkdsKhPT/lUo4HUcl3cWN7cMCJtAs+BnvUwKZLvso4='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
-<title>Last updated: 20-12-2026 time 08-37</title>
+<title>Last updated: 20-12-2026 time 09-43</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -150,6 +150,14 @@ body.locked #pinGate{display:flex}
 @keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
 @media(max-width:430px){#versionLine{padding:10px 7px}}
 
+#kz .kzTitle{background:var(--blue);color:#fff;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:900;letter-spacing:.04em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-bottom:10px}
+#kz .kzScan{width:100%;margin-top:6px}
+#kz textarea{width:100%;font:12px Arial,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:4px}
+#kz .kzTw{overflow-x:auto;margin-top:6px}
+#kz table{width:100%;border-collapse:collapse;font-size:12px}
+#kz th,#kz td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#kz th.l,#kz td.l{text-align:left}#kz th{color:var(--muted);font-weight:700}
+#kz tbody tr{cursor:pointer}#kz tbody tr:hover{background:rgba(127,127,127,.12)}
 #kz .kzRow{display:grid;grid-template-columns:1fr auto;gap:6px}
 #kz #kzIn{text-transform:uppercase}
 #kz .kzHead{font-size:16px;margin:8px 0 4px}
@@ -194,7 +202,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
-  <div id="versionLine">Last updated: 20-12-2026 time 08-37</div>
+  <div id="versionLine">Last updated: 20-12-2026 time 09-43</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -226,10 +234,13 @@ body.locked #pinGate{display:flex}
   <div id="source" class="footer">Official closing report 18/12/2026; prepared for 21/12/2026. MCH core 2,200 @123.018 (anchor 113.40); all other cores zero. Gross cost 270,640,000; purchase value 271,045,960; NAV1 64,632,700; reported NAV2 41,486,439; open P/L -23,146,261. Three financing days deducted: 365,912.046 VND; prepared NAV2 41,120,526.954. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 
   <div class="panel" id="kz">
-    <div class="section">SEPA CHECK: TREND TEMPLATE, RS, VCP</div>
+    <div class="section kzTitle">SEPA CHECK: TREND TEMPLATE, RS, VCP</div>
     <div class="kzRow"><input id="kzIn" type="text" placeholder="Nhập mã, ví dụ FPT" maxlength="10" autocomplete="off" autocapitalize="characters" aria-label="Mã cổ phiếu"><button id="kzGo" type="button">Phân tích</button></div>
+    <button id="kzScan" class="kzScan" type="button">Quét 100 mã VN100 và xếp hạng theo SEPA</button>
+    <details><summary>Danh sách mã quét (có thể chỉnh sửa)</summary>Danh sách mặc định gồm khoảng 100 mã thanh khoản lớn do tôi tự lập, chưa đối chiếu với danh sách VN100 chính thức. Hãy sửa theo danh sách mới nhất của HOSE.<br><textarea id="kzSyms" rows="4" spellcheck="false"></textarea></details>
     <div class="unit" id="kzMsg">Nhập mã rồi bấm Enter. Cần tối thiểu 230 phiên dữ liệu ngày.</div>
     <div id="kzOut"></div>
+    <div id="kzList"></div>
     <details><summary>Không tải được dữ liệu? Nạp file CSV</summary>
       Cột: symbol,date,open,high,low,close,volume (thêm mã VNINDEX nếu muốn tính RS). Tạo bằng fetch_vn_prices.py.<br>
       <input type="file" id="kzFile" accept=".csv,text/csv">
@@ -931,7 +942,7 @@ window.addEventListener("online",loadPrices);
 "use strict";
 const $=id=>document.getElementById(id),API="https://kbbuddywts.kbsec.com.vn/iis-server/investment/";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let FILE={};
+let FILE={},CACHE={},BUSY=false,STOP=false;
 const dd=d=>String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
 const nd=s=>{const m=String(s).match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+"-"+m[2]+"-"+m[1]:String(s).slice(0,10)};
 function norm(r){if(r.length&&r[r.length>>1].c>1000)r.forEach(x=>{x.o/=1000;x.h/=1000;x.l/=1000;x.c/=1000});return r}
@@ -987,13 +998,37 @@ function show(sym,r,ix){const n=r.length;if(n<230)throw new Error("Chỉ có "+n
  +'<canvas id="kzCv" aria-label="Biểu đồ nến của '+esc(sym)+'"></canvas>';
  draw($("kzCv"),r,{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]});window.__kz={r,o:{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]}}}
 async function go(){const sym=$("kzIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!sym)return;const msg=$("kzMsg"),btn=$("kzGo");btn.disabled=true;msg.textContent="Đang tải dữ liệu "+sym+"...";$("kzOut").innerHTML="";
- try{let r=FILE[sym]||FILE["*"],src="file CSV",ix=FILE.VNINDEX||null;
+ try{let r=FILE[sym]||FILE["*"]||CACHE[sym],src=!FILE[sym]&&!FILE["*"]&&CACHE[sym]?"dữ liệu vừa quét":"file CSV",ix=FILE.VNINDEX||null;
   if(!r){src="KBSV";try{r=await hist("stocks",sym)}catch(e){throw new Error("Không tải được lịch sử giá "+sym+" từ KBSV ("+e.message+"). Hãy nạp file CSV ở bên dưới.")}}
   if(!ix){try{ix=await hist("index","VNINDEX")}catch(e){ix=null}}
   show(sym,r,ix);msg.textContent="Nguồn: "+src+", "+r.length+" phiên.";
  }catch(e){msg.textContent=e.message}finally{btn.disabled=false}}
 $("kzGo").addEventListener("click",go);$("kzIn").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("kzIn").addEventListener("focus",e=>e.target.select());
 $("kzFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{try{FILE=parseCSV(R.result);$("kzMsg").textContent="Đã nạp "+Object.keys(FILE).length+" mã từ file. Nhập mã rồi bấm Phân tích."}catch(x){$("kzMsg").textContent=x.message}};R.readAsText(f)});
+
+const VN100="ACB BCM BID BVH CTG FPT GAS GVR HDB HPG MBB MSN MWG PLX POW SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE AAA ANV ASM BMP BSI BWE CII CMG CTD CTR CTS DBC DCM DGC DGW DIG DPM DXG EIB EVF FRT FTS GEX GMD HAG HAH HCM HDC HDG HHV HSG HT1 IDC KBC KDC KDH KOS LPB NKG NLG NT2 NVL OCB PAN PC1 PDR PHR PNJ PPC PTB PVD PVT REE SBT SCS SIP SJS SZC TCH TLG VCG VCI VGC VHC VIX VND VPI VSC LHG PVS".split(" ");
+$("kzSyms").value=VN100.join(" ");
+function calc(r){const n=r.length;if(n<230)return null;const i=n-1,c=r[i].c,A=[50,150,200].map(k=>smaA(r,k)),m50=A[0][i],m150=A[1][i],m200=A[2][i],m200p=A[2][i-22],w=r.slice(-252),lo=Math.min(...w.map(x=>x.l)),hi=Math.max(...w.map(x=>x.h));
+ return{c,cr:[c>m150&&c>m200,m150>m200,m200>m200p,m50>m150&&m50>m200,c>m50,c>=1.3*lo,c>=.75*hi,false],sc:sc(r),liq:avg(r,n-20,n,x=>x.c*x.v)*1000/1e9,v:vcp(r)}}
+async function scan(){const btn=$("kzScan"),msg=$("kzMsg");if(BUSY){STOP=true;btn.textContent="Đang dừng...";return}
+ const ff=Object.keys(FILE).filter(k=>k!=="VNINDEX"&&k!=="*"),list=(ff.length>1?ff:$("kzSyms").value.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)).filter((s,i,a)=>a.indexOf(s)===i);
+ if(!list.length)return;BUSY=true;STOP=false;btn.textContent="Dừng quét";$("kzList").innerHTML="";$("kzOut").innerHTML="";
+ const out=[],fail=[],q=list.slice();let done=0;
+ const worker=async()=>{while(q.length&&!STOP){const s=q.shift();
+  try{let r=FILE[s];if(!r){r=CACHE[s]||await hist("stocks",s);CACHE[s]=r}const a=calc(r);if(a){a.s=s;out.push(a)}else fail.push(s)}catch(e){fail.push(s);if(!out.length&&fail.length>=8){STOP=true;msg.textContent="Quét dừng: 8 mã đầu đều lỗi ("+e.message+"). Hãy nạp file CSV bên dưới."}}
+  done++;if(!STOP)msg.textContent="Đang quét "+done+"/"+list.length+"...";await new Promise(z=>setTimeout(z,120))}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ BUSY=false;btn.textContent="Quét 100 mã VN100 và xếp hạng theo SEPA";if(!out.length){if(!/dừng/.test(msg.textContent))msg.textContent="Không có mã nào đủ 230 phiên dữ liệu.";return}
+ const so=[...out].sort((a,b)=>a.sc-b.sc);so.forEach((a,i)=>a.rs=so.length>1?Math.round(1+98*i/(so.length-1)):50);
+ out.forEach(a=>{a.cr[7]=a.rs>=70;a.pass=a.cr.filter(Boolean).length});
+ out.sort((a,b)=>b.pass-a.pass||(b.v.ok-a.v.ok)||b.rs-a.rs);
+ const n8=out.filter(a=>a.pass===8).length,nv=out.filter(a=>a.v.ok).length;
+ msg.textContent="Quét xong "+out.length+"/"+list.length+" mã"+(STOP?" (đã dừng sớm)":"")+": "+n8+" mã đạt 8/8, "+nv+" mã có VCP."+(fail.length?" Không tải được: "+fail.slice(0,12).join(", ")+(fail.length>12?"...":"")+".":"");
+ $("kzList").innerHTML='<div class="kzNote">Sắp xếp theo số tiêu chí đạt, rồi VCP, rồi RS. RS ở đây là thứ hạng 1-99 trong nhóm mã vừa quét. Bấm một dòng để xem chi tiết và biểu đồ.</div><div class="kzTw"><table><thead><tr><th>#</th><th class="l">Mã</th><th>Giá</th><th>RS</th><th>Đạt</th><th class="l">VCP</th><th>So pivot</th><th>GTGD tỷ</th></tr></thead><tbody>'
+  +out.map((a,i)=>'<tr tabindex="0" data-s="'+esc(a.s)+'"><td>'+(i+1)+'</td><td class="l"><b>'+esc(a.s)+'</b></td><td>'+a.c.toFixed(2)+'</td><td>'+a.rs+'</td><td class="'+(a.pass===8?"up":a.pass>=6?"am":"")+'"><b>'+a.pass+'/8</b></td><td class="l">'+(a.v.ok?'<b class="up">VCP '+a.v.T.map(t=>(t.d*100).toFixed(0)).join("→")+'%</b>':'<span class="kzNote">-</span>')+'</td><td>'+(a.v.dist==null?"-":(a.v.dist>=0?"+":"")+(a.v.dist*100).toFixed(1)+"%")+'</td><td>'+a.liq.toFixed(1)+'</td></tr>').join("")+'</tbody></table></div>'}
+const pick=e=>{const t=e.target.closest("tr[data-s]");if(!t)return;$("kzIn").value=t.dataset.s;go();$("kzOut").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kzList").addEventListener("click",pick);$("kzList").addEventListener("keydown",e=>{if(e.key==="Enter")pick(e)});
+$("kzScan").addEventListener("click",scan);
 addEventListener("resize",()=>{if(window.__kz&&$("kzCv"))draw($("kzCv"),window.__kz.r,window.__kz.o)});
 })();
 </script>
