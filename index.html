@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/XNrnft2oEG4Vv+D0Bq0OXLkmKJ2Q1pg/a6m+DIAyg='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/XNrnft2oEG4Vv+D0Bq0OXLkmKJ2Q1pg/a6m+DIAyg=' 'sha256-/DcqBwtEZaku/X0CMklbgTUqkyHqxVKDMqlC++f6KGs='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
-<title>Last updated: 19-12-2026 time 08-59</title>
+<title>Last updated: 20-12-2026 time 08-37</title>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
@@ -149,6 +149,20 @@ body.locked #pinGate{display:flex}
 }
 @keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
 @media(max-width:430px){#versionLine{padding:10px 7px}}
+
+#kz .kzRow{display:grid;grid-template-columns:1fr auto;gap:6px}
+#kz #kzIn{text-transform:uppercase}
+#kz .kzHead{font-size:16px;margin:8px 0 4px}
+#kz .up{color:var(--green)}#kz .dn{color:var(--red)}#kz .am{color:var(--amber)}
+#kz .kzGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:3px 12px;font-size:13px;margin:4px 0}
+#kz .kzGrid .ok::before{content:"\2713  ";color:var(--green);font-weight:900}
+#kz .kzGrid .no::before{content:"\2717  ";color:var(--red);font-weight:900}
+#kz .kzGrid .na::before{content:"?  ";color:var(--muted);font-weight:900}
+#kz .kzNote{font-size:12px;color:var(--muted);margin:3px 0}
+#kz canvas{display:block;width:100%;height:300px;margin-top:6px}
+#kz details{margin-top:8px;font-size:12px;color:var(--muted)}
+#kz summary{cursor:pointer;font-weight:700}
+#kz input[type=file]{font-size:12px;text-align:left;font-weight:400;margin-top:4px}
 </style>
 </head>
 <body class="locked">
@@ -180,7 +194,7 @@ body.locked #pinGate{display:flex}
   </div>
 
   <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
-  <div id="versionLine">Last updated: 19-12-2026 time 08-59</div>
+  <div id="versionLine">Last updated: 20-12-2026 time 08-37</div>
 
   <div class="indexSection" id="generalIndexSection">
     <div class="indexTitle">GENERAL INDEX</div>
@@ -210,6 +224,18 @@ body.locked #pinGate{display:flex}
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
   <div id="source" class="footer">Official closing report 18/12/2026; prepared for 21/12/2026. MCH core 2,200 @123.018 (anchor 113.40); all other cores zero. Gross cost 270,640,000; purchase value 271,045,960; NAV1 64,632,700; reported NAV2 41,486,439; open P/L -23,146,261. Three financing days deducted: 365,912.046 VND; prepared NAV2 41,120,526.954. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+
+  <div class="panel" id="kz">
+    <div class="section">SEPA CHECK: TREND TEMPLATE, RS, VCP</div>
+    <div class="kzRow"><input id="kzIn" type="text" placeholder="Nhập mã, ví dụ FPT" maxlength="10" autocomplete="off" autocapitalize="characters" aria-label="Mã cổ phiếu"><button id="kzGo" type="button">Phân tích</button></div>
+    <div class="unit" id="kzMsg">Nhập mã rồi bấm Enter. Cần tối thiểu 230 phiên dữ liệu ngày.</div>
+    <div id="kzOut"></div>
+    <details><summary>Không tải được dữ liệu? Nạp file CSV</summary>
+      Cột: symbol,date,open,high,low,close,volume (thêm mã VNINDEX nếu muốn tính RS). Tạo bằng fetch_vn_prices.py.<br>
+      <input type="file" id="kzFile" accept=".csv,text/csv">
+    </details>
+    <div class="footer">Công cụ học tập theo phương pháp SEPA, không phải khuyến nghị đầu tư. Tiêu chí RS ở đây là so sánh hiệu suất với VN-Index, không phải RS Rating 1-99.</div>
+  </div>
 </div>
 
 <script>
@@ -898,6 +924,77 @@ loadPrices();
 setInterval(loadPrices,AUTO_REFRESH_MS);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadPrices();});
 window.addEventListener("online",loadPrices);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),API="https://kbbuddywts.kbsec.com.vn/iis-server/investment/";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let FILE={};
+const dd=d=>String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
+const nd=s=>{const m=String(s).match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+"-"+m[2]+"-"+m[1]:String(s).slice(0,10)};
+function norm(r){if(r.length&&r[r.length>>1].c>1000)r.forEach(x=>{x.o/=1000;x.h/=1000;x.l/=1000;x.c/=1000});return r}
+function toBars(j){let best=[];(function w(x,k){if(!x||typeof x!=="object"||k>6)return;if(Array.isArray(x)){if(x.length>best.length&&x[0]&&typeof x[0]==="object")best=x;x.forEach(v=>w(v,k+1))}else Object.values(x).forEach(v=>w(v,k+1))})(j,0);
+ const g=(o,ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!==""){const v=+String(o[k]).replace(/,/g,"");if(isFinite(v))return v}return NaN};
+ return norm(best.map(o=>{const c=g(o,["c","close","Close","ClosePrice"]),p=v=>isFinite(v)?v:c;
+  return{d:nd(o.t??o.date??o.TD??o.time??o.tradingDate??""),o:p(g(o,["o","open","Open"])),h:p(g(o,["h","high","High"])),l:p(g(o,["l","low","Low"])),c,v:g(o,["v","volume","Volume","vol"])||0}}).filter(x=>x.c>0&&x.d).sort((a,b)=>a.d<b.d?-1:1))}
+async function hist(kind,sym){const t=new Date(),s=new Date(t-460*864e5),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ try{const x=await fetch(API+kind+"/"+encodeURIComponent(sym)+"/data_day?sdate="+dd(s)+"&edate="+dd(t),{cache:"no-store",signal:ctl.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!x.ok)throw new Error("HTTP "+x.status);const r=toBars(await x.json());if(!r.length)throw new Error("không có dữ liệu nến");return r}finally{clearTimeout(tm)}}
+function parseCSV(t){const L=t.trim().split(/\r?\n/),H=L.shift().split(",").map(s=>s.trim().toLowerCase().replace(/^\ufeff/,"")),ix=(...a)=>H.findIndex(h=>a.includes(h));
+ const[s,d,o,h,l,c,v]=[ix("symbol","ticker","ma"),ix("date","time","ngay"),ix("open"),ix("high"),ix("low"),ix("close"),ix("volume","vol")];
+ if(d<0||c<0)throw new Error("File cần cột date và close (nên có symbol, open, high, low, volume).");
+ const m={};for(const ln of L){const f=ln.split(",");if(f.length<H.length)continue;const C=+f[c];if(!(C>0))continue;const k=s>=0?f[s].trim().toUpperCase():"*";
+  (m[k]=m[k]||[]).push({d:nd(f[d]),o:+f[o>=0?o:c],h:+f[h>=0?h:c],l:+f[l>=0?l:c],c:C,v:v>=0?+f[v]||0:0})}
+ for(const k in m)norm(m[k].sort((a,b)=>a.d<b.d?-1:1));return m}
+const smaA=(r,n)=>{const o=Array(r.length).fill(null);let s=0;for(let i=0;i<r.length;i++){s+=r[i].c;if(i>=n)s-=r[i-n].c;if(i>=n-1)o[i]=s/n}return o};
+const avg=(r,a,b,k)=>{let s=0;for(let i=a;i<b;i++)s+=k(r[i]);return s/Math.max(1,b-a)};
+const sc=r=>{const i=r.length-1,c=r[i].c,R=k=>c/r[i-Math.min(k,i)].c-1;return .4*R(63)+.2*R(126)+.2*R(189)+.2*R(252)};
+function zig(r,from,th){const P=[];let up=null,hi=from,lo=from;
+ for(let i=from+1;i<r.length;i++){if(r[i].h>r[hi].h)hi=i;if(r[i].l<r[lo].l)lo=i;
+  if(up!==false&&hi<i&&r[i].l<=r[hi].h*(1-th)){if(up===null&&lo<hi)P.push({t:"L",i:lo,p:r[lo].l});P.push({t:"H",i:hi,p:r[hi].h});up=false;hi=lo=i}
+  else if(up!==true&&lo<i&&r[i].h>=r[lo].l*(1+th)){P.push({t:"L",i:lo,p:r[lo].l});up=true;hi=lo=i}}
+ if(up===false)P.push({t:"L",i:lo,p:r[lo].l});else if(up===true)P.push({t:"H",i:hi,p:r[hi].h});return P}
+function vcp(r){const n=r.length,P=zig(r,Math.max(0,n-160),.03),pr=[];
+ for(let k=0;k<P.length-1;k++)if(P[k].t==="H"&&P[k+1].t==="L")pr.push({h:P[k],l:P[k+1],d:1-P[k+1].p/P[k].p});
+ let s=pr.length-1;while(s>0&&pr[s-1].d>pr[s].d)s--;s=Math.max(s,pr.length-6);const T=s>=0?pr.slice(s):[];if(!T.length)return{ok:false,T,pivot:null,dist:null};
+ const last=T[T.length-1],pivot=last.h.p,dist=r[n-1].c/pivot-1,base=T.length>=2&&last.d<=.12&&pivot>=Math.max(...T.map(x=>x.h.p))*.92;
+ return{ok:base&&dist>=-.1&&dist<=.05,T,pivot,dist,dry:avg(r,n-5,n,x=>x.v)<avg(r,n-50,n,x=>x.v)}}
+function draw(cv,r,o){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+ const st=getComputedStyle(document.body),C=k=>st.getPropertyValue(k).trim(),N=Math.min(r.length,200),s=r.length-N,pad={l:4,r:44,t:8,b:4},ph=(H-pad.t-pad.b)*.78,vy=pad.t+ph+6,vh=H-vy-pad.b,xs=(W-pad.l-pad.r)/N;
+ let mx=0,mn=1e12,vm=1;for(let i=s;i<r.length;i++){mx=Math.max(mx,r[i].h);mn=Math.min(mn,r[i].l);vm=Math.max(vm,r[i].v)}
+ const X=i=>pad.l+(i-s+.5)*xs,Y=p=>pad.t+ph*(1-(p-mn)/(mx-mn));g.font="11px Arial,sans-serif";g.lineWidth=1;
+ for(let k=0;k<5;k++){const p=mn+(mx-mn)*k/4,y=Y(p);g.strokeStyle=C("--line");g.beginPath();g.moveTo(pad.l,y);g.lineTo(W-pad.r,y);g.stroke();g.fillStyle=C("--muted");g.fillText(p.toFixed(1),W-pad.r+4,y+4)}
+ for(let i=s;i<r.length;i++){const b=r[i],col=b.c>=b.o?C("--green"):C("--red"),x=X(i);g.strokeStyle=g.fillStyle=col;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();
+  const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));g.fillRect(x-xs*.3,y1,Math.max(1,xs*.6),Math.max(1,y2-y1));g.globalAlpha=.35;g.fillRect(x-xs*.3,vy+vh*(1-b.v/vm),Math.max(1,xs*.6),vh*b.v/vm);g.globalAlpha=1}
+ [[50,"--blue"],[150,"--amber"],[200,"--muted"]].forEach(([n,k])=>{const A=smaA(r,n);g.strokeStyle=C(k);g.lineWidth=1.5;g.beginPath();let f=1;for(let i=s;i<r.length;i++){if(A[i]==null)continue;f?g.moveTo(X(i),Y(A[i])):g.lineTo(X(i),Y(A[i]));f=0}g.stroke()});
+ g.lineWidth=1;if(o.pivot){g.strokeStyle=g.fillStyle=C("--amber");g.setLineDash([5,4]);g.beginPath();g.moveTo(pad.l,Y(o.pivot));g.lineTo(W-pad.r,Y(o.pivot));g.stroke();g.setLineDash([]);g.fillText("pivot",W-pad.r+4,Y(o.pivot)-3)}
+ (o.T||[]).forEach((t,k)=>{if(t.l.i<s)return;g.strokeStyle=g.fillStyle=C("--amber");g.beginPath();g.moveTo(X(t.h.i),Y(t.h.p));g.lineTo(X(t.l.i),Y(t.l.p));g.stroke();g.fillText("T"+(k+1)+" -"+(t.d*100).toFixed(0)+"%",X(t.l.i)-16,Y(t.l.p)+14)})}
+function show(sym,r,ix){const n=r.length;if(n<230)throw new Error("Chỉ có "+n+" phiên dữ liệu, cần tối thiểu 230 phiên.");
+ const i=n-1,c=r[i].c,A=[50,150,200].map(k=>smaA(r,k)),m50=A[0][i],m150=A[1][i],m200=A[2][i],m200p=A[2][i-22],w=r.slice(-252),lo=Math.min(...w.map(x=>x.l)),hi=Math.max(...w.map(x=>x.h)),v=vcp(r);
+ const rsd=ix&&ix.length>=230?(sc(r)-sc(ix))*100:null;
+ const cr=[[c>m150&&c>m200,"Giá &gt; MA150 và MA200"],[m150>m200,"MA150 &gt; MA200"],[m200>m200p,"MA200 dốc lên so với 1 tháng trước"],[m50>m150&&m50>m200,"MA50 &gt; MA150 và MA200"],[c>m50,"Giá &gt; MA50"],
+  [c>=1.3*lo,"Cao hơn đáy 52 tuần "+((c/lo-1)*100).toFixed(0)+"% (cần ≥ 30%)"],[c>=.75*hi,"Cách đỉnh 52 tuần "+((1-c/hi)*100).toFixed(0)+"% (cần ≤ 25%)"],
+  [rsd==null?null:rsd>0,rsd==null?"RS: chưa có dữ liệu VN-Index":"Vượt VN-Index "+(rsd>=0?"+":"")+rsd.toFixed(1)+" điểm % (RS xấp xỉ)"]];
+ const ok=cr.filter(x=>x[0]===true).length,unk=cr.some(x=>x[0]===null),liq=avg(r,n-20,n,x=>x.c*x.v)*1000/1e9;
+ const vt=v.T.length?v.T.map((t,k)=>"T"+(k+1)+" -"+(t.d*100).toFixed(1)+"%").join(", "):"không có";
+ $("kzOut").innerHTML='<div class="kzHead"><b>'+esc(sym)+'</b> giá '+c.toFixed(2)+' ('+esc(r[i].d)+') · đạt <b class="'+(ok===8?"up":ok>=6?"am":"dn")+'">'+ok+'/8</b>'+(unk?' (1 tiêu chí chưa xác định)':'')+'</div>'
+ +'<div class="kzGrid">'+cr.map(x=>'<div class="'+(x[0]===true?"ok":x[0]===false?"no":"na")+'">'+x[1]+'</div>').join("")+'</div>'
+ +'<div class="kzNote">MA50 '+m50.toFixed(2)+' · MA150 '+m150.toFixed(2)+' · MA200 '+m200.toFixed(2)+' · GTGD TB 20 phiên '+liq.toFixed(1)+' tỷ đồng</div>'
+ +'<div class="kzNote"><b class="'+(v.ok?"up":"dn")+'">'+(v.ok?"Có VCP":"Chưa đạt VCP")+'</b>: các nhịp '+vt+(v.pivot?'. Pivot '+v.pivot.toFixed(2)+', giá '+(v.dist>=0?"+":"")+(v.dist*100).toFixed(1)+'% so với pivot, khối lượng '+(v.dry?"đang cạn dần":"chưa cạn")+'.':'.')+'</div>'
+ +(v.ok?'<div class="kzNote">Tham khảo: cắt lỗ 7% dưới pivot ≈ '+(v.pivot*.93).toFixed(2)+' (nghìn đồng). Biên độ ±7%/phiên và T+2 có thể khiến lệnh cắt lỗ không khớp đúng mức.</div>':'')
+ +'<canvas id="kzCv" aria-label="Biểu đồ nến của '+esc(sym)+'"></canvas>';
+ draw($("kzCv"),r,{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]});window.__kz={r,o:{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]}}}
+async function go(){const sym=$("kzIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!sym)return;const msg=$("kzMsg"),btn=$("kzGo");btn.disabled=true;msg.textContent="Đang tải dữ liệu "+sym+"...";$("kzOut").innerHTML="";
+ try{let r=FILE[sym]||FILE["*"],src="file CSV",ix=FILE.VNINDEX||null;
+  if(!r){src="KBSV";try{r=await hist("stocks",sym)}catch(e){throw new Error("Không tải được lịch sử giá "+sym+" từ KBSV ("+e.message+"). Hãy nạp file CSV ở bên dưới.")}}
+  if(!ix){try{ix=await hist("index","VNINDEX")}catch(e){ix=null}}
+  show(sym,r,ix);msg.textContent="Nguồn: "+src+", "+r.length+" phiên.";
+ }catch(e){msg.textContent=e.message}finally{btn.disabled=false}}
+$("kzGo").addEventListener("click",go);$("kzIn").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("kzIn").addEventListener("focus",e=>e.target.select());
+$("kzFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{try{FILE=parseCSV(R.result);$("kzMsg").textContent="Đã nạp "+Object.keys(FILE).length+" mã từ file. Nhập mã rồi bấm Phân tích."}catch(x){$("kzMsg").textContent=x.message}};R.readAsText(f)});
+addEventListener("resize",()=>{if(window.__kz&&$("kzCv"))draw($("kzCv"),window.__kz.r,window.__kz.o)});
 })();
 </script>
 </body>
