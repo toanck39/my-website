@@ -1,122 +1,361 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m5PDKMZ58+M/VXVqn/M6S1y1SsmSwSMqUTdyhGOHJ/0=' 'sha256-MTkdsKhPT/lUo4HUcl3cWN7cMCJtAs+BnvUwKZLvso4='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dFUYP5QClziKiMF9+TYLgOGefNEZSs8deTnPhD8hUzE='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com https://s.cafef.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
-<title>SEPA VIETNAM PRO · Bộ lọc cổ phiếu</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<title>SEPA Check | Portfolio Capacity Monitor</title>
 <style>
-.sepa-shell{--bg:#f2f5f8;--surface:#fff;--ink:#172c3f;--muted:#657689;--line:#dde5ec;--nav:#102b41;--accent:#087c75;--green:#097e67;--red:#cc4650;--gold:#c08320}
-*{box-sizing:border-box}.sepa-shell{margin:0;background:var(--bg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}header{background:var(--nav);color:white;padding:24px max(20px,calc((100% - 1320px)/2));}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:1px}header p{color:#abc4d5;margin-top:4px}.brand{display:flex;gap:14px;align-items:center}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #527686;border-radius:10px;font-weight:800;color:#70e2c6;font-size:23px}.version{margin-left:auto;font-size:12px;padding:4px 9px;border:1px solid #577383;border-radius:6px}nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:25px;padding:0 max(20px,calc((100% - 1320px)/2));}nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:15px 5px;font-weight:650;cursor:pointer;white-space:nowrap}nav button.active{border-color:var(--accent);color:var(--accent)}main{max-width:1360px;margin:auto;padding:26px 20px 40px}section[hidden]{display:none!important}.intro{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:18px}.intro h2{font-size:25px}.intro p{color:var(--muted);max-width:850px;margin-top:4px}.pill{display:inline-block;font-size:12px;border-radius:20px;padding:3px 9px;white-space:nowrap;font-weight:650;background:#edf3f9;color:#46617a}.pill.good{background:#e5f7f1;color:#087452}.pill.bad{background:#feeef0;color:#b63846}.pill.demo{background:#fff3d9;color:#96651d}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #1e3e5410}.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.chart-head h3{font-size:18px}.chart-head p{color:var(--muted);margin-top:3px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-bottom:8px}.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:4px;border-radius:3px}.chart{height:380px;position:relative;min-width:0}.chart canvas{width:100%;height:100%;display:block}.tip{display:none;position:absolute;z-index:1;background:#102b41;color:white;padding:7px 10px;border-radius:5px;pointer-events:none;font-size:11px;max-width:95%;overflow-wrap:anywhere;box-shadow:0 3px 8px #0003}.chart-tools{display:flex;gap:6px;flex-wrap:wrap}.chart-tools button{font-size:12px;padding:5px 9px}.note{font-size:13px;color:var(--muted);margin-top:10px}.notice{background:#eef6f5;border-left:4px solid var(--accent);border-radius:6px;padding:11px 14px;margin-bottom:16px;color:#36565a}.notice.warn{background:#fff7e7;border-color:#d59a32;color:#805d24}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650;color:var(--muted)}input,select,button,.file-btn{font:inherit}input[type=number],input[type=search],select,input[type=text]{border:1px solid #cbd7e0;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);min-width:0}input[type=number]{width:118px}input[type=search]{width:160px}button,.file-btn{border:1px solid #cbd7e0;border-radius:7px;padding:9px 14px;background:#fff;color:var(--ink);font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover,.file-btn:hover{background:#eef5f7}button.primary,.file-btn.primary{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.5;cursor:not-allowed}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=file]:focus-visible+.file-btn{outline:3px solid #4f9eec}.check{display:flex;flex-direction:row;align-items:center;gap:6px;padding:9px 0;font-size:13px}.check input{accent-color:var(--accent);width:17px;height:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:15px 17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;letter-spacing:-.5px}.scroll{overflow:auto;max-height:570px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:11px 12px;border-bottom:1px solid #e7edf2;text-align:right}th{background:#f3f6f8;color:#627386;font-size:12px;position:sticky;top:0;z-index:2;cursor:pointer}th:first-child,td:first-child{text-align:left}tr.data-row{cursor:pointer}tr.data-row:hover,tr.selected{background:#e5f5f1}tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.num{font-weight:700}.positive{color:var(--green)}.negative{color:var(--red)}.progress{width:44px;height:5px;background:#e2e9ee;border-radius:3px;display:inline-block;margin-left:6px;vertical-align:middle}.progress i{display:block;height:100%;background:var(--accent);border-radius:3px}.detail-grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}.criteria{list-style:none;margin:0;padding:0}.criteria li{padding:9px 0;display:grid;grid-template-columns:22px 1fr;gap:7px;border-bottom:1px solid var(--line)}.criteria small{display:block;color:var(--muted);font-size:11px}.status{font-weight:800;line-height:22px;color:var(--green)}.status.no{color:var(--red)}.status.na{color:#8a97a3}.detail-summary{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.empty{padding:30px;color:var(--muted);text-align:center}.meta{color:var(--muted);font-size:12px;margin-top:8px;overflow-wrap:anywhere}details{margin-top:13px;font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:650;color:var(--ink)}footer{color:var(--muted);font-size:12px;padding-top:8px;border-top:1px solid var(--line)}@media(max-width:760px){main{padding:18px 12px}header{padding:17px 12px}h1{font-size:19px}.brand-mark{width:36px;height:36px}.version{display:none}nav{padding:0 12px}.intro{display:block}.intro .pill{margin-top:7px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:10px}.detail-grid{grid-template-columns:1fr}.chart{height:320px}.card{padding:12px}.chart-head{flex-wrap:wrap}.row{gap:8px}input[type=search]{width:140px}th,td{padding:9px}.intro h2{font-size:22px}}
+:root{
+  --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
+  --muted:#64748b; --green:#16a34a; --red:#dc2626; --blue:#0284c7; --amber:#d97706;
+}
+body.dark{
+  --bg:#0f172a; --card:#111827; --line:#334155; --text:#f8fafc;
+  --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --amber:#f59e0b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{display:flex;justify-content:center;transition:background .2s,color .2s}
+.app{width:min(1180px,100%);padding:7px;display:grid;gap:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.titleClock{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.actions{display:flex;gap:6px;align-items:center}
+.clockWrap{
+  display:flex;align-items:baseline;gap:8px;
+  border:1px solid var(--line);background:var(--card);border-radius:10px;
+  padding:4px 10px;white-space:nowrap;
+}
+#clockLabel{color:var(--muted);font-size:18px;font-weight:900;animation:timeBlink 1s ease-in-out infinite}
+#clock{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1;animation:timeBlink 1s ease-in-out infinite}
+h1{margin:0;font-size:clamp(17px,3vw,25px);font-weight:800}
+button{
+  border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer;
+  background:var(--card);color:var(--text);white-space:nowrap
+}
+button:disabled{opacity:.6;cursor:wait}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px}
+.section{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px}
+label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
+input{
+  width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:7px;padding:6px 5px;font-size:18px;font-weight:900;text-align:center;outline:none
+}
+input:focus{border-color:var(--blue)}
+input[readonly]{opacity:.85}
+.unit,.live{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.live{color:var(--blue)}
+.buytable{width:100%;border-collapse:separate;border-spacing:0 4px}
+.buytable th{font-size:10px;color:var(--muted);font-weight:800;padding:0 3px 2px}
+.buytable td{padding:0 3px}
+.buytable .n{width:54px;text-align:center;font-size:11px;color:var(--muted);font-weight:800}
+.buytable input{font-size:16px;padding:5px 4px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center}
+.k{font-size:10px;color:var(--muted);font-weight:800}
+.v{margin-top:4px;font-size:clamp(16px,2.8vw,23px);font-weight:900;line-height:1}
+.positive{color:var(--green)} .negative{color:var(--red)} .neutral{color:var(--blue)} .warning{color:var(--amber)}
+.footer{font-size:10px;color:var(--muted);text-align:center;line-height:1.25}
+#errorBanner{
+  display:none;background:#fff1f2;border:2px solid var(--red);color:#b91c1c;
+  font-weight:900;text-align:center;border-radius:10px;padding:8px 10px;font-size:clamp(14px,3.5vw,19px)
+}
+#errorBanner.show{display:block}
+body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
+.indexSection{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.indexTitle{
+  background:#1f2937;
+  color:#ffffff;
+  padding:9px 12px;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.8px;
+  text-align:left;
+}
+.indexBody{padding:7px;display:grid;gap:6px}
+.assetSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.generalResults{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.assetResults{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.maxAssetCard{
+  border-width:2px;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.maxAssetCard .k{font-size:13px;font-weight:900;line-height:1.15}
+.maxAssetCard .v{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.05}
+@media(max-width:820px){
+  .top{align-items:flex-start}
+  .titleClock{gap:7px}
+  .clockWrap{padding:4px 8px}
+  #clock{font-size:52px}
+  .actions{flex-direction:column}
+  h1{font-size:18px}
+  .assetSummary,.generalResults,.assetResults{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){
+  .indexTitle{font-size:14px}
+  .maxAssetCard{min-height:100px}
+}
 
-:host{display:block;min-width:0}.sepa-shell{border-radius:10px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.sepa-webbar{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}.sepa-webbar label{min-width:135px;flex:1}.sepa-webbar input{width:100%;max-width:100%;text-transform:uppercase}.sepa-webbar .scan{background:#087c75;color:white;border-color:#087c75}.sepa-webbar button{min-height:41px}.sepa-webbar .single{background:#153c58;color:white;border-color:#153c58}.sepa-online-status{margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#36565a}.sepa-online-status.error{color:#a12f3d}.sepa-shell header,.sepa-shell nav{padding-left:14px;padding-right:14px}.sepa-shell main{padding:14px 10px 24px}.sepa-shell .chart{height:340px}.sepa-shell #unit{max-width:200px}.sepa-shell .search-tip{font-size:12px;margin-top:9px;color:#607587}.sepa-shell canvas{max-width:100%}
-@media(max-width:600px){.sepa-webbar .scan{width:100%}.sepa-webbar label{flex:1}.sepa-webbar .single{flex:none}.sepa-shell header h1{font-size:19px}.sepa-shell .chart{height:300px}.sepa-shell .detail-grid{grid-template-columns:1fr}}
+/* PIN lock */
+body.locked .app{display:none}
+#pinGate{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#ffffff;align-items:center;justify-content:center
+}
+body.locked #pinGate{display:flex}
+.pinCard{
+  width:min(360px,92vw);border:1px solid #dbe3ec;border-radius:16px;
+  padding:22px;background:#f8fafc;box-shadow:0 12px 35px rgba(15,23,42,.12);
+  text-align:center;color:#111827
+}
+.pinTitle{font-size:20px;font-weight:900;margin-bottom:6px}
+.pinSub{font-size:12px;color:#64748b;margin-bottom:14px}
+#pinInput{
+  width:100%;font-size:28px;letter-spacing:8px;text-align:center;
+  padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827
+}
+.pinBtn{
+  width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;
+  background:#0f172a;color:white;font-weight:900;font-size:15px;cursor:pointer
+}
+#pinMsg{min-height:18px;margin-top:8px;font-size:12px;font-weight:800;color:#dc2626}
+.lockBtn{font-size:12px;padding:7px 9px}
 
-html,body{margin:0;min-height:100%;background:#f2f5f8} .sepa-shell{min-height:100vh;border-radius:0} .brand{flex-wrap:wrap} @media(max-width:760px){.sepa-shell header .brand-mark{display:none}}
+.stressLow{font-size:12px !important;font-weight:700 !important;opacity:.78}
+#status,#source{font-size:10px !important;font-weight:500;opacity:.78}
+#versionLine{
+  font-size:12px;
+  line-height:1.2;
+  font-weight:900;
+  color:var(--blue);
+  text-align:center;
+  padding:11px 12px;
+  border:2px solid var(--blue);
+  border-radius:10px;
+  background:var(--card);
+  letter-spacing:.3px;
+}
+@keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
+@media(max-width:430px){#versionLine{padding:10px 7px}}
+
+#kz .kzTitle{background:var(--blue);color:#fff;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:900;letter-spacing:.04em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-bottom:10px}
+#kz .kzScan{width:100%;margin-top:6px}
+#kz textarea{width:100%;font:12px Arial,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:4px}
+#kz .kzTw{overflow-x:auto;margin-top:6px}
+#kz table{width:100%;border-collapse:collapse;font-size:12px}
+#kz th,#kz td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#kz th.l,#kz td.l{text-align:left}#kz th{color:var(--muted);font-weight:700}
+#kz tbody tr{cursor:pointer}#kz tbody tr:hover{background:rgba(127,127,127,.12)}
+#kz .kzRow{display:grid;grid-template-columns:1fr auto;gap:6px}
+#kz #kzIn{text-transform:uppercase}
+#kz .kzHead{font-size:16px;margin:8px 0 4px}
+#kz .up{color:var(--green)}#kz .dn{color:var(--red)}#kz .am{color:var(--amber)}
+#kz .kzGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:3px 12px;font-size:13px;margin:4px 0}
+#kz .kzGrid .ok::before{content:"\2713  ";color:var(--green);font-weight:900}
+#kz .kzGrid .no::before{content:"\2717  ";color:var(--red);font-weight:900}
+#kz .kzGrid .na::before{content:"?  ";color:var(--muted);font-weight:900}
+#kz .kzNote{font-size:12px;color:var(--muted);margin:3px 0}
+#kz canvas{display:block;width:100%;height:300px;margin-top:6px}
+#kz details{margin-top:8px;font-size:12px;color:var(--muted)}
+#kz summary{cursor:pointer;font-weight:700}
+#kz input[type=file]{font-size:12px;text-align:left;font-weight:400;margin-top:4px}
+
+.app{align-content:start;max-width:1180px;min-width:0}
+#clockLabel{text-decoration:none}
+#clockLabel:hover{text-decoration:underline}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.nav a{min-width:0;padding:10px 3px;border-radius:7px;text-align:center;font-size:clamp(11px,1.9vw,15px);font-weight:900;letter-spacing:.3px;text-decoration:none;color:var(--text);white-space:nowrap;border:1px solid transparent}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+.nav a[aria-current="page"]{background:#1f2937;color:white;border-color:#1f2937}
+body.dark .nav a[aria-current="page"]{background:#0369a1;border-color:#0369a1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.private-content{display:grid;gap:6px;min-width:0}
+body.locked .app{display:grid}
+body.locked .private-content{display:none!important}
+#pinGate{position:static;inset:auto;z-index:auto;background:var(--bg);min-height:300px;padding:24px 10px;border:1px solid var(--line);border-radius:12px}
+.pinCard{margin:auto}
+body.dark .pinCard{background:#111827;color:#f8fafc;border-color:#334155}
+body.dark .pinSub{color:#94a3b8}
+#assetSections{display:grid;gap:6px}
+.ssi-wrap{display:grid;gap:10px;padding:10px}
+.ssi-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ssi-heading h2{font-size:16px;margin:0;font-weight:900}
+.feed-status{font-size:11px;font-weight:700;color:var(--muted)}
+.ssi-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ssi-summary .result{padding:12px 6px;min-width:0}
+.ssi-summary .v{font-size:clamp(15px,2.3vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ssi-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.ssi-table{min-width:1110px;width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ssi-table td,.ssi-table th{padding:10px 7px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:right;white-space:nowrap}
+.ssi-table td:last-child,.ssi-table th:last-child{border-right:0}
+.ssi-table thead th{background:var(--card);color:var(--muted);text-align:center;font-size:11px}
+.ssi-table tbody td:first-child,.ssi-table tfoot th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;font-weight:900}
+.ssi-table thead th:first-child{position:sticky;left:0;z-index:1}
+.ssi-table tfoot th{background:var(--card);font-weight:900}
+.ssi-table tbody tr:hover{background:rgba(125,125,125,.055)}
+.quote-tag{display:block;font-size:10px;color:var(--muted);font-weight:400;max-width:170px;white-space:normal;margin-top:3px;line-height:1.2}
+.quote-list{display:grid;gap:4px;font-size:11px;color:var(--muted);line-height:1.4}
+.empty-page{min-height:160px}
+@media(max-width:820px){.ssi-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ssi-wrap{padding:7px}.ssi-table td,.ssi-table th{padding:8px 6px}.nav a{padding:10px 2px}}
+@media(max-width:450px){.top{gap:6px}.titleClock{min-width:0}.clockWrap{gap:5px}#clockLabel{font-size:14px}#clock{font-size:clamp(36px,10.5vw,47px)}.actions button{font-size:11px;padding:7px}.actions{gap:4px}h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#clock,#clockLabel{animation:none}*{transition:none!important}}
 </style>
 </head>
-<body><div class="sepa-shell">
-<header><div class="brand"><div class="brand-mark" aria-hidden="true">↗</div><div><h1>SEPA VIETNAM PRO</h1><p>Trend Template · Relative Strength · VCP</p></div><span class="version">V1.2 · WEB</span></div></header>
-<nav aria-label="Điều hướng"><button id="tab-example" aria-selected="false">Ví dụ VCP</button><button id="tab-filter" class="active" aria-selected="true">Bộ lọc cổ phiếu</button></nav>
-<main>
-<section id="examples" hidden>
-<div class="intro"><div><h2>Nhận diện mẫu hình VCP</h2><p>So sánh hai cấu trúc biến động để luyện cách xác định các nhịp điều chỉnh và điểm pivot.</p></div><span class="pill demo">DỮ LIỆU MÔ PHỎNG</span></div>
-<div class="card"><div class="chart-head"><div><h3>VCP chuẩn · biến động co hẹp</h3><p>Các nhịp điều chỉnh giảm dần T1 → T4, khối lượng giảm dần, giá tiến gần pivot.</p></div><span id="good-tag" class="pill good">Ứng viên VCP</span></div><div class="legend" data-legend></div><div class="chart"><canvas id="good-chart" aria-label="Biểu đồ nến VCP co hẹp"></canvas><div class="tip"></div></div><p id="good-note" class="note"></p></div>
-<div class="card"><div class="chart-head"><div><h3>Mẫu bị loại · biến động giãn nở</h3><p>Biên độ điều chỉnh mở rộng, khối lượng không cạn; không tạo cấu trúc co hẹp liên tiếp.</p></div><span class="pill bad">Không đạt VCP</span></div><div class="legend" data-legend></div><div class="chart"><canvas id="bad-chart" aria-label="Biểu đồ nến biến động giãn nở"></canvas><div class="tip"></div></div><p id="bad-note" class="note"></p></div>
-<div class="notice">Hai biểu đồ chỉ là ví dụ mô phỏng, không phải dữ liệu mã chứng khoán thực. VCP là mẫu hình cần đối chiếu thủ công, không phải tín hiệu mua tự động.</div>
-<button class="primary" id="try-demo">Thử bộ lọc với dữ liệu mô phỏng</button>
-</section>
-<section id="filter">
-<div class="intro"><div><h2>Bộ lọc cổ phiếu</h2><p>Kiểm tra VN100 hoặc nhập mã cổ phiếu. Phân tích theo dữ liệu ngày đã hoàn tất, không cần chạy Python trên thiết bị.</p></div><span id="source-badge" class="pill">Chưa có dữ liệu</span></div>
-<div class="card">
-  <div class="sepa-webbar"><button type="button" class="scan" id="scan-vn100">QUÉT VN100</button>
-  <label>Mã cổ phiếu<input id="online-symbol" type="text" maxlength="3" placeholder="FPT, MCH, VIC..." autocomplete="off" autocapitalize="characters"></label>
-  <button type="button" class="single" id="scan-symbol">KIỂM TRA MÃ</button><button id="cancel-online" type="button" hidden>Dừng</button></div>
-  <div id="online-status" class="sepa-online-status" role="status" aria-live="polite">Đọc bản dữ liệu cuối phiên trên GitHub. Nếu chưa có bản cập nhật, có thể thử tải trực tiếp từ CafeF.</div>
-  <p class="search-tip">RS tham chiếu VN100 khi có đủ dữ liệu cùng ngày. Mã ngoài rổ có thể được so với rổ đã nạp; nếu không có rổ, RS hiển thị “—”.</p>
-  <details><summary>Tùy chọn nguồn và trạng thái dữ liệu</summary><p class="note">Bản cập nhật GitHub được lên lịch sau phiên khi đã thiết lập. Nguồn trực tiếp CafeF là phương án thử nghiệm, có thể từ chối CORS, thay đổi API hoặc giới hạn truy vấn. Không dùng dữ liệu mô phỏng thay cho dữ liệu thật.</p>
-  <button id="scan-direct" type="button">Thử tải trực tiếp VN100</button>
-  <label class="check"><input id="allow-proxy" type="checkbox">Cho phép dự phòng AllOrigins cho truy vấn công khai (chỉ mã cổ phiếu và ngày, không gửi dữ liệu tài khoản)</label></details>
-</div><details class="card"><summary>Nhập CSV hoặc dữ liệu mô phỏng (tùy chọn)</summary><div style="margin-top:12px" class="row"><label>Đơn vị giá trong CSV<select id="unit"><option value="1">Đồng (VND)</option><option value="1000">Nghìn đồng (×1.000)</option></select></label><div><input id="file" type="file" accept=".csv,text/csv"><label for="file" class="file-btn primary">Nạp CSV</label></div><button id="demo">Dữ liệu mô phỏng</button><button id="sample">Tải CSV mẫu</button></div><div class="meta" id="load-status" role="status">CSV: symbol,date,open,high,low,close,volume · ngày YYYY-MM-DD · volume = số cổ phiếu · tối thiểu 253 phiên để tính đủ RS.</div><div id="data-warning" class="notice warn" hidden></div></details>
-<div class="stats"><div class="stat"><span>Số mã đã nạp</span><strong id="stat-all">0</strong></div><div class="stat"><span>Đạt Trend Template 8/8</span><strong id="stat-pass">0</strong></div><div class="stat"><span>Có VCP</span><strong id="stat-vcp">0</strong></div><div class="stat"><span>Kết quả sau lọc</span><strong id="stat-filtered">0</strong></div></div>
-<div class="card"><div class="row"><label>Tìm mã<input id="search" type="search" placeholder="Ví dụ: FPT"></label><label>RS tối thiểu<input id="minrs" type="number" min="1" max="99" value="70"></label><label>GTGD 20 phiên ≥ (tỷ)<input id="minliq" type="number" min="0" step="1" value="10"></label><label>Nhịp cuối ≤ (%)<input id="lastmax" type="number" min="1" max="30" value="12"></label><label>Giá/pivot từ (%)<input id="distmin" type="number" min="-50" max="0" value="-10"></label><label>đến (%)<input id="distmax" type="number" min="0" max="30" value="5"></label><label class="check"><input id="onlypass" type="checkbox">Chỉ 8/8</label><label class="check"><input id="onlyvcp" type="checkbox">Chỉ VCP</label><button id="reset">Bỏ lọc</button><button id="export" disabled>Xuất CSV kết quả</button></div><p class="note">RS xếp trên rổ tham chiếu đủ dữ liệu cùng ngày, trước khi lọc. GTGD ≈ trung bình giá × khối lượng, không phải GTGD khớp lệnh chính xác. Giá lịch sử có thể đã điều chỉnh.</p>
-<div class="scroll"><table><thead><tr><th data-sort="symbol">Mã ↕</th><th data-sort="price">Giá (đ) ↕</th><th data-sort="score">Xu hướng /8 ↕</th><th data-sort="rs">RS ↕</th><th data-sort="liq">GTGD 20 (tỷ) ↕</th><th data-sort="vcp">VCP ↕</th><th data-sort="pivot">Pivot (đ) ↕</th><th data-sort="distance">Giá/pivot ↕</th><th>Phiên cuối</th></tr></thead><tbody id="results"><tr><td colspan="9" class="empty">Nạp CSV hoặc dữ liệu mô phỏng để bắt đầu.</td></tr></tbody></table></div><p id="result-status" class="meta"></p>
-</div>
-<div id="detail" class="card" hidden><div class="chart-head"><div><h3 id="detail-title">Chi tiết mã</h3><div id="detail-summary" class="detail-summary"></div></div><div class="chart-tools"><button id="range-120">135 phiên</button><button id="range-all">Toàn bộ</button></div></div><div class="detail-grid"><div><h3>Trend Template</h3><ul class="criteria" id="criteria"></ul></div><div><div class="legend" data-legend></div><div class="chart"><canvas id="detail-chart" aria-label="Biểu đồ chi tiết cổ phiếu"></canvas><div class="tip"></div></div><p id="pattern-detail" class="note"></p></div></div></div>
-<details class="card"><summary>Phương pháp tính và giới hạn</summary><p class="note">RS kiểu IBD: 40% lợi suất 63 phiên gần nhất + 20% mỗi lợi suất của 3 đoạn 63 phiên liền trước (không chồng lấn). Thứ hạng phần trăm 1–99 trong rổ cùng ngày; hạng bằng nhau dùng trung bình, rổ 1 mã nhận 50. Đây không phải RS độc quyền IBD.</p><p class="note">VCP: tìm đỉnh/đáy cục bộ (3 phiên hai bên) trong 135 phiên gần nhất, bỏ dao động dưới 2%, xét tối đa 6 nhịp giảm liên tiếp. Tối thiểu 2 nhịp; biên độ mỗi nhịp ≤ 90% nhịp trước; nhịp cuối trong giới hạn tùy chỉnh; khối lượng 5 phiên tại đáy cuối ≤ 80% trung bình 50 phiên tại đáy đó; pivot là đỉnh trước đáy cuối; đáy cuối cách hiện tại không quá 25 phiên; giá nằm trong khoảng tùy chỉnh quanh pivot. Cần kiểm tra cấu trúc bằng mắt. Các đỉnh/đáy chỉ được xác nhận sau 3 phiên.</p><p class="note">Đỉnh/đáy 52 tuần dùng high/low 252 phiên, MA200 dốc lên nếu MA200 hiện tại cao hơn MA200 cách 21 phiên. Dữ liệu thiếu lịch sử hoặc mã có ngày cuối cũ hơn ngày mới nhất toàn rổ không thể đạt 8/8; kiểm tra ngày nghỉ, ngừng giao dịch, chia tách, nguồn dữ liệu và tình trạng cảnh báo. Dữ liệu điều chỉnh giá có thể làm GTGD ước lượng khác thực tế.</p></details>
-</section>
-<footer>Chỉ phục vụ học tập và nghiên cứu; không phải khuyến nghị đầu tư. Không đặt lệnh tự động. Bộ lọc chưa đánh giá cơ bản, cảnh báo/kiểm soát, T+2, rủi ro thanh khoản hoặc giảm sàn liên tiếp.</footer>
-</main>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="titleClock">
+      <h1>Portfolio Capacity Monitor</h1>
+      <div class="clockWrap">
+        <a id="clockLabel" href="https://time.is/Hanoi" target="_blank" rel="noopener noreferrer" title="Xem giờ tại time.is">Hanoi</a>
+        <span id="clock"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" type="button">☾ Dark</button>
+      <button id="refreshBtn" type="button">↻ Refresh</button>
+      <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
+    </div>
+  </div>
+<div id="versionLine">Last updated: 21-12-2026 time 23-04</div>
+<nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html" aria-current="page">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
+  <div class="panel" id="kz">
+    <div class="section kzTitle">SEPA CHECK: TREND TEMPLATE, RS, VCP</div>
+    <div class="kzRow"><input id="kzIn" type="text" placeholder="Nhập mã, ví dụ FPT" maxlength="10" autocomplete="off" autocapitalize="characters" aria-label="Mã cổ phiếu"><button id="kzGo" type="button">Phân tích</button></div>
+    <button id="kzScan" class="kzScan" type="button">Quét 100 mã VN100 và xếp hạng theo SEPA</button>
+    <details><summary>Danh sách mã quét (có thể chỉnh sửa)</summary>Danh sách mặc định gồm khoảng 100 mã thanh khoản lớn do tôi tự lập, chưa đối chiếu với danh sách VN100 chính thức. Hãy sửa theo danh sách mới nhất của HOSE.<br><textarea id="kzSyms" rows="4" spellcheck="false"></textarea></details>
+    <div class="unit" id="kzMsg">Nhập mã rồi bấm Enter. Cần tối thiểu 230 phiên dữ liệu ngày.</div>
+    <div id="kzOut"></div>
+    <div id="kzList"></div>
+    <details><summary>Không tải được dữ liệu? Nạp file CSV</summary>
+      Cột: symbol,date,open,high,low,close,volume (thêm mã VNINDEX nếu muốn tính RS). Tạo bằng fetch_vn_prices.py.<br>
+      <input type="file" id="kzFile" accept=".csv,text/csv">
+    </details>
+    <div class="footer">Công cụ học tập theo phương pháp SEPA, không phải khuyến nghị đầu tư. Tiêu chí RS ở đây là so sánh hiệu suất với VN-Index, không phải RS Rating 1-99.</div>
+  </div>
 </div>
 <script>
 "use strict";
 (function(){
-const root=document;
-const $=id=>root.getElementById(id), mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null, fmt=(x,d=0)=>x==null||!Number.isFinite(x)?'—':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}), pct=x=>x==null?'—':(x>0?'+':'')+fmt(x,1)+'%', escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const defaults={lastmax:12,distmin:-10,distmax:5};
-function moving(a,n){let s=0;return a.map((b,i)=>{s+=b.close;if(i>=n)s-=a[i-n].close;return i>=n-1?s/n:null})}
-function dateOK(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;let d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s}
-function csvRows(str){let a=[],row=[],v='',quoted=false;str=str.replace(/^\uFEFF/,'');for(let i=0;i<str.length;i++){let c=str[i];if(quoted){if(c==='"'&&str[i+1]==='"'){v+='"';i++}else if(c==='"')quoted=false;else v+=c}else if(c==='"'&&v==='')quoted=true;else if(c===','){row.push(v);v=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&str[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))a.push(row);row=[];v=''}else v+=c}if(quoted)throw Error('CSV có dấu ngoặc kép chưa đóng.');row.push(v);if(row.some(x=>x.trim()))a.push(row);return a}
-function parseCSV(str,scale=1){let rows=csvRows(str),keys=['symbol','date','open','high','low','close','volume'];if(!rows.length)throw Error('CSV rỗng.');let head=rows.shift().map(s=>s.trim().toLowerCase()),idx=keys.map(k=>head.indexOf(k));if(idx.some(i=>i<0))throw Error('Thiếu cột: '+keys.filter((_,i)=>idx[i]<0).join(', '));let groups=new Map(),invalid=0,duplicates=0;for(let row of rows){let [s,date,o,h,l,c,v]=idx.map(i=>(row[i]??'').trim()),symbol=s.toUpperCase(), nums=[o,h,l,c,v];if(!/^[A-Z0-9._-]{1,20}$/.test(symbol)||!dateOK(date)||nums.some(x=>x===''||!Number.isFinite(Number(x)))){invalid++;continue}let [open,high,low,close,volume]=nums.map(Number);open*=scale;high*=scale;low*=scale;close*=scale;if(low<=0||high<Math.max(open,close,low)||low>Math.min(open,close)||open<=0||close<=0||volume<0||!Number.isInteger(volume)){invalid++;continue}if(!groups.has(symbol))groups.set(symbol,new Map());let g=groups.get(symbol);if(g.has(date))duplicates++;g.set(date,{date,open,high,low,close,volume})}if(!groups.size)throw Error('Không có dòng OHLCV hợp lệ.');return {data:new Map([...groups].map(([s,g])=>[s,[...g.values()].sort((a,b)=>a.date.localeCompare(b.date))])),invalid,duplicates}}
-function rsRaw(a){let i=a.length-1;if(i<252)return null;let q=[0,1,2,3].map(k=>a[i-63*k].close/a[i-63*(k+1)].close-1);return q[0]*.4+(q[1]+q[2]+q[3])*.2}
-function getSwings(a){let start=Math.max(0,a.length-135),p=[];for(let i=start+3;i<a.length-3;i++){let x=a[i],win=a.slice(i-3,i+4),hi=win.every((y,j)=>j===3||x.high>y.high),lo=win.every((y,j)=>j===3||x.low<y.low);if(hi===lo)continue;let t=hi?'H':'L',value=hi?x.high:x.low,last=p.at(-1);if(!last){p.push({i,t,value});continue}if(last.t===t){if(t==='H'?value>last.value:value<last.value)p[p.length-1]={i,t,value}}else if(Math.abs(value/last.value-1)>=.02)p.push({i,t,value})}return p}
-function detectVCP(a,opt=defaults){let swings=getSwings(a),pairs=[];for(let i=0;i<swings.length-1;i++){let h=swings[i],l=swings[i+1];if(h.t==='H'&&l.t==='L'&&h.value>l.value)pairs.push({h,l,depth:(1-l.value/h.value)*100})}let last=pairs.at(-1);if(!last)return {ok:false,pairs:[],pivot:null,distance:null,dry:null,reason:'Không có nhịp đỉnh–đáy xác nhận.'};let chain=[last];for(let j=pairs.length-2;j>=0&&chain.length<6;j--){if(chain[0].depth<=pairs[j].depth*.9)chain.unshift(pairs[j]);else break}let pivot=last.h.value,distance=(a.at(-1).close/pivot-1)*100,i=last.l.i,dry=i>=49?mean(a.slice(i-4,i+1).map(b=>b.volume))/mean(a.slice(i-49,i+1).map(b=>b.volume)):null;if(!Number.isFinite(dry))dry=null;let reasons=[];if(chain.length<2)reasons.push('Chưa có ≥2 nhịp co liên tiếp');if(last.depth>opt.lastmax)reasons.push('Nhịp cuối quá sâu');if(dry==null||!Number.isFinite(dry)||dry>.8)reasons.push('Khối lượng chưa cạn');if(a.length-1-i>25)reasons.push('Đáy cuối đã quá xa');if(distance<opt.distmin||distance>opt.distmax)reasons.push('Giá ngoài vùng pivot');if(a.slice(i+1).some(b=>b.low<last.l.value))reasons.push('Giá đã thủng đáy cuối');return {ok:reasons.length===0,pairs:chain,allPairs:pairs,pivot,distance,dry,reason:reasons.join('; ')||'Đạt cấu trúc co hẹp và khối lượng theo ngưỡng.'}}
-function analyze(data,opt=defaults,ref=null,asOf=null){let latest=asOf||[...data.values()].map(a=>a.at(-1).date).sort().at(-1),out=[];for(let [symbol,a] of data){let ma50=moving(a,50),ma150=moving(a,150),ma200=moving(a,200),m50=ma50.at(-1),m150=ma150.at(-1),m200=ma200.at(-1),old200=ma200.at(-22),price=a.at(-1).close,full=a.length>=252,lo=full?Math.min(...a.slice(-252).map(b=>b.low)):null,hi=full?Math.max(...a.slice(-252).map(b=>b.high)):null,stale=a.at(-1).date!==latest;out.push({symbol,a,ma50,ma150,ma200,m50,m150,m200,old200,price,lo,hi,stale,raw:stale?null:rsRaw(a),rs:null,liq:a.length>=20?mean(a.slice(-20).map(b=>(b.rawClose??b.close)*b.volume))/1e9:null,pattern:detectVCP(a,opt)})}let ranked=out.filter(r=>r.raw!==null&&(!ref||ref.has(r.symbol))).sort((a,b)=>a.raw-b.raw);for(let i=0;i<ranked.length;){let j=i+1;while(j<ranked.length&&Math.abs(ranked[j].raw-ranked[i].raw)<1e-12)j++;let mid=(i+j-1)/2,rank=ranked.length===1?50:Math.round(1+98*mid/(ranked.length-1));for(let k=i;k<j;k++)ranked[k].rs=rank;i=j}if(ref&&ranked.length>=2){for(let r of out){if(r.raw!==null&&!ref.has(r.symbol)){let below=ranked.filter(x=>x.raw<r.raw-1e-12).length,tied=ranked.filter(x=>Math.abs(x.raw-r.raw)<1e-12).length;let pos=tied?below+(tied-1)/2:below-.5;r.rs=Math.max(1,Math.min(99,Math.round(1+98*pos/(ranked.length-1))))}}}for(let r of out){let {price,m50,m150,m200,old200,lo,hi,rs}=r;let valid=(xs,v)=>xs.some(x=>x==null)?null:v;let p=fmt(price),criteria=[['Giá > MA150 và MA200',valid([m150,m200],price>m150&&price>m200),p+' > '+fmt(m150)+' / '+fmt(m200)],['MA150 > MA200',valid([m150,m200],m150>m200),fmt(m150)+' / '+fmt(m200)],['MA200 tăng so với 21 phiên trước',valid([m200,old200],m200>old200),fmt(m200)+' / '+fmt(old200)],['MA50 > MA150 và MA200',valid([m50,m150,m200],m50>m150&&m50>m200),fmt(m50)+' / '+fmt(m150)+' / '+fmt(m200)],['Giá > MA50',valid([m50],price>m50),p+' / '+fmt(m50)],['Giá cao hơn đáy 52 tuần ≥30%',valid([lo],price>=lo*1.3),lo?pct((price/lo-1)*100):'Thiếu 252 phiên'],['Giá cách đỉnh 52 tuần ≤25%',valid([hi],price>=hi*.75),hi?pct((price/hi-1)*100):'Thiếu 252 phiên'],['RS Rating ≥70',valid([rs],rs>=70),rs===null?'Chưa có rổ tham chiếu / thiếu 253 phiên / khác ngày cuối':String(rs)]];r.criteria=criteria;r.score=criteria.filter(x=>x[1]===true).length;r.vcp=r.pattern.ok&&!r.stale;r.pivot=r.pattern.pivot;r.distance=r.pattern.distance}return {out,latest,ranked:ranked.length}}
-function simulate(symbol,kind='good',seed=1){let dates=[],d=new Date('2025-08-01T00:00:00Z');while(dates.length<330){if(d.getUTCDay()!==0&&d.getUTCDay()!==6)dates.push(d.toISOString().slice(0,10));d.setUTCDate(d.getUTCDate()+1)}let good=[[0,40],[120,64],[205,105],[220,79],[235,104],[247,91],[263,104.5],[274,98],[287,105],[309,101.8],[329,104.5]],bad=[[0,40],[120,61],[205,100],[222,96],[239,104],[251,94],[266,108],[280,89],[296,110],[313,81],[329,103]],trend=[[0,55],[140,64],[250,69],[329,76]],weak=[[0,100],[140,80],[250,61],[329,58]];let anchors=kind==='good'?good:kind==='bad'?bad:kind==='weak'?weak:trend;let factor=1000*(.65+seed*.13),seg=0,prev=anchors[0][1]*factor;return dates.map((date,i)=>{while(seg<anchors.length-2&&i>anchors[seg+1][0])seg++;let [i0,p0]=anchors[seg],[i1,p1]=anchors[seg+1],x=(i-i0)/(i1-i0),close=(p0+(p1-p0)*x)*factor,open=prev+(close-prev)*.32;let noise=.0025*close;let high=Math.max(open,close)+noise,low=Math.min(open,close)-noise;prev=close;let v=kind==='good'?(i<220?2.2e6:i<247?1.4e6:i<274?8e5:i<287?7e5:i<=309?3e5:4e5):kind==='bad'?1e6+(i/329)*1.8e6:7e5;return {date,open,high,low,close,volume:Math.round(v*(.9+.1*Math.sin(i*1.7+seed)))}})}
-function demoData(){return new Map([['SIM-VCP',simulate('SIM-VCP','good',4)],['SIM-GIAN',simulate('SIM-GIAN','bad',3)],['SIM-TANG',simulate('SIM-TANG','trend',2)],['SIM-YEU',simulate('SIM-YEU','weak',1)],['SIM-CO',simulate('SIM-CO','good',2)],['SIM-KHAC',simulate('SIM-KHAC','trend',5)]])}
-function toCSV(data){return 'symbol,date,open,high,low,close,volume\n'+[...data].flatMap(([s,a])=>a.map(b=>[s,b.date,Math.round(b.open),Math.round(b.high),Math.round(b.low),Math.round(b.close),b.volume].join(','))).join('\n')+'\n'}
-const charts=new Map(),colors={ma50:'#2179cc',ma150:'#db952c',ma200:'#9567c3',up:'#139782',down:'#d65059',pivot:'#146d9c'};
-function setChart(canvas,a,pattern,range=135,allPairs=false){charts.set(canvas,{a,pattern,range,allPairs});drawChart(canvas)}
-function drawChart(canvas){let state=charts.get(canvas);if(!state||!canvas.clientWidth)return;let {a,pattern,range,allPairs}=state,w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;let ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);let n=Math.min(range,a.length),start=a.length-n,series=a.slice(start),ma=[moving(a,50),moving(a,150),moving(a,200)],left=12,right=68,top=28,base=h*.70,volTop=base+23,volBase=h-28,pw=w-left-right,step=pw/n,xx=i=>left+(i-start+.5)*step;let values=series.flatMap(b=>[b.low,b.high]);ma.forEach(m=>values.push(...m.slice(start).filter(v=>v!=null)));if(pattern?.ok&&pattern.pivot!=null)values.push(pattern.pivot);let lo=values.reduce((m,x)=>Math.min(m,x),Infinity),hi=values.reduce((m,x)=>Math.max(m,x),-Infinity),pad=(hi-lo||hi*.05)*.08;lo-=pad;hi+=pad;let yy=p=>top+(hi-p)/(hi-lo)*(base-top),maxVol=series.reduce((m,b)=>Math.max(m,b.volume),1);ctx.font='11px system-ui';ctx.textBaseline='middle';ctx.lineWidth=1;
-for(let j=0;j<=5;j++){let y=top+(base-top)*j/5,p=hi-(hi-lo)*j/5;ctx.strokeStyle='#e4eaf0';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillStyle='#617488';ctx.fillText(fmt(p),w-right+6,y)}ctx.fillStyle='#617488';ctx.fillText('Giá (đ)',w-right+6,10);ctx.fillText('KL',w-right+6,volTop-8);ctx.fillText(fmt(maxVol/1e6,1)+' tr',w-right+6,volTop+6);ctx.fillText('0',w-right+6,volBase);
-for(let j=0;j<n;j++){let b=series[j],i=start+j,x=xx(i),color=b.close>=b.open?colors.up:colors.down;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,yy(b.high));ctx.lineTo(x,yy(b.low));ctx.stroke();let bw=Math.max(1,step*.67),y=Math.min(yy(b.open),yy(b.close));ctx.fillRect(x-bw/2,y,bw,Math.max(1,Math.abs(yy(b.open)-yy(b.close))));ctx.globalAlpha=.55;let v=b.volume/maxVol*(volBase-volTop);ctx.fillRect(x-bw/2,volBase-v,bw,v);ctx.globalAlpha=1}
-ma.forEach((m,k)=>{ctx.strokeStyle=[colors.ma50,colors.ma150,colors.ma200][k];ctx.lineWidth=1.6;ctx.beginPath();let first=true;for(let i=start;i<a.length;i++)if(m[i]!=null){if(first){ctx.moveTo(xx(i),yy(m[i]));first=false}else ctx.lineTo(xx(i),yy(m[i]))}ctx.stroke()});
-let pairs=allPairs?pattern?.allPairs:pattern?.pairs;if(pairs?.length){pairs.forEach((p,j)=>{if(p.h.i<start||p.l.i>=a.length)return;let x1=xx(p.h.i),x2=xx(p.l.i),y1=yy(p.h.value),y2=yy(p.l.value),col=pattern.ok?'#0a7769':'#bd4c53';ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x1,y1,3,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x2,y2,3,0,Math.PI*2);ctx.fill();let label='T'+(j+1)+' −'+fmt(p.depth,1)+'%',x=Math.min(Math.max(left+2,(x1+x2)/2-29),w-right-65);ctx.font='bold 10px system-ui';let tw=ctx.measureText(label).width;ctx.fillStyle='#fff';ctx.fillRect(x-2,Math.max(2,y1-19),tw+4,15);ctx.fillStyle=col;ctx.fillText(label,x,Math.max(9,y1-11));})}
-if(pattern?.ok&&pattern.pivot){let y=yy(pattern.pivot),startX=Math.max(left,xx(pattern.pairs.at(-1).h.i));ctx.strokeStyle=colors.pivot;ctx.lineWidth=1.5;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(startX,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.setLineDash([]);let label='Pivot '+fmt(pattern.pivot);ctx.font='bold 11px system-ui';let tw=ctx.measureText(label).width;ctx.fillStyle='#e7f5fd';ctx.fillRect(w-right-tw-8,y+4,tw+8,18);ctx.fillStyle=colors.pivot;ctx.fillText(label,w-right-tw-4,y+13)}
-ctx.font='10px system-ui';ctx.fillStyle='#617488';let ticks=w<500?4:7;for(let j=0;j<ticks;j++){let k=Math.round((n-1)*j/(ticks-1)),label=series[k].date.slice(5),x=xx(start+k);ctx.fillText(label,Math.max(left,Math.min(w-right-30,x-15)),h-10)}
-canvas.onmousemove=e=>{let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i=Math.floor((x-left)/step);let tip=canvas.nextElementSibling;if(i<0||i>=n){tip.style.display='none';return}let b=series[i];tip.textContent=b.date+' | O '+fmt(b.open)+' · H '+fmt(b.high)+' · L '+fmt(b.low)+' · C '+fmt(b.close)+' · KL '+fmt(b.volume);tip.style.display='block';tip.style.left=Math.max(0,Math.min(x+8,w-tip.offsetWidth))+'px';tip.style.top=Math.max(0,y-36)+'px'};canvas.onmouseleave=()=>canvas.nextElementSibling.style.display='none';
-}
-function download(name,s){let url=URL.createObjectURL(new Blob(['\uFEFF'+s],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-let referenceUniverse=null,referenceDate=null;let data=new Map(),results=[],visible=[],selected=null,range=135,sortKey='rs',sortDir=-1,source='',ranked=0;
-function options(){let val=(id,def)=>$(id).value===''?def:Number($(id).value);return {lastmax:Math.max(1,Math.min(30,val('lastmax',12))),distmin:Math.max(-50,Math.min(0,val('distmin',-10))),distmax:Math.max(0,Math.min(30,val('distmax',5)))}}
-function switchTab(filter){$('examples').hidden=filter;$('filter').hidden=!filter;for(let [id,on] of [['tab-example',!filter],['tab-filter',filter]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-selected',String(on))}requestAnimationFrame(()=>charts.forEach((_,c)=>drawChart(c)))}
-function load(newData,label,info,warn='',ref=null,asOf=null){referenceUniverse=ref;referenceDate=asOf;data=newData;source=label;selected=null;$('source-badge').textContent=label;$('source-badge').className='pill '+(label.includes('MÔ PHỎNG')?'demo':'');$('load-status').textContent=info;$('data-warning').textContent=warn;$('data-warning').hidden=!warn;recalculate()}
-function recalculate(){if(!data.size)return;let a=analyze(data,options(),referenceUniverse,referenceDate);results=a.out;ranked=a.ranked;$('stat-all').textContent=results.length;$('stat-pass').textContent=results.filter(x=>x.score===8).length;$('stat-vcp').textContent=results.filter(x=>x.vcp).length;$('load-status').dataset.date=a.latest;render()}
-function render(){let minRS=$('minrs').value===''?0:Math.max(0,Math.min(99,Number($('minrs').value))),minLiq=$('minliq').value===''?0:Math.max(0,Number($('minliq').value)),q=$('search').value.trim().toUpperCase();visible=results.filter(r=>(!q||r.symbol.includes(q))&&(!minRS||(r.rs!=null&&r.rs>=minRS))&&(!minLiq||(r.liq!=null&&r.liq>=minLiq))&&(!$('onlypass').checked||r.score===8)&&(!$('onlyvcp').checked||r.vcp));visible.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(x==null)return y==null?0:1;if(y==null)return -1;return sortDir*(typeof x==='string'?x.localeCompare(y):Number(x)-Number(y))});$('stat-filtered').textContent=visible.length;$('export').disabled=!visible.length;$('result-status').textContent=results.length?'Hiển thị '+visible.length+'/'+results.length+' mã · '+ranked+' mã trong rổ có RS · ngày tham chiếu '+$('load-status').dataset.date+' · bấm một dòng để xem chi tiết.':'';if(!visible.some(r=>r.symbol===selected))selected=visible[0]?.symbol??null;
-$('results').innerHTML=visible.length?visible.map(r=>'<tr class="data-row '+(r.symbol===selected?'selected':'')+'" tabindex="0" data-symbol="'+escapeHTML(r.symbol)+'"><td><strong>'+escapeHTML(r.symbol)+'</strong>'+(r.stale?' <span class="pill demo">Cũ</span>':'')+'</td><td>'+fmt(r.price)+'</td><td class="num '+(r.score===8?'positive':'')+'">'+r.score+'/8<span class="progress"><i style="width:'+r.score/8*100+'%"></i></span></td><td class="num '+(r.rs>=70?'positive':'')+'">'+fmt(r.rs)+'</td><td>'+fmt(r.liq,1)+'</td><td><span class="pill '+(r.vcp?'good':'')+'">'+(r.vcp?'Có · '+r.pattern.pairs.length+'T':'Không')+'</span></td><td>'+fmt(r.pivot)+'</td><td class="'+(r.distance>0?'positive':'')+'">'+pct(r.distance)+'</td><td>'+r.a.at(-1).date+'</td></tr>').join(''):'<tr><td colspan="9" class="empty">'+(results.length?'Không có mã phù hợp. Thử bỏ lọc hoặc giảm ngưỡng.':'Nạp CSV hoặc dữ liệu mô phỏng để bắt đầu.')+'</td></tr>';showDetail()}
-function showDetail(){let r=results.find(x=>x.symbol===selected);$('detail').hidden=!r;if(!r)return;$('detail-title').textContent=r.symbol+' · '+r.a.at(-1).date;$('detail-summary').innerHTML='<span class="pill '+(r.score===8?'good':'')+'">Trend '+r.score+'/8</span><span class="pill">RS '+fmt(r.rs)+'</span><span class="pill">GTGD '+fmt(r.liq,1)+' tỷ</span><span class="pill '+(r.vcp?'good':'bad')+'">'+(r.vcp?'Ứng viên VCP':'Không đạt VCP')+'</span>'+(source.includes('MÔ PHỎNG')?'<span class="pill demo">Mô phỏng</span>':'');$('criteria').innerHTML=r.criteria.map(([title,ok,detail])=>'<li><span class="status '+(ok===null?'na':ok?'':'no')+'">'+(ok===null?'—':ok?'✓':'✕')+'</span><div>'+escapeHTML(title)+'<small>'+escapeHTML(detail)+'</small></div></li>').join('');let p=r.pattern;$('pattern-detail').textContent=(r.stale?'Ngày dữ liệu cũ; không đưa vào ứng viên. ':'')+p.reason+(p.pairs.length?' | Biên độ: '+p.pairs.map(x=>fmt(x.depth,1)+'%').join(' → '):'')+(p.dry!=null?' | KL đáy cuối / MA50 volume: '+fmt(p.dry*100,1)+'%':'')+(p.pivot?' | Pivot tham chiếu '+fmt(p.pivot)+' đ · chênh '+pct(p.distance):'');setChart($('detail-chart'),r.a,r.stale?{...p,ok:false}:p,range)}
-function init(){root.querySelectorAll('[data-legend]').forEach(el=>el.innerHTML=[['Nến tăng',colors.up],['Nến giảm',colors.down],['MA50',colors.ma50],['MA150',colors.ma150],['MA200',colors.ma200],['Pivot',colors.pivot]].map(([l,c])=>'<span><i style="background:'+c+'"></i>'+l+'</span>').join(''));let g=simulate('SIM-VCP','good',4),b=simulate('SIM-GIAN','bad',3),gp=detectVCP(g),bp=detectVCP(b);setChart($('good-chart'),g,gp,135);setChart($('bad-chart'),b,bp,135,true);$('good-note').textContent='Kết quả thuật toán: '+gp.reason+' Nhịp: '+gp.pairs.map(p=>fmt(p.depth,1)+'%').join(' → ')+' · Pivot: '+fmt(gp.pivot)+' đ.';$('bad-note').textContent='Kết quả thuật toán: '+bp.reason+'. Nhịp: '+(bp.allPairs||[]).map(p=>fmt(p.depth,1)+'%').join(' → ');$('good-tag').textContent=gp.ok?'Ứng viên VCP':'Không đạt VCP';$('good-tag').className='pill '+(gp.ok?'good':'bad');$('tab-example').onclick=()=>switchTab(false);$('tab-filter').onclick=()=>switchTab(true);let demo=()=>{if(onlineController)onlineController.abort();onlineStatus('Đang hiển thị dữ liệu mô phỏng, không phải mã thật.');load(demoData(),'MÔ PHỎNG','6 mã giả lập · 330 phiên/mã · đơn vị đồng. Không phải dữ liệu thật.');switchTab(true)};$('demo').onclick=demo;$('try-demo').onclick=demo;$('sample').onclick=()=>download('prices_mo_phong.csv',toCSV(demoData()));$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let p=parseCSV(await f.text(),Number($('unit').value)),warn=[];if(p.invalid)warn.push(p.invalid+' dòng không hợp lệ đã bị bỏ');if(p.duplicates)warn.push(p.duplicates+' dòng trùng đã lấy bản cuối');let simulated=[...p.data.keys()].every(s=>s.startsWith('SIM-'));load(p.data,simulated?'MÔ PHỎNG (CSV)':'CSV ĐÃ NẠP',f.name+' · '+[...p.data.values()].reduce((s,a)=>s+a.length,0)+' dòng hợp lệ'+(Number($('unit').value)===1000?' · đã nhân 1.000':' · đơn vị đồng'),warn.join(' · '))}catch(err){$('data-warning').textContent='Không nạp được file: '+err.message;$('data-warning').hidden=false}finally{e.target.value=''}};['search','minrs','minliq','onlypass','onlyvcp'].forEach(id=>$(id).addEventListener('input',render));['lastmax','distmin','distmax'].forEach(id=>$(id).addEventListener('input',recalculate));$('reset').onclick=()=>{$('search').value='';$('minrs').value='';$('minliq').value='';$('onlypass').checked=false;$('onlyvcp').checked=false;$('lastmax').value=12;$('distmin').value=-10;$('distmax').value=5;recalculate();render()};root.querySelectorAll('[data-sort]').forEach(th=>th.onclick=()=>{let k=th.dataset.sort;sortDir=sortKey===k?-sortDir:k==='symbol'?1:-1;sortKey=k;render()});let pick=e=>{let tr=e.target.closest('tr[data-symbol]');if(tr){selected=tr.dataset.symbol;root.querySelectorAll('.data-row').forEach(x=>x.classList.toggle('selected',x.dataset.symbol===selected));showDetail()}};$('results').onclick=pick;$('results').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};$('range-120').onclick=()=>{range=135;showDetail()};$('range-all').onclick=()=>{range=100000;showDetail()};$('export').onclick=()=>download('sepa_results.csv','symbol,date,source,price_vnd,trend_score,rs,avg_value_20_billion,vcp,pivot_vnd,distance_pct\n'+visible.map(r=>[r.symbol,r.a.at(-1).date,source,r.price,r.score,r.rs??'',r.liq??'',r.vcp?'YES':'NO',r.pivot??'',r.distance??''].join(',')).join('\n'));let ro=new ResizeObserver(entries=>entries.forEach(e=>{let c=e.target.querySelector('canvas');if(c)drawChart(c)}));root.querySelectorAll('.chart').forEach(x=>ro.observe(x))}
+const $=id=>document.getElementById(id);
+try{if(window.top!==window.self)throw 0;}catch(e){document.documentElement.textContent="";throw new Error("Framing blocked");}
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const applyTheme=t=>{document.body.classList.toggle("dark",t==="dark");$("themeBtn").textContent=t==="dark"?"☀ Light":"☾ Dark";set("theme",t)};
+applyTheme(get("theme")==="dark"?"dark":"light");
+$("themeBtn").addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
+$("lockBtn").addEventListener("click",()=>{try{localStorage.removeItem("pcm_pin_ok_date")}catch{};location.href="megabot.html"});
+const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
 
+$("refreshBtn").addEventListener("click",()=>{if($("kzIn").value.trim())$("kzGo").click();else $("kzIn").focus()});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),API="https://kbbuddywts.kbsec.com.vn/iis-server/investment/";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let FILE={},CACHE={},BUSY=false,STOP=false;
+const dd=d=>String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
+const nd=s=>{const m=String(s).match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+"-"+m[2]+"-"+m[1]:String(s).slice(0,10)};
+function norm(r){if(r.length&&r[r.length>>1].c>1000)r.forEach(x=>{x.o/=1000;x.h/=1000;x.l/=1000;x.c/=1000});return r}
+function toBars(j){let best=[];(function w(x,k){if(!x||typeof x!=="object"||k>6)return;if(Array.isArray(x)){if(x.length>best.length&&x[0]&&typeof x[0]==="object")best=x;x.forEach(v=>w(v,k+1))}else Object.values(x).forEach(v=>w(v,k+1))})(j,0);
+ const g=(o,ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!==""){const v=+String(o[k]).replace(/,/g,"");if(isFinite(v))return v}return NaN};
+ return norm(best.map(o=>{const c=g(o,["c","close","Close","ClosePrice"]),p=v=>isFinite(v)?v:c;
+  return{d:nd(o.t??o.date??o.TD??o.time??o.tradingDate??""),o:p(g(o,["o","open","Open"])),h:p(g(o,["h","high","High"])),l:p(g(o,["l","low","Low"])),c,v:g(o,["v","volume","Volume","vol"])||0}}).filter(x=>x.c>0&&x.d).sort((a,b)=>a.d<b.d?-1:1))}
+async function hist(kind,sym){const t=new Date(),s=new Date(t-460*864e5),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ try{const x=await fetch(API+kind+"/"+encodeURIComponent(sym)+"/data_day?sdate="+dd(s)+"&edate="+dd(t),{cache:"no-store",signal:ctl.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!x.ok)throw new Error("HTTP "+x.status);const r=toBars(await x.json());if(!r.length)throw new Error("không có dữ liệu nến");return r}finally{clearTimeout(tm)}}
+function parseCSV(t){const L=t.trim().split(/\r?\n/),H=L.shift().split(",").map(s=>s.trim().toLowerCase().replace(/^\ufeff/,"")),ix=(...a)=>H.findIndex(h=>a.includes(h));
+ const[s,d,o,h,l,c,v]=[ix("symbol","ticker","ma"),ix("date","time","ngay"),ix("open"),ix("high"),ix("low"),ix("close"),ix("volume","vol")];
+ if(d<0||c<0)throw new Error("File cần cột date và close (nên có symbol, open, high, low, volume).");
+ const m={};for(const ln of L){const f=ln.split(",");if(f.length<H.length)continue;const C=+f[c];if(!(C>0))continue;const k=s>=0?f[s].trim().toUpperCase():"*";
+  (m[k]=m[k]||[]).push({d:nd(f[d]),o:+f[o>=0?o:c],h:+f[h>=0?h:c],l:+f[l>=0?l:c],c:C,v:v>=0?+f[v]||0:0})}
+ for(const k in m)norm(m[k].sort((a,b)=>a.d<b.d?-1:1));return m}
+const smaA=(r,n)=>{const o=Array(r.length).fill(null);let s=0;for(let i=0;i<r.length;i++){s+=r[i].c;if(i>=n)s-=r[i-n].c;if(i>=n-1)o[i]=s/n}return o};
+const avg=(r,a,b,k)=>{let s=0;for(let i=a;i<b;i++)s+=k(r[i]);return s/Math.max(1,b-a)};
+const sc=r=>{const i=r.length-1,c=r[i].c,R=k=>c/r[i-Math.min(k,i)].c-1;return .4*R(63)+.2*R(126)+.2*R(189)+.2*R(252)};
+function zig(r,from,th){const P=[];let up=null,hi=from,lo=from;
+ for(let i=from+1;i<r.length;i++){if(r[i].h>r[hi].h)hi=i;if(r[i].l<r[lo].l)lo=i;
+  if(up!==false&&hi<i&&r[i].l<=r[hi].h*(1-th)){if(up===null&&lo<hi)P.push({t:"L",i:lo,p:r[lo].l});P.push({t:"H",i:hi,p:r[hi].h});up=false;hi=lo=i}
+  else if(up!==true&&lo<i&&r[i].h>=r[lo].l*(1+th)){P.push({t:"L",i:lo,p:r[lo].l});up=true;hi=lo=i}}
+ if(up===false)P.push({t:"L",i:lo,p:r[lo].l});else if(up===true)P.push({t:"H",i:hi,p:r[hi].h});return P}
+function vcp(r){const n=r.length,P=zig(r,Math.max(0,n-160),.03),pr=[];
+ for(let k=0;k<P.length-1;k++)if(P[k].t==="H"&&P[k+1].t==="L")pr.push({h:P[k],l:P[k+1],d:1-P[k+1].p/P[k].p});
+ let s=pr.length-1;while(s>0&&pr[s-1].d>pr[s].d)s--;s=Math.max(s,pr.length-6);const T=s>=0?pr.slice(s):[];if(!T.length)return{ok:false,T,pivot:null,dist:null};
+ const last=T[T.length-1],pivot=last.h.p,dist=r[n-1].c/pivot-1,base=T.length>=2&&last.d<=.12&&pivot>=Math.max(...T.map(x=>x.h.p))*.92;
+ return{ok:base&&dist>=-.1&&dist<=.05,T,pivot,dist,dry:avg(r,n-5,n,x=>x.v)<avg(r,n-50,n,x=>x.v)}}
+function draw(cv,r,o){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+ const st=getComputedStyle(document.body),C=k=>st.getPropertyValue(k).trim(),N=Math.min(r.length,200),s=r.length-N,pad={l:4,r:44,t:8,b:4},ph=(H-pad.t-pad.b)*.78,vy=pad.t+ph+6,vh=H-vy-pad.b,xs=(W-pad.l-pad.r)/N;
+ let mx=0,mn=1e12,vm=1;for(let i=s;i<r.length;i++){mx=Math.max(mx,r[i].h);mn=Math.min(mn,r[i].l);vm=Math.max(vm,r[i].v)}
+ const X=i=>pad.l+(i-s+.5)*xs,Y=p=>pad.t+ph*(1-(p-mn)/(mx-mn));g.font="11px Arial,sans-serif";g.lineWidth=1;
+ for(let k=0;k<5;k++){const p=mn+(mx-mn)*k/4,y=Y(p);g.strokeStyle=C("--line");g.beginPath();g.moveTo(pad.l,y);g.lineTo(W-pad.r,y);g.stroke();g.fillStyle=C("--muted");g.fillText(p.toFixed(1),W-pad.r+4,y+4)}
+ for(let i=s;i<r.length;i++){const b=r[i],col=b.c>=b.o?C("--green"):C("--red"),x=X(i);g.strokeStyle=g.fillStyle=col;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();
+  const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));g.fillRect(x-xs*.3,y1,Math.max(1,xs*.6),Math.max(1,y2-y1));g.globalAlpha=.35;g.fillRect(x-xs*.3,vy+vh*(1-b.v/vm),Math.max(1,xs*.6),vh*b.v/vm);g.globalAlpha=1}
+ [[50,"--blue"],[150,"--amber"],[200,"--muted"]].forEach(([n,k])=>{const A=smaA(r,n);g.strokeStyle=C(k);g.lineWidth=1.5;g.beginPath();let f=1;for(let i=s;i<r.length;i++){if(A[i]==null)continue;f?g.moveTo(X(i),Y(A[i])):g.lineTo(X(i),Y(A[i]));f=0}g.stroke()});
+ g.lineWidth=1;if(o.pivot){g.strokeStyle=g.fillStyle=C("--amber");g.setLineDash([5,4]);g.beginPath();g.moveTo(pad.l,Y(o.pivot));g.lineTo(W-pad.r,Y(o.pivot));g.stroke();g.setLineDash([]);g.fillText("pivot",W-pad.r+4,Y(o.pivot)-3)}
+ (o.T||[]).forEach((t,k)=>{if(t.l.i<s)return;g.strokeStyle=g.fillStyle=C("--amber");g.beginPath();g.moveTo(X(t.h.i),Y(t.h.p));g.lineTo(X(t.l.i),Y(t.l.p));g.stroke();g.fillText("T"+(k+1)+" -"+(t.d*100).toFixed(0)+"%",X(t.l.i)-16,Y(t.l.p)+14)})}
+function show(sym,r,ix){const n=r.length;if(n<230)throw new Error("Chỉ có "+n+" phiên dữ liệu, cần tối thiểu 230 phiên.");
+ const i=n-1,c=r[i].c,A=[50,150,200].map(k=>smaA(r,k)),m50=A[0][i],m150=A[1][i],m200=A[2][i],m200p=A[2][i-22],w=r.slice(-252),lo=Math.min(...w.map(x=>x.l)),hi=Math.max(...w.map(x=>x.h)),v=vcp(r);
+ const rsd=ix&&ix.length>=230?(sc(r)-sc(ix))*100:null;
+ const cr=[[c>m150&&c>m200,"Giá &gt; MA150 và MA200"],[m150>m200,"MA150 &gt; MA200"],[m200>m200p,"MA200 dốc lên so với 1 tháng trước"],[m50>m150&&m50>m200,"MA50 &gt; MA150 và MA200"],[c>m50,"Giá &gt; MA50"],
+  [c>=1.3*lo,"Cao hơn đáy 52 tuần "+((c/lo-1)*100).toFixed(0)+"% (cần ≥ 30%)"],[c>=.75*hi,"Cách đỉnh 52 tuần "+((1-c/hi)*100).toFixed(0)+"% (cần ≤ 25%)"],
+  [rsd==null?null:rsd>0,rsd==null?"RS: chưa có dữ liệu VN-Index":"Vượt VN-Index "+(rsd>=0?"+":"")+rsd.toFixed(1)+" điểm % (RS xấp xỉ)"]];
+ const ok=cr.filter(x=>x[0]===true).length,unk=cr.some(x=>x[0]===null),liq=avg(r,n-20,n,x=>x.c*x.v)*1000/1e9;
+ const vt=v.T.length?v.T.map((t,k)=>"T"+(k+1)+" -"+(t.d*100).toFixed(1)+"%").join(", "):"không có";
+ $("kzOut").innerHTML='<div class="kzHead"><b>'+esc(sym)+'</b> giá '+c.toFixed(2)+' ('+esc(r[i].d)+') · đạt <b class="'+(ok===8?"up":ok>=6?"am":"dn")+'">'+ok+'/8</b>'+(unk?' (1 tiêu chí chưa xác định)':'')+'</div>'
+ +'<div class="kzGrid">'+cr.map(x=>'<div class="'+(x[0]===true?"ok":x[0]===false?"no":"na")+'">'+x[1]+'</div>').join("")+'</div>'
+ +'<div class="kzNote">MA50 '+m50.toFixed(2)+' · MA150 '+m150.toFixed(2)+' · MA200 '+m200.toFixed(2)+' · GTGD TB 20 phiên '+liq.toFixed(1)+' tỷ đồng</div>'
+ +'<div class="kzNote"><b class="'+(v.ok?"up":"dn")+'">'+(v.ok?"Có VCP":"Chưa đạt VCP")+'</b>: các nhịp '+vt+(v.pivot?'. Pivot '+v.pivot.toFixed(2)+', giá '+(v.dist>=0?"+":"")+(v.dist*100).toFixed(1)+'% so với pivot, khối lượng '+(v.dry?"đang cạn dần":"chưa cạn")+'.':'.')+'</div>'
+ +(v.ok?'<div class="kzNote">Tham khảo: cắt lỗ 7% dưới pivot ≈ '+(v.pivot*.93).toFixed(2)+' (nghìn đồng). Biên độ ±7%/phiên và T+2 có thể khiến lệnh cắt lỗ không khớp đúng mức.</div>':'')
+ +'<canvas id="kzCv" aria-label="Biểu đồ nến của '+esc(sym)+'"></canvas>';
+ draw($("kzCv"),r,{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]});window.__kz={r,o:{pivot:v.ok?v.pivot:null,T:v.ok?v.T:[]}}}
+async function go(){const sym=$("kzIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!sym)return;const msg=$("kzMsg"),btn=$("kzGo");btn.disabled=true;msg.textContent="Đang tải dữ liệu "+sym+"...";$("kzOut").innerHTML="";
+ try{let r=FILE[sym]||FILE["*"]||CACHE[sym],src=!FILE[sym]&&!FILE["*"]&&CACHE[sym]?"dữ liệu vừa quét":"file CSV",ix=FILE.VNINDEX||null;
+  if(!r){src="KBSV";try{r=await hist("stocks",sym)}catch(e){throw new Error("Không tải được lịch sử giá "+sym+" từ KBSV ("+e.message+"). Hãy nạp file CSV ở bên dưới.")}}
+  if(!ix){try{ix=await hist("index","VNINDEX")}catch(e){ix=null}}
+  show(sym,r,ix);msg.textContent="Nguồn: "+src+", "+r.length+" phiên.";
+ }catch(e){msg.textContent=e.message}finally{btn.disabled=false}}
+$("kzGo").addEventListener("click",go);$("kzIn").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("kzIn").addEventListener("focus",e=>e.target.select());
+$("kzFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{try{FILE=parseCSV(R.result);$("kzMsg").textContent="Đã nạp "+Object.keys(FILE).length+" mã từ file. Nhập mã rồi bấm Phân tích."}catch(x){$("kzMsg").textContent=x.message}};R.readAsText(f)});
 
-const VN100_CODES = ["ACB", "ANV", "BAF", "BCM", "BID", "BMP", "BSI", "BSR", "BVH", "BWE", "CII", "CMG", "CTD", "CTG", "CTR", "CTS", "DBC", "DCM", "DGW", "DIG", "DPM", "DSE", "DXG", "EIB", "EVF", "FPT", "FRT", "FTS", "GAS", "GEE", "GEX", "GMD", "GVR", "HAG", "HCM", "HDB", "HDG", "HHV", "HPG", "HSG", "HT1", "KBC", "KDC", "KDH", "KOS", "LPB", "MBB", "MCH", "MSB", "MSN", "MWG", "NAB", "NKG", "NLG", "NT2", "NVL", "OCB", "PAN", "PC1", "PDR", "PHR", "PLX", "PNJ", "POW", "PVD", "PVT", "REE", "SAB", "SBT", "SHB", "SIP", "SJS", "SSB", "SSI", "STB", "TAL", "TCB", "TCH", "TCX", "TPB", "VCB", "VCG", "VCI", "VCK", "VGC", "VHC", "VHM", "VIB", "VIC", "VIX", "VJC", "VND", "VNM", "VPB", "VPI", "VPL", "VPX", "VRE", "VSC", "VTP"];
-const SNAPSHOT_URL='https://raw.githubusercontent.com/toanck39/my-website/main/sepa-data.json';
-let onlineController=null, marketSnapshot=null;
-function onlineStatus(message,error=false){$('online-status').textContent=message;$('online-status').classList.toggle('error',error)}
-function marketNow(){let parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());let d=Object.fromEntries(parts.map(x=>[x.type,x.value]));return {date:d.year+'-'+d.month+'-'+d.day,weekday:d.weekday,minutes:+d.hour*60+Number(d.minute)}}
-function maxClosedDate(){let now=marketNow();let date=new Date(now.date+'T00:00:00Z');if(!['Sat','Sun'].includes(now.weekday)&&now.minutes<910)date.setUTCDate(date.getUTCDate()-1);while([0,6].includes(date.getUTCDay()))date.setUTCDate(date.getUTCDate()-1);return date.toISOString().slice(0,10)}
-function dateAge(actual,expected){return Math.round((new Date(expected+'T00:00:00Z')-new Date(actual+'T00:00:00Z'))/86400000)}
-function ageNote(date){let expected=maxClosedDate(),age=dateAge(date,expected);return age>0?' · CẢNH BÁO: chậm hơn ngày phiên dự kiến '+expected+' ('+age+' ngày lịch, có thể do nghỉ lễ).':date>expected?' · CẢNH BÁO: dữ liệu mới hơn phiên hoàn tất dự kiến.':''}
-function numeric(x){if(x===null||x===undefined||x==='')return NaN;return typeof x==='string'?Number(x.replace(/,/g,'').trim()):Number(x)}
-function snapshotBars(arr){if(!Array.isArray(arr))return [];let m=new Map();for(let row of arr){if(!Array.isArray(row)||row.length!==6)continue;let [date,o,h,l,c,v]=row;let [open,high,low,close,volume]=[o,h,l,c,v].map(numeric);if(!dateOK(date)||![open,high,low,close,volume].every(Number.isFinite)||low<=0||high<Math.max(open,close,low)||low>Math.min(open,close)||volume<0||!Number.isInteger(volume))continue;m.set(date,{date,open,high,low,close,volume})}return [...m.values()].sort((a,b)=>a.date.localeCompare(b.date))}
-async function requestJSON(url,signal,ms=9000){if(signal.aborted)throw new DOMException('Đã dừng','AbortError');let c=new AbortController(),ab=()=>c.abort(),timer=setTimeout(ab,ms);signal.addEventListener('abort',ab,{once:true});try{let r=await fetch(url,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){let e=new Error('HTTP '+r.status);e.status=r.status;throw e}return await r.json()}finally{clearTimeout(timer);signal.removeEventListener('abort',ab)}}
-function decodeSnapshot(j){if(j.schema!==1||j.kind!=='EOD'||j.price_unit!=='VND'||j.volume_unit!=='shares'||!Array.isArray(j.universe)||j.universe.length!==100||new Set(j.universe).size!==100||!j.universe.every(s=>/^[A-Z0-9]{3}$/.test(s))||!dateOK(j.reference_date)||!j.series||typeof j.series!=='object')throw Error('Bản dữ liệu GitHub không hợp lệ');if(j.reference_date>maxClosedDate())throw Error('Ngày tham chiếu chưa kết thúc hoặc ở tương lai.');let rows=new Map(),closed=maxClosedDate();for(let [s,arr] of Object.entries(j.series)){if(!/^[A-Z0-9]{3}$/.test(s))continue;let b=snapshotBars(arr).filter(b=>b.date<=closed);if(b.length)rows.set(s,b)}let valid= j.universe.filter(s=>{let a=rows.get(s);return a?.length>=253&&a.at(-1).date===j.reference_date}).length;if(valid<80)throw Error('Chỉ '+valid+'/100 mã đủ dữ liệu cùng ngày.');return {data:rows,ref:new Set(j.universe),date:j.reference_date,valid,source:String(j.source||'Vnstock'),universeSource:String(j.universe_source||'VN100'),generated:String(j.generated_at||'')}}
-async function getSnapshot(signal){let j=await requestJSON(SNAPSHOT_URL+'?t='+Math.floor(Date.now()/60000),signal,12000);let s=decodeSnapshot(j);if(marketSnapshot?.date>s.date&&marketSnapshot.valid>=80)return marketSnapshot;marketSnapshot=s;return s}
-function clearFilters(query='',normal=false){$('search').value=query;$('minrs').value=normal?'70':'';$('minliq').value=normal?'10':'';$('onlypass').checked=false;$('onlyvcp').checked=false}
-function presentSnapshot(s,query=''){let universe=s.ref;let use=query?new Map(s.data):new Map([...s.data].filter(([sym])=>universe.has(sym)));clearFilters(query,!query);let info='Dữ liệu thật • '+s.source+' · phiên '+s.date+' · '+s.valid+'/100 mã VN100 có đủ RS'+ageNote(s.date);let note='Rổ: '+s.universeSource+' · cập nhật: '+(s.generated||'không rõ')+' · '+s.data.size+' mã có dữ liệu.';load(use,'DỮ LIỆU THẬT',info,'',universe,s.date);onlineStatus(info+'\n'+note,!!ageNote(s.date));if(query){selected=query;render()}}
-function dateCafe(d){let m=String(d||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m){let s=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return dateOK(s)?s:null}let s=String(d||'').slice(0,10);return dateOK(s)?s:null}
-function parseCafeRows(j,expected){let raw=Array.isArray(j?.Data?.Data)?j.Data.Data:Array.isArray(j?.Data)?j.Data:null;if(!raw)throw Error('CafeF đổi cấu trúc JSON');let map=new Map();for(let r of raw){let day=dateCafe(r.Ngay),unadj=numeric(r.GiaDongCua),adj=numeric(r.GiaDieuChinh),o=numeric(r.GiaMoCua),h=numeric(r.GiaCaoNhat),l=numeric(r.GiaThapNhat),volume=numeric(r.KhoiLuongKhopLenh);if(!day||day>expected||![unadj,adj,o,h,l,volume].every(Number.isFinite)||unadj<=0||adj<=0||l<=0||h<Math.max(o,unadj,l)||l>Math.min(o,unadj)||volume<0||!Number.isInteger(volume))continue;let f=adj/unadj*1000;let open=o*f,high=h*f,low=l*f,close=adj*1000;map.set(day,{date:day,open,high,low,close,volume,rawClose:unadj*1000})}return {bars:[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)),rawCount:raw.length}}
-async function cafeJSON(url,signal){try{return await requestJSON(url,signal)}catch(e){if(signal.aborted||e.status===403||e.status===429||!$('allow-proxy').checked)throw e;return await requestJSON('https://api.allorigins.win/raw?url='+encodeURIComponent(url),signal,12000)}}
-async function directCode(symbol,signal){let end=maxClosedDate(),start=new Date(end+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-550);let us=s=>s.slice(5,7)+'/'+s.slice(8,10)+'/'+s.slice(0,4),pageSize=400,rows=new Map();for(let page=1;page<=3;page++){let url='https://s.cafef.vn/Ajax/PageNew/DataHistory/PriceHistory.ashx?'+new URLSearchParams({Symbol:symbol,StartDate:us(start.toISOString().slice(0,10)),EndDate:us(end),PageIndex:String(page),PageSize:String(pageSize)});let j=await cafeJSON(url,signal),b=parseCafeRows(j,end),before=rows.size;b.bars.forEach(x=>rows.set(x.date,x));if(rows.size>=253||!b.rawCount||rows.size===before)break;if(b.rawCount<100)break;}if(!rows.size)throw Error('Không có nến hợp lệ');return [...rows.values()].sort((a,b)=>a.date.localeCompare(b.date))}
-function runOnline(fn){if(onlineController||document.body.classList.contains('locked'))return;let c=new AbortController();onlineController=c;['scan-vn100','scan-symbol','scan-direct'].forEach(id=>$(id).disabled=true);$('cancel-online').hidden=false;(async()=>{try{await fn(c.signal)}catch(e){onlineStatus(c.signal.aborted?'Đã dừng. Dữ liệu đang hiển thị không được thay thế.':'Không lấy được dữ liệu: '+(e.message||e)+'. Dữ liệu đang hiển thị không được thay thế.',!c.signal.aborted)}finally{if(onlineController===c)onlineController=null;['scan-vn100','scan-symbol','scan-direct'].forEach(id=>$(id).disabled=false);$('cancel-online').hidden=true}})()}
-async function scan100(signal){onlineStatus('Đang đọc bản cập nhật VN100 từ GitHub…');try{let s=await getSnapshot(signal);if(signal.aborted)return;presentSnapshot(s)}catch(e){if(signal.aborted)throw e;onlineStatus('Chưa có bản cập nhật GitHub hợp lệ ('+e.message+'). Đang thử nguồn CafeF trực tiếp…',true);await scanDirect(signal)}}
-async function scanDirect(signal){let rows=new Map(),failed=[],stopped=false,consecutive=0,next=0,done=0;onlineStatus('Đang tải dữ liệu ngày từ CafeF theo rổ HOSE kỳ 7/2026. Có thể mất vài phút…');async function worker(){while(!stopped&&!signal.aborted){let i=next++;if(i>=VN100_CODES.length)break;let s=VN100_CODES[i];try{let a=await directCode(s,signal);if(signal.aborted)break;rows.set(s,a);consecutive=0}catch(e){failed.push(s);consecutive++;if(e.status===429||e.status===403||consecutive>=5)stopped=true}done++;onlineStatus('CafeF thử nghiệm: '+done+'/100 · nhận '+rows.size+' mã · lỗi '+failed.length+(stopped?' · đã dừng do nguồn hạn chế/không đáp ứng.':''));if(!stopped&&!signal.aborted)await new Promise(r=>setTimeout(r,1200));}}await Promise.all([worker(),worker()]);if(signal.aborted)throw Error('Đã dừng');if(!rows.size)throw Error('CafeF không trả dữ liệu hợp lệ; cần bản GitHub Actions');let counts=new Map();for(let a of rows.values())if(a.length>=253){let d=a.at(-1).date;counts.set(d,(counts.get(d)||0)+1)}let [date,valid]=[...counts].sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0]))[0]||[[...rows.values()].map(a=>a.at(-1).date).sort().at(-1),0];let ref=valid>=2?new Set(VN100_CODES):new Set();let s={data:rows,ref,date,valid,source:'CafeF trực tiếp (thử nghiệm)',universeSource:'HOSE kỳ 7/2026 (danh sách cố định)',generated:new Date().toISOString()};marketSnapshot=s;clearFilters('',false);load(rows,'DỮ LIỆU THẬT (CAFEF)','CafeF • phiên tham chiếu '+date+' · '+valid+'/100 có RS'+ageNote(date),'',ref,date);onlineStatus('Đã nhận '+rows.size+'/100 mã; '+valid+'/100 có đủ RS cùng ngày. '+(failed.length?'Mã lỗi: '+failed.join(', ')+'. ':'')+(valid<100?'Rổ chưa đầy đủ: RS chỉ tương đối. ':'')+ageNote(date),valid<100||!!ageNote(date))}
-async function scanSingle(signal){let code=$('online-symbol').value.trim().toUpperCase();if(!/^[A-Z0-9]{3}$/.test(code))throw Error('Nhập mã gồm 3 ký tự, ví dụ FPT');$('online-symbol').value=code;onlineStatus('Đang kiểm tra '+code+'…');let s=marketSnapshot;try{s=await getSnapshot(signal)}catch(e){if(signal.aborted)throw e;}if(signal.aborted)return;if(s?.data.has(code)){presentSnapshot(s,code);return}
-let a=await directCode(code,signal);if(signal.aborted)return;let day=a.at(-1).date,ref=s?.date===day?s.ref:new Set(),use=s?.date===day?new Map(s.data):new Map();use.set(code,a);clearFilters(code,false);load(use,'DỮ LIỆU THẬT (CAFEF)',code+' · CafeF trực tiếp · phiên '+day+ageNote(day),'',ref,day);selected=code;render();onlineStatus(code+' · '+a.length+' phiên · ngày '+day+(ref.size?' · RS tham chiếu rổ đã nạp.':' · RS chưa có tham chiếu, hãy quét VN100 trước.')+ageNote(day),!ref.size||!!ageNote(day))}
-function setupOnline(){$('scan-vn100').onclick=()=>runOnline(scan100);$('scan-direct').onclick=()=>runOnline(scanDirect);$('scan-symbol').onclick=()=>runOnline(scanSingle);$('online-symbol').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runOnline(scanSingle)}};$('cancel-online').onclick=()=>onlineController?.abort()}
-
-init(); setupOnline();
+const VN100="ACB BCM BID BVH CTG FPT GAS GVR HDB HPG MBB MSN MWG PLX POW SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE AAA ANV ASM BMP BSI BWE CII CMG CTD CTR CTS DBC DCM DGC DGW DIG DPM DXG EIB EVF FRT FTS GEX GMD HAG HAH HCM HDC HDG HHV HSG HT1 IDC KBC KDC KDH KOS LPB NKG NLG NT2 NVL OCB PAN PC1 PDR PHR PNJ PPC PTB PVD PVT REE SBT SCS SIP SJS SZC TCH TLG VCG VCI VGC VHC VIX VND VPI VSC LHG PVS".split(" ");
+$("kzSyms").value=VN100.join(" ");
+function calc(r){const n=r.length;if(n<230)return null;const i=n-1,c=r[i].c,A=[50,150,200].map(k=>smaA(r,k)),m50=A[0][i],m150=A[1][i],m200=A[2][i],m200p=A[2][i-22],w=r.slice(-252),lo=Math.min(...w.map(x=>x.l)),hi=Math.max(...w.map(x=>x.h));
+ return{c,cr:[c>m150&&c>m200,m150>m200,m200>m200p,m50>m150&&m50>m200,c>m50,c>=1.3*lo,c>=.75*hi,false],sc:sc(r),liq:avg(r,n-20,n,x=>x.c*x.v)*1000/1e9,v:vcp(r)}}
+async function scan(){const btn=$("kzScan"),msg=$("kzMsg");if(BUSY){STOP=true;btn.textContent="Đang dừng...";return}
+ const ff=Object.keys(FILE).filter(k=>k!=="VNINDEX"&&k!=="*"),list=(ff.length>1?ff:$("kzSyms").value.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)).filter((s,i,a)=>a.indexOf(s)===i);
+ if(!list.length)return;BUSY=true;STOP=false;btn.textContent="Dừng quét";$("kzList").innerHTML="";$("kzOut").innerHTML="";
+ const out=[],fail=[],q=list.slice();let done=0;
+ const worker=async()=>{while(q.length&&!STOP){const s=q.shift();
+  try{let r=FILE[s];if(!r){r=CACHE[s]||await hist("stocks",s);CACHE[s]=r}const a=calc(r);if(a){a.s=s;out.push(a)}else fail.push(s)}catch(e){fail.push(s);if(!out.length&&fail.length>=8){STOP=true;msg.textContent="Quét dừng: 8 mã đầu đều lỗi ("+e.message+"). Hãy nạp file CSV bên dưới."}}
+  done++;if(!STOP)msg.textContent="Đang quét "+done+"/"+list.length+"...";await new Promise(z=>setTimeout(z,120))}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ BUSY=false;btn.textContent="Quét 100 mã VN100 và xếp hạng theo SEPA";if(!out.length){if(!/dừng/.test(msg.textContent))msg.textContent="Không có mã nào đủ 230 phiên dữ liệu.";return}
+ const so=[...out].sort((a,b)=>a.sc-b.sc);so.forEach((a,i)=>a.rs=so.length>1?Math.round(1+98*i/(so.length-1)):50);
+ out.forEach(a=>{a.cr[7]=a.rs>=70;a.pass=a.cr.filter(Boolean).length});
+ out.sort((a,b)=>b.pass-a.pass||(b.v.ok-a.v.ok)||b.rs-a.rs);
+ const n8=out.filter(a=>a.pass===8).length,nv=out.filter(a=>a.v.ok).length;
+ msg.textContent="Quét xong "+out.length+"/"+list.length+" mã"+(STOP?" (đã dừng sớm)":"")+": "+n8+" mã đạt 8/8, "+nv+" mã có VCP."+(fail.length?" Không tải được: "+fail.slice(0,12).join(", ")+(fail.length>12?"...":"")+".":"");
+ $("kzList").innerHTML='<div class="kzNote">Sắp xếp theo số tiêu chí đạt, rồi VCP, rồi RS. RS ở đây là thứ hạng 1-99 trong nhóm mã vừa quét. Bấm một dòng để xem chi tiết và biểu đồ.</div><div class="kzTw"><table><thead><tr><th>#</th><th class="l">Mã</th><th>Giá</th><th>RS</th><th>Đạt</th><th class="l">VCP</th><th>So pivot</th><th>GTGD tỷ</th></tr></thead><tbody>'
+  +out.map((a,i)=>'<tr tabindex="0" data-s="'+esc(a.s)+'"><td>'+(i+1)+'</td><td class="l"><b>'+esc(a.s)+'</b></td><td>'+a.c.toFixed(2)+'</td><td>'+a.rs+'</td><td class="'+(a.pass===8?"up":a.pass>=6?"am":"")+'"><b>'+a.pass+'/8</b></td><td class="l">'+(a.v.ok?'<b class="up">VCP '+a.v.T.map(t=>(t.d*100).toFixed(0)).join("→")+'%</b>':'<span class="kzNote">-</span>')+'</td><td>'+(a.v.dist==null?"-":(a.v.dist>=0?"+":"")+(a.v.dist*100).toFixed(1)+"%")+'</td><td>'+a.liq.toFixed(1)+'</td></tr>').join("")+'</tbody></table></div>'}
+const pick=e=>{const t=e.target.closest("tr[data-s]");if(!t)return;$("kzIn").value=t.dataset.s;go();$("kzOut").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kzList").addEventListener("click",pick);$("kzList").addEventListener("keydown",e=>{if(e.key==="Enter")pick(e)});
+$("kzScan").addEventListener("click",scan);
+addEventListener("resize",()=>{if(window.__kz&&$("kzCv"))draw($("kzCv"),window.__kz.r,window.__kz.o)});
 })();
 </script>
 </body>

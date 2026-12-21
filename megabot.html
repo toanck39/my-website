@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ntmffFRMekl36NDcMmJ2dq74ALw7TxBvH9cej6kdPAk='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<title>MegaBot | Portfolio Capacity Monitor</title>
+<style>
+:root{
+  --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
+  --muted:#64748b; --green:#16a34a; --red:#dc2626; --blue:#0284c7; --amber:#d97706;
+}
+body.dark{
+  --bg:#0f172a; --card:#111827; --line:#334155; --text:#f8fafc;
+  --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --amber:#f59e0b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{display:flex;justify-content:center;transition:background .2s,color .2s}
+.app{width:min(1180px,100%);padding:7px;display:grid;gap:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.titleClock{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.actions{display:flex;gap:6px;align-items:center}
+.clockWrap{
+  display:flex;align-items:baseline;gap:8px;
+  border:1px solid var(--line);background:var(--card);border-radius:10px;
+  padding:4px 10px;white-space:nowrap;
+}
+#clockLabel{color:var(--muted);font-size:18px;font-weight:900;animation:timeBlink 1s ease-in-out infinite}
+#clock{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1;animation:timeBlink 1s ease-in-out infinite}
+h1{margin:0;font-size:clamp(17px,3vw,25px);font-weight:800}
+button{
+  border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer;
+  background:var(--card);color:var(--text);white-space:nowrap
+}
+button:disabled{opacity:.6;cursor:wait}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px}
+.section{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px}
+label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
+input{
+  width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:7px;padding:6px 5px;font-size:18px;font-weight:900;text-align:center;outline:none
+}
+input:focus{border-color:var(--blue)}
+input[readonly]{opacity:.85}
+.unit,.live{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.live{color:var(--blue)}
+.buytable{width:100%;border-collapse:separate;border-spacing:0 4px}
+.buytable th{font-size:10px;color:var(--muted);font-weight:800;padding:0 3px 2px}
+.buytable td{padding:0 3px}
+.buytable .n{width:54px;text-align:center;font-size:11px;color:var(--muted);font-weight:800}
+.buytable input{font-size:16px;padding:5px 4px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center}
+.k{font-size:10px;color:var(--muted);font-weight:800}
+.v{margin-top:4px;font-size:clamp(16px,2.8vw,23px);font-weight:900;line-height:1}
+.positive{color:var(--green)} .negative{color:var(--red)} .neutral{color:var(--blue)} .warning{color:var(--amber)}
+.footer{font-size:10px;color:var(--muted);text-align:center;line-height:1.25}
+#errorBanner{
+  display:none;background:#fff1f2;border:2px solid var(--red);color:#b91c1c;
+  font-weight:900;text-align:center;border-radius:10px;padding:8px 10px;font-size:clamp(14px,3.5vw,19px)
+}
+#errorBanner.show{display:block}
+body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
+.indexSection{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.indexTitle{
+  background:#1f2937;
+  color:#ffffff;
+  padding:9px 12px;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.8px;
+  text-align:left;
+}
+.indexBody{padding:7px;display:grid;gap:6px}
+.assetSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.generalResults{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.assetResults{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.maxAssetCard{
+  border-width:2px;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.maxAssetCard .k{font-size:13px;font-weight:900;line-height:1.15}
+.maxAssetCard .v{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.05}
+@media(max-width:820px){
+  .top{align-items:flex-start}
+  .titleClock{gap:7px}
+  .clockWrap{padding:4px 8px}
+  #clock{font-size:52px}
+  .actions{flex-direction:column}
+  h1{font-size:18px}
+  .assetSummary,.generalResults,.assetResults{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){
+  .indexTitle{font-size:14px}
+  .maxAssetCard{min-height:100px}
+}
+
+/* PIN lock */
+body.locked .app{display:none}
+#pinGate{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#ffffff;align-items:center;justify-content:center
+}
+body.locked #pinGate{display:flex}
+.pinCard{
+  width:min(360px,92vw);border:1px solid #dbe3ec;border-radius:16px;
+  padding:22px;background:#f8fafc;box-shadow:0 12px 35px rgba(15,23,42,.12);
+  text-align:center;color:#111827
+}
+.pinTitle{font-size:20px;font-weight:900;margin-bottom:6px}
+.pinSub{font-size:12px;color:#64748b;margin-bottom:14px}
+#pinInput{
+  width:100%;font-size:28px;letter-spacing:8px;text-align:center;
+  padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827
+}
+.pinBtn{
+  width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;
+  background:#0f172a;color:white;font-weight:900;font-size:15px;cursor:pointer
+}
+#pinMsg{min-height:18px;margin-top:8px;font-size:12px;font-weight:800;color:#dc2626}
+.lockBtn{font-size:12px;padding:7px 9px}
+
+.stressLow{font-size:12px !important;font-weight:700 !important;opacity:.78}
+#status,#source{font-size:10px !important;font-weight:500;opacity:.78}
+#versionLine{
+  font-size:12px;
+  line-height:1.2;
+  font-weight:900;
+  color:var(--blue);
+  text-align:center;
+  padding:11px 12px;
+  border:2px solid var(--blue);
+  border-radius:10px;
+  background:var(--card);
+  letter-spacing:.3px;
+}
+@keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
+@media(max-width:430px){#versionLine{padding:10px 7px}}
+
+#kz .kzTitle{background:var(--blue);color:#fff;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:900;letter-spacing:.04em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-bottom:10px}
+#kz .kzScan{width:100%;margin-top:6px}
+#kz textarea{width:100%;font:12px Arial,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:4px}
+#kz .kzTw{overflow-x:auto;margin-top:6px}
+#kz table{width:100%;border-collapse:collapse;font-size:12px}
+#kz th,#kz td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#kz th.l,#kz td.l{text-align:left}#kz th{color:var(--muted);font-weight:700}
+#kz tbody tr{cursor:pointer}#kz tbody tr:hover{background:rgba(127,127,127,.12)}
+#kz .kzRow{display:grid;grid-template-columns:1fr auto;gap:6px}
+#kz #kzIn{text-transform:uppercase}
+#kz .kzHead{font-size:16px;margin:8px 0 4px}
+#kz .up{color:var(--green)}#kz .dn{color:var(--red)}#kz .am{color:var(--amber)}
+#kz .kzGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:3px 12px;font-size:13px;margin:4px 0}
+#kz .kzGrid .ok::before{content:"\2713  ";color:var(--green);font-weight:900}
+#kz .kzGrid .no::before{content:"\2717  ";color:var(--red);font-weight:900}
+#kz .kzGrid .na::before{content:"?  ";color:var(--muted);font-weight:900}
+#kz .kzNote{font-size:12px;color:var(--muted);margin:3px 0}
+#kz canvas{display:block;width:100%;height:300px;margin-top:6px}
+#kz details{margin-top:8px;font-size:12px;color:var(--muted)}
+#kz summary{cursor:pointer;font-weight:700}
+#kz input[type=file]{font-size:12px;text-align:left;font-weight:400;margin-top:4px}
+
+.app{align-content:start;max-width:1180px;min-width:0}
+#clockLabel{text-decoration:none}
+#clockLabel:hover{text-decoration:underline}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.nav a{min-width:0;padding:10px 3px;border-radius:7px;text-align:center;font-size:clamp(11px,1.9vw,15px);font-weight:900;letter-spacing:.3px;text-decoration:none;color:var(--text);white-space:nowrap;border:1px solid transparent}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+.nav a[aria-current="page"]{background:#1f2937;color:white;border-color:#1f2937}
+body.dark .nav a[aria-current="page"]{background:#0369a1;border-color:#0369a1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.private-content{display:grid;gap:6px;min-width:0}
+body.locked .app{display:grid}
+body.locked .private-content{display:none!important}
+#pinGate{position:static;inset:auto;z-index:auto;background:var(--bg);min-height:300px;padding:24px 10px;border:1px solid var(--line);border-radius:12px}
+.pinCard{margin:auto}
+body.dark .pinCard{background:#111827;color:#f8fafc;border-color:#334155}
+body.dark .pinSub{color:#94a3b8}
+#assetSections{display:grid;gap:6px}
+.ssi-wrap{display:grid;gap:10px;padding:10px}
+.ssi-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ssi-heading h2{font-size:16px;margin:0;font-weight:900}
+.feed-status{font-size:11px;font-weight:700;color:var(--muted)}
+.ssi-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ssi-summary .result{padding:12px 6px;min-width:0}
+.ssi-summary .v{font-size:clamp(15px,2.3vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ssi-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.ssi-table{min-width:1110px;width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ssi-table td,.ssi-table th{padding:10px 7px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:right;white-space:nowrap}
+.ssi-table td:last-child,.ssi-table th:last-child{border-right:0}
+.ssi-table thead th{background:var(--card);color:var(--muted);text-align:center;font-size:11px}
+.ssi-table tbody td:first-child,.ssi-table tfoot th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;font-weight:900}
+.ssi-table thead th:first-child{position:sticky;left:0;z-index:1}
+.ssi-table tfoot th{background:var(--card);font-weight:900}
+.ssi-table tbody tr:hover{background:rgba(125,125,125,.055)}
+.quote-tag{display:block;font-size:10px;color:var(--muted);font-weight:400;max-width:170px;white-space:normal;margin-top:3px;line-height:1.2}
+.quote-list{display:grid;gap:4px;font-size:11px;color:var(--muted);line-height:1.4}
+.empty-page{min-height:160px}
+@media(max-width:820px){.ssi-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ssi-wrap{padding:7px}.ssi-table td,.ssi-table th{padding:8px 6px}.nav a{padding:10px 2px}}
+@media(max-width:450px){.top{gap:6px}.titleClock{min-width:0}.clockWrap{gap:5px}#clockLabel{font-size:14px}#clock{font-size:clamp(36px,10.5vw,47px)}.actions button{font-size:11px;padding:7px}.actions{gap:4px}h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#clock,#clockLabel{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div class="app">
+  <div class="top">
+    <div class="titleClock">
+      <h1>Portfolio Capacity Monitor</h1>
+      <div class="clockWrap">
+        <a id="clockLabel" href="https://time.is/Hanoi" target="_blank" rel="noopener noreferrer" title="Xem giờ tại time.is">Hanoi</a>
+        <span id="clock"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" type="button">☾ Dark</button>
+      <button id="refreshBtn" type="button">↻ Refresh</button>
+      <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
+    </div>
+  </div>
+<div id="versionLine">Last updated: 21-12-2026 time 23-04</div>
+<nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html" aria-current="page">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
+<div id="pinGate">
+  <div class="pinCard">
+    <div class="pinTitle">MegaBot Access</div>
+    <div class="pinSub">Nhập mật khẩu PIN để xem tài khoản MegaBot</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN">
+    <button class="pinBtn" id="unlockBtn" type="button">Mở khóa</button>
+    <div id="pinMsg" role="alert"></div>
+  </div>
+</div>
+<div class="private-content">  <div id="errorBanner">LIVE FEED UNAVAILABLE – USING LAST VALID / MANUAL PRICE (CHECK MARKET BEFORE TRADING)</div>
+
+  <div class="indexSection" id="generalIndexSection">
+    <div class="indexTitle">GENERAL INDEX</div>
+    <div class="indexBody">
+      <div class="panel">
+        <div class="section" id="coreTitle"></div>
+        <div class="grid" id="coreGrid"></div>
+      </div>
+
+      <div class="generalResults">
+        <div class="result"><div class="k">Total MegaBot Purchase Value</div><div id="megaBotTotalBuyOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">Current portfolio value</div><div id="currentValueOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">NAV2</div><div id="nav2Out" class="v neutral">-</div></div>
+        <div class="result"><div class="k">Current net assets</div><div id="netWorthOut" class="v neutral">-</div></div>
+        <div class="result"><div class="k">Collateral ratio</div><div id="ratioOut" class="v">-</div></div>
+        <div class="result"><div class="k">Open P/L</div><div id="openPnlOut" class="v stressLow">-</div></div>
+        <div class="result"><div class="k">Total account P/L</div><div id="totalPnlOut" class="v stressLow">-</div></div>
+        <div class="result"><div class="k">Collateral to add / available to withdraw</div><div id="collateralCashOut" class="v">-</div></div>
+        <div class="result"><div class="k">Buying power (VND)</div><div id="bpOut" class="v">-</div></div>
+        <div class="result"><div class="k">Daily financing interest 0.045%</div><div id="dailyInterestOut" class="v warning">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="assetSections"></div>
+
+  <div id="status" class="footer"></div>
+  <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
+  <div id="source" class="footer">Official closing report 21/12/2026; prepared for 22/12/2026. MCH core 1,800 @122.511 (anchor 114.20); all other cores zero. Gross cost 220,520,000; purchase value 220,850,780; NAV1 60,169,626; reported NAV2 43,352,916; open P/L -16,816,710. One financing day deducted: 99,382.851 VND; prepared NAV2 43,253,533.149. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+</div>
+</div>
+<script>
+"use strict";
+(function(){
+
+/* ───────── Anti-framing (clickjacking) ───────── */
+try{ if(window.top!==window.self) throw 0; }
+catch(e){ document.documentElement.textContent=""; throw new Error("Framing blocked"); }
+
+/* ───────── Helpers ───────── */
+const $=id=>document.getElementById(id);
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,String(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function el(tag,props,...kids){
+  const e=document.createElement(tag);
+  if(props)for(const [k,v] of Object.entries(props)){
+    if(k==="class")e.className=v;
+    else if(k==="text")e.textContent=v;
+    else e.setAttribute(k,v);
+  }
+  for(const c of kids)if(c!=null)e.append(c);
+  return e;
+}
+function fmtMoney(n){
+  const sign=n<0?"-":"",x=Math.abs(n);
+  if(x>=1e9)return sign+(x/1e9).toFixed(3)+" B";
+  if(x>=1e6)return sign+(x/1e6).toFixed(1);
+  return Math.round(n).toLocaleString("en-US");
+}
+const fmtShares=n=>Math.max(0,Math.floor(n)).toLocaleString("en-US");
+const fmtMoneyFull=n=>Math.round(n).toLocaleString("en-US");
+const fmtK=v=>(Math.round(v)/1000).toFixed(3);
+function formatCacheAge(ms){
+  const sec=Math.floor(ms/1000);
+  if(sec<60)return sec+"s old";
+  const min=Math.floor(sec/60);
+  if(min<60)return min+"m old";
+  const hr=Math.floor(min/60);
+  if(hr<24)return hr+"h "+(min%60)+"m old";
+  const day=Math.floor(hr/24);
+  return day+"d "+(hr%24)+"h old";
+}
+const isLocked=()=>document.body.classList.contains("locked");
+
+/* ───────── Security settings ───────── */
+const PIN_HASH="2cec8cf0e321c284fa0c2ebef804aac18bf1cbb85546f89e7e3d0b6aa8b9d2cf";
+const AUTH_DATE_KEY="pcm_pin_ok_date";
+const FAIL_KEY="pcm_pin_fail";
+const MAX_FREE_TRIES=5;                 // wrong PINs allowed before a delay starts
+const IDLE_LOCK_MS=15*60*1000;          // auto-lock after 15 minutes without interaction
+const ALLOW_PROXY_FALLBACK=true;        // set false to never send price requests through a third-party proxy
+
+/* ───────── Account snapshot (official close 21/12/2026, prepared for 22/12/2026) ───────── */
+// Prior capital withdrawals (incl. 90,000,000 VND on 04/12/2026; total 105,000,000) are already
+// reflected in NET_DEPOSIT_CAPITAL and are not a loss.
+const NET_DEPOSIT_CAPITAL=1219100456.518321;
+const NAV1=60169626;
+const SNAPSHOT_TOTAL_BUY=220850780;     // MCH 220,520,000 gross + 0.15% buy fee
+const PRE_INTEREST_NAV2=43352916;       // reported NAV2 before one-day financing deduction
+const PRE_INTEREST_OPEN_PNL=-16816710;
+const PREPARED_INTEREST_DAYS=1;
+
+const BUY_FEE=0.0015;
+const SELL_FEE=0.0025;
+const DAILY_RATE=0.00045;
+const SETTLEMENT_DAYS=2;
+const SELL_NET_FACTOR=1-SELL_FEE;
+const MARK_TO_LIQUIDATION_FACTOR=SELL_NET_FACTOR*(1-DAILY_RATE*SETTLEMENT_DAYS);
+
+const PREPARED_TOTAL_INTEREST=SNAPSHOT_TOTAL_BUY*DAILY_RATE*PREPARED_INTEREST_DAYS;
+const SNAPSHOT_NAV2=PRE_INTEREST_NAV2-PREPARED_TOTAL_INTEREST;
+const SNAPSHOT_OPEN_PNL=PRE_INTEREST_OPEN_PNL-PREPARED_TOTAL_INTEREST;
+const REALIZED_PNL=NAV1-NET_DEPOSIT_CAPITAL;
+
+const REQUIRED_RATIO=0.20;
+const AUTO_REFRESH_MS=5000;
+
+/* Max-additional-shares tiles (key is used in element ids) */
+const TARGETS=[
+  {key:"",     ratio:REQUIRED_RATIO, label:(s,q)=>["Max additional "+s+" (20%) ",q]},
+  {key:"2025", ratio:0.2025, label:s=>["Max additional "+s+" at 20,25%"]},
+  {key:"205",  ratio:0.205,  label:s=>["Max "+s+" at 20.5% collateral"]},
+  {key:"21",   ratio:0.21,   label:s=>["Max "+s+" at 21% collateral"]},
+  {key:"22",   ratio:0.22,   label:s=>["Max "+s+" at 22% collateral"]},
+  {key:"23",   ratio:0.23,   label:s=>["Max "+s+" at 23% collateral"]},
+  {key:"24",   ratio:0.24,   label:s=>["Max "+s+" at 24% collateral"]},
+  {key:"25",   ratio:0.25,   label:s=>["Max "+s+" at 25% collateral"]}
+];
+
+/* ───────── Symbols: add a new symbol by adding one entry here ───────── */
+const SYMBOLS={
+  MCH:{
+    baseQty:1800, baseGross:220520000,        // core position and gross cost (before buy fee)
+    anchorK:114.20,                           // official close used as NAV anchor
+    initialK:114.20, initialLabel:"21/12 supplied close @114.20",
+    snapshotTs:Date.parse("2026-12-21T22:43:38+07:00"), // older cached prices are discarded
+    cacheKey:"megabot_mch_last_valid_v8", stepK:0.05, confirmedBuys:[]
+  },
+  VIC:{
+    baseQty:0, baseGross:0, anchorK:0,
+    initialK:0, initialLabel:"No confirmed VIC quote; wait for live or enter manually",
+    cacheKey:"megabot_vic_last_valid_v1", stepK:0.05, confirmedBuys:[]
+  },
+  FRT:{
+    baseQty:0, baseGross:0, anchorK:0,
+    initialK:0, initialLabel:"No confirmed FRT quote; wait for live or enter manually",
+    cacheKey:"megabot_frt_last_valid_v1", stepK:0.05, confirmedBuys:[]
+  }
+};
+const SYM_LIST=Object.keys(SYMBOLS);
+const lc=s=>s.toLowerCase();
+const manualOverride={};
+for(const s of SYM_LIST)manualOverride[s]=false;
+
+/* ───────── Build UI from config ───────── */
+function buildUI(){
+  $("coreTitle").textContent=SYM_LIST.join(" & ")+" CORE / LIVE PRICE";
+  const grid=$("coreGrid");
+  const sections=$("assetSections");
+  for(const s of SYM_LIST){
+    const c=SYMBOLS[s],l=lc(s);
+
+    // core + current price boxes
+    grid.append(
+      el("div",{class:"box"},
+        el("label",{for:"base"+s+"Qty",text:s+" core"}),
+        el("input",{id:"base"+s+"Qty",type:"number",value:c.baseQty,readonly:""}),
+        el("div",{class:"unit",text:c.baseQty>0?fmtShares(c.baseQty)+" @ "+fmtK(c.baseGross/c.baseQty):"0 @ -"})),
+      el("div",{class:"box"},
+        el("label",{for:l+"Price",text:"Current "+s+" price"}),
+        el("input",{id:l+"Price",type:"number",value:"",placeholder:"Last valid / live",step:c.stepK,min:"0",inputmode:"decimal"}),
+        el("div",{id:l+"Live",class:"live",text:"price not loaded"})));
+
+    // per-symbol section
+    const summary=el("div",{class:"assetSummary"},
+      ...[["Total "+s,"total"+s+"Out","v neutral"],
+          [s+" average cost","avg"+s+"CostOut","v neutral"],
+          [s+" current value",l+"CurrentValueOut","v neutral"],
+          [s+" market P/L",l+"MarketPnlOut","v"]].map(([k,id,cls])=>
+        el("div",{class:"result"},el("div",{class:"k",text:k}),el("div",{id,class:cls,text:"-"}))));
+
+    const lots=el("div",{class:"panel"},
+      el("div",{class:"section",text:"2 "+s+" BUY LOTS"}),
+      lotTable("Buy",s,"BUY"),
+      el("div",{class:"section",style:"margin-top:8px",text:"2 "+s+" SELL LOTS"}),
+      lotTable("Sell",s,"SELL"));
+
+    const results=el("div",{class:"assetResults"},
+      ...TARGETS.map(t=>{
+        const quote=t.key===""?el("span",{id:l+"MaxQuote"}):null;
+        return el("div",{class:"result maxAssetCard"},
+          el("div",{class:"k"},...t.label(s,quote)),
+          el("div",{id:l+"Buy"+t.key+"Out",class:"v",text:"-"}));
+      }));
+
+    sections.append(el("div",{class:"indexSection",id:l+"IndexSection"},
+      el("div",{class:"indexTitle",text:s+" INDEX"}),
+      el("div",{class:"indexBody"},summary,lots,results)));
+  }
+
+  document.querySelectorAll(".tradeQty,.tradePrice").forEach(inp=>{
+    inp.addEventListener("input",calc);
+    inp.addEventListener("focus",e=>e.target.select());
+  });
+}
+function lotTable(word,sym,side){
+  const c=SYMBOLS[sym],l=lc(sym);
+  const tbody=el("tbody",{id:l+word+"Rows"});
+  for(let i=1;i<=2;i++){
+    const preset=side==="BUY"?(c.confirmedBuys[i-1]||{qty:0,price:0}):{qty:0,price:0};
+    tbody.append(el("tr",null,
+      el("td",{class:"n",text:sym+" "+side+" "+i}),
+      el("td",null,el("input",{class:"tradeQty",id:l+word+"Qty"+i,type:"number",value:preset.qty,min:"0",step:"100",inputmode:"numeric","aria-label":sym+" "+side+" "+i+" quantity"})),
+      el("td",null,el("input",{class:"tradePrice",id:l+word+"Price"+i,type:"number",value:preset.price,min:"0",step:c.stepK,inputmode:"decimal","aria-label":sym+" "+side+" "+i+" price (k VND)"}))));
+  }
+  return el("table",{class:"buytable"},
+    el("thead",null,el("tr",null,
+      el("th",{text:"Symbol / lot"}),el("th",{text:word+" quantity"}),el("th",{text:word+" price (k)"}))),
+    tbody);
+}
+
+/* ───────── Theme ───────── */
+function applyTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+  $("themeBtn").textContent=theme==="dark"?"☀ Light":"☾ Dark";
+  store.set("theme",theme);
+}
+const toggleTheme=()=>applyTheme(document.body.classList.contains("dark")?"light":"dark");
+
+/* ───────── Persistent last-valid price cache (one implementation for every symbol) ───────── */
+function cacheKeys(s){const k=SYMBOLS[s].cacheKey;return {p:k+"_k",ts:k+"_ts",src:k+"_source"};}
+function cacheWrite(s,priceK,source){
+  const p=Number(priceK);
+  if(!Number.isFinite(p)||p<=0)return;
+  const k=cacheKeys(s);
+  store.set(k.p,p.toFixed(2));
+  store.set(k.ts,Date.now());
+  store.set(k.src,source);
+}
+function cacheRead(s){
+  const k=cacheKeys(s);
+  const p=Number(store.get(k.p)),ts=Number(store.get(k.ts));
+  if(!(Number.isFinite(p)&&p>0&&p<100000))return null;
+  const validTs=Number.isFinite(ts)&&ts>0?ts:Date.now();
+  return {price:p,ts:validTs,age:Math.max(0,Date.now()-validTs),source:store.get(k.src)||"last valid"};
+}
+function cacheBootstrap(s){
+  const c=SYMBOLS[s],k=cacheKeys(s);
+  const p=Number(store.get(k.p)),ts=Number(store.get(k.ts));
+  const stale=!(Number.isFinite(p)&&p>0)||(c.snapshotTs&&!(ts>=c.snapshotTs));
+  if(stale&&c.initialK>0){
+    store.set(k.p,c.initialK.toFixed(2));
+    store.set(k.ts,c.snapshotTs||Date.now());
+    store.set(k.src,c.initialLabel);
+  }
+}
+function setLive(s,text,cls){const n=$(lc(s)+"Live");n.textContent=text;n.className="live "+cls;}
+function restoreCache(s){
+  cacheBootstrap(s);
+  const cached=cacheRead(s),input=$(lc(s)+"Price");
+  if(cached){
+    input.value=cached.price.toFixed(2);
+    setLive(s,"LAST VALID "+cached.price.toFixed(2)+" · "+cached.source+" · "+formatCacheAge(cached.age),"neutral");
+  }else{
+    input.value="";
+    setLive(s,"NO LAST VALID PRICE · waiting for live "+s,"warning");
+  }
+}
+
+/* ───────── Calculation ───────── */
+let lastTotals={};
+let lastTotalBuy=SNAPSHOT_TOTAL_BUY;
+
+function priceInputK(s){
+  const n=Number($(lc(s)+"Price").value);
+  return Number.isFinite(n)&&n>0?n:SYMBOLS[s].initialK;
+}
+
+function computeSymbol(s,warnings){
+  const c=SYMBOLS[s],l=lc(s);
+  const pK=priceInputK(s),p=pK*1000;
+
+  function readTrade(side){
+    const out=[];
+    for(let i=1;i<=2;i++){
+      const w=side==="BUY"?"Buy":"Sell";
+      const q=Number($(l+w+"Qty"+i).value);
+      const tpK=Number($(l+w+"Price"+i).value);
+      if(q===0){out.push({q:0,pK:0});continue;}
+      if(!Number.isFinite(q)||q<0||!Number.isInteger(q)||!Number.isFinite(tpK)||tpK<=0){
+        warnings.push(s+" "+side+" "+i+": enter a valid quantity and execution price (k VND); order ignored.");
+        out.push({q:0,pK:0});continue;
+      }
+      if(!(p>0)){
+        warnings.push(s+" "+side+" "+i+": enter a valid current price first; order ignored.");
+        out.push({q:0,pK:0});continue;
+      }
+      out.push({q,pK:tpK});
+    }
+    return out;
+  }
+
+  // BUY lots
+  let extraQty=0,extraGross=0;
+  for(const {q,pK:tp} of readTrade("BUY")){extraQty+=q;extraGross+=q*tp*1000;}
+  const preSellQty=c.baseQty+extraQty;
+  const preSellGross=c.baseGross+extraGross;
+  const preSellAvg=preSellQty>0?preSellGross/preSellQty:0;
+
+  // SELL lots, applied sequentially and capped at holdings
+  let sellQty=0,sellExecAdj=0,capacity=preSellQty,requestedSell=0;
+  for(const {q:req,pK:tp} of readTrade("SELL")){
+    requestedSell+=req;
+    const q=Math.min(req,capacity);
+    capacity-=q;sellQty+=q;
+    if(q>0&&tp>0)sellExecAdj+=q*((tp*1000)-p)*MARK_TO_LIQUIDATION_FACTOR;
+  }
+  if(requestedSell>preSellQty)warnings.push(s+" sell quantity capped at "+fmtShares(preSellQty)+".");
+
+  const totalQty=Math.max(0,preSellQty-sellQty);
+  const gross=Math.max(0,preSellGross-sellQty*preSellAvg);
+  const currentValue=totalQty*p;
+
+  // P/L contribution versus the official snapshot
+  const movePnl=c.baseQty*(p-c.anchorK*1000)*MARK_TO_LIQUIDATION_FACTOR;
+  const extraBuyCost=extraGross*(1+BUY_FEE);
+  const extraSellNet=extraQty*p*SELL_NET_FACTOR;
+  const extraPnl=extraSellNet-extraBuyCost-extraBuyCost*DAILY_RATE-extraSellNet*DAILY_RATE*SETTLEMENT_DAYS;
+
+  return {
+    p,totalQty,gross,currentValue,
+    buyValue:gross*(1+BUY_FEE),
+    avgCost:totalQty>0?gross/totalQty:0,
+    marketPnl:currentValue-gross,
+    pnlDelta:movePnl+extraPnl+sellExecAdj
+  };
+}
+
+function calc(){
+  const warnings=[];
+  const R={};
+  let totalBuy=0,currentValue=0,pnlDelta=0;
+  for(const s of SYM_LIST){
+    R[s]=computeSymbol(s,warnings);
+    totalBuy+=R[s].buyValue;
+    currentValue+=R[s].currentValue;
+    pnlDelta+=R[s].pnlDelta;
+  }
+  lastTotalBuy=totalBuy;
+  for(const s of SYM_LIST)lastTotals[s]=R[s].totalQty;
+
+  const openPnl=SNAPSHOT_OPEN_PNL+pnlDelta;
+  const nav2=SNAPSHOT_NAV2+pnlDelta;
+  const totalPnl=REALIZED_PNL+openPnl;
+  const netWorth=NET_DEPOSIT_CAPITAL+totalPnl;
+  const ratio=totalBuy>0?nav2/totalBuy:0;
+  const buyingPower=5*nav2-totalBuy;
+  const collateralCashHeadroom=nav2-REQUIRED_RATIO*totalBuy;
+  const collateralCashAmount=Math.abs(collateralCashHeadroom);
+
+  // Max additional shares: bounded by collateral headroom and by buying power.
+  function maxAdditionalAtTarget(price,target){
+    if(!Number.isFinite(price)||price<=0||!Number.isFinite(nav2)||!Number.isFinite(totalBuy)||target<=0)return 0;
+    const cost=price*(1+BUY_FEE);
+    const liquidation=price*MARK_TO_LIQUIDATION_FACTOR;
+    const drag=cost*(1+DAILY_RATE)-liquidation;
+    const headroom=nav2-target*totalBuy;
+    const denominator=target*cost+drag;
+    if(headroom<=0||denominator<=0)return 0;
+    const ratioLimit=Math.floor(headroom/denominator);
+    const powerLimit=Math.floor(Math.max(0,buyingPower)/cost);
+    return Math.max(0,Math.min(ratioLimit,powerLimit));
+  }
+
+  const maxBy={};
+  for(const s of SYM_LIST){
+    const r=R[s],l=lc(s);
+    $("total"+s+"Out").textContent=fmtShares(r.totalQty);
+    $("avg"+s+"CostOut").textContent=fmtK(r.avgCost);
+    $(l+"CurrentValueOut").textContent=fmtMoneyFull(r.currentValue);
+    $(l+"MarketPnlOut").textContent=fmtMoneyFull(r.marketPnl);
+    $(l+"MarketPnlOut").className="v "+(r.marketPnl>=0?"positive":"negative");
+    $(l+"MaxQuote").textContent=r.p>0?"@ "+(r.p/1000).toFixed(2)+"k":"(no price)";
+    maxBy[s]={};
+    for(const t of TARGETS){
+      const v=maxAdditionalAtTarget(r.p,t.ratio);
+      maxBy[s][t.key]=v;
+      const node=$(l+"Buy"+t.key+"Out");
+      node.textContent=fmtShares(v);
+      node.className="v "+(v>0?"positive":"negative");
+    }
+  }
+
+  $("megaBotTotalBuyOut").textContent=fmtMoneyFull(totalBuy);
+  $("currentValueOut").textContent=fmtMoneyFull(currentValue);
+  $("nav2Out").textContent=fmtMoneyFull(nav2);
+  $("openPnlOut").textContent=fmtMoney(openPnl);
+  $("totalPnlOut").textContent=fmtMoney(totalPnl);
+  $("netWorthOut").textContent=fmtMoneyFull(netWorth);
+  $("openPnlOut").className="v stressLow "+(openPnl>=0?"positive":"negative");
+  $("totalPnlOut").className="v stressLow "+(totalPnl>=0?"positive":"negative");
+  $("ratioOut").textContent=(ratio*100).toFixed(2)+"%";
+  $("ratioOut").className="v "+(ratio>=REQUIRED_RATIO?"positive":"negative");
+  const cash=$("collateralCashOut");
+  if(collateralCashHeadroom>0.5){cash.textContent="+"+fmtMoneyFull(collateralCashAmount);cash.className="v positive";}
+  else if(collateralCashHeadroom<-0.5){cash.textContent="-"+fmtMoneyFull(collateralCashAmount);cash.className="v negative";}
+  else{cash.textContent="0";cash.className="v neutral";}
+  $("bpOut").textContent=fmtMoneyFull(buyingPower);
+  $("bpOut").className="v "+(buyingPower>=0?"positive":"negative");
+  $("dailyInterestOut").textContent=fmtMoneyFull(totalBuy*DAILY_RATE);
+
+  // Status line (built with DOM nodes, never innerHTML)
+  const status=$("status");
+  status.replaceChildren();
+  const bold=t=>el("b",{text:t});
+  const warningText=warnings.length?" "+warnings.join(" "):"";
+  if(ratio<REQUIRED_RATIO){
+    const shortfall=REQUIRED_RATIO*totalBuy-nav2;
+    status.append("Approximately ",bold(fmtMoney(shortfall))," is needed to restore the collateral ratio to 20%."+warningText);
+  }else{
+    const line=(label,key)=>{
+      status.append(label);
+      SYM_LIST.forEach((s,i)=>{
+        status.append((i?" | ":"")+s+" ",bold(fmtShares(maxBy[s][key])));
+      });
+    };
+    line("Max additional at 20%: ","");
+    status.append(". ");
+    line("At 20,25%: ","2025");
+    status.append("."+warningText);
+  }
+}
+
+/* ───────── Price feeds ───────── */
+async function fetchJsonAttempt(url,timeoutMs){
+  const controller=new AbortController();
+  let timer;
+  try{
+    return await Promise.race([
+      (async()=>{
+        const r=await fetch(url,{cache:"no-store",signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",
+          headers:{Accept:"application/json,text/plain,*/*"}});
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        return await r.json();
+      })(),
+      new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error("Request timeout"));},timeoutMs);})
+    ]);
+  }finally{clearTimeout(timer);}
+}
+async function fetchJson(url){
+  try{return await fetchJsonAttempt(url,4000);}
+  catch(e){
+    if(!ALLOW_PROXY_FALLBACK)throw e;
+    return await fetchJsonAttempt("https://api.allorigins.win/raw?url="+encodeURIComponent(url),5000);
+  }
+}
+function vnMarketDate(now=new Date()){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
+  const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return {date:d.year+"-"+d.month+"-"+d.day,weekday:d.weekday,minutes:Number(d.hour)*60+Number(d.minute)};
+}
+function tradeDate(row){
+  const d=String(row.TD??row.tradingDate??row.tradeDate??"").trim();
+  const m=d.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if(m)return m[3]+"-"+m[2]+"-"+m[1];
+  const iso=(d||String(row.t??row.timestamp??"")).match(/^\d{4}-\d{2}-\d{2}/);
+  return iso?iso[0]:null;
+}
+// A prior-session quote must not masquerade as today's live trade.
+function isStaleDate(date){
+  const market=vnMarketDate();
+  return !!date&&(date>market.date||(date<market.date&&!["Sat","Sun"].includes(market.weekday)&&market.minutes>=540));
+}
+async function fetchKBS(symbol){
+  const url="https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/"
+    +encodeURIComponent(symbol)+"?page=1&limit=1&_="+Date.now();
+  const j=await fetchJson(url);
+  const row=Array.isArray(j?.data)&&j.data.length?j.data[0]:null;
+  if(!row)throw new Error("KBS no data");
+  if(row.SB&&String(row.SB).toUpperCase()!==symbol)throw new Error("KBS wrong symbol");
+  let p=Number(String(row.FMP??row.price??row.matchPrice??"").replace(/,/g,""));
+  if(!Number.isFinite(p)||p<=0)throw new Error("KBS bad price");
+  if(p<1000)p*=1000;
+  if(p<100||p>10000000)throw new Error("KBS price out of range");
+  const date=tradeDate(row);
+  if(isStaleDate(date))throw new Error("KBS old/invalid trade date "+date);
+  return {price:p/1000,source:"KBS"+(date?" "+date+(row.FT?" "+row.FT:""):" (trade time unavailable)"),verified:!!date};
+}
+function collectObjects(x,out=[],depth=0){
+  if(!x||typeof x!=="object"||depth>12||out.length>5000)return out;
+  if(Array.isArray(x)){for(const v of x)collectObjects(v,out,depth+1);}
+  else{out.push(x);for(const k of Object.keys(x))collectObjects(x[k],out,depth+1);}
+  return out;
+}
+function readSymbol(obj){
+  const keys=["symbol","Symbol","code","Code","stockCode","StockCode","ticker","Ticker","MaCK","mack","SB","stockSymbol","StockSymbol","Stock"];
+  for(const k of keys)if(obj[k]!=null)return String(obj[k]).toUpperCase();
+  return "";
+}
+function readPrice(obj){
+  const keys=["matchPrice","MatchPrice","FMP","GiaKhop","giaKhop","lastMatchedPrice","LastMatchedPrice","currentPrice","CurrentPrice","lastPrice","LastPrice","price","Price","GiaHienTai","giaHienTai","closePrice","ClosePrice","close","Close"];
+  for(const k of keys){
+    if(obj[k]!=null){
+      let v=typeof obj[k]==="string"?Number(obj[k].replace(/,/g,"")):Number(obj[k]);
+      if(Number.isFinite(v)&&v>0){
+        if(v<1000)v*=1000;
+        if(v>=100&&v<=10000000)return v/1000;
+      }
+    }
+  }
+  return null;
+}
+async function fetchCafeF(symbol){
+  const url="https://cafef.vn/du-lieu/Ajax/PageNew/RealtimePricesHeader.ashx?symbols="
+    +encodeURIComponent(symbol)+"&_="+Date.now();
+  const j=await fetchJson(url);
+  for(const o of collectObjects(j)){
+    const p=readPrice(o);
+    if(readSymbol(o)===symbol&&p){
+      const date=tradeDate(o);
+      if(isStaleDate(date))continue;
+      return {price:p,source:"CafeF"+(date?" "+date:" (quote time unavailable)"),verified:!!date};
+    }
+  }
+  throw new Error("CafeF parse fail for "+symbol);
+}
+async function getPrice(symbol){
+  const sym=String(symbol||"").toUpperCase();
+  if(!SYMBOLS[sym])throw new Error("Unknown symbol");   // only configured tickers are ever requested
+  let kbsError,cafeError;
+  try{return await fetchKBS(sym);}catch(e){kbsError=e;}
+  try{return await fetchCafeF(sym);}catch(e){cafeError=e;}
+  throw new Error("KBS: "+kbsError.message+" | CafeF: "+cafeError.message);
+}
+
+/* One loader for every symbol */
+async function loadSymbol(s,res){
+  const c=SYMBOLS[s],l=lc(s),input=$(l+"Price");
+  try{
+    const x=await getPrice(s);
+    const tag=(x.verified?"LIVE ":"QUOTE ")+x.source;
+    input.value=x.price.toFixed(2);
+    cacheWrite(s,x.price,tag);
+    manualOverride[s]=false;
+    setLive(s,tag+" "+x.price.toFixed(2),x.verified?"positive":"warning");
+    $(l+"Live").title=x.source;
+    res[s]={ok:true,text:s+" "+tag+" "+input.value};
+  }catch(e){
+    $(l+"Live").title=String(e.message||e);
+    const cached=cacheRead(s),current=Number(input.value);
+    if(manualOverride[s]&&Number.isFinite(current)&&current>0){
+      setLive(s,"MANUAL "+current.toFixed(2)+" · live feed unavailable","warning");
+      res[s]={ok:false,text:s+" MANUAL "+input.value};
+    }else if(cached){
+      input.value=cached.price.toFixed(2);
+      setLive(s,"LAST VALID "+cached.price.toFixed(2)+" · "+cached.source+" · "+formatCacheAge(cached.age),"warning");
+      res[s]={ok:false,text:s+" LAST VALID "+input.value+" ("+cached.source+", "+formatCacheAge(cached.age)+")"};
+    }else if(c.initialK>0){
+      input.value=c.initialK.toFixed(2);
+      setLive(s,"ANCHOR "+c.initialK.toFixed(2)+" | NO LIVE PRICE · enter manual "+s+" price","warning");
+      res[s]={ok:false,text:s+" ANCHOR "+input.value};
+    }else{
+      input.value="";
+      setLive(s,"NO LAST VALID PRICE · enter manual "+s+" price","warning");
+      res[s]={ok:false,text:s+" awaiting live/manual price"};
+    }
+  }
+  calc();
+}
+
+let loading=false;
+async function loadPrices(){
+  if(loading||isLocked())return;        // no network activity while the page is locked
+  loading=true;
+  const btn=$("refreshBtn");
+  btn.disabled=true;
+  btn.textContent="Loading...";
+  const res={};
+  try{
+    await Promise.allSettled(SYM_LIST.map(s=>loadSymbol(s,res)));
+    calc();
+    const feedOk=SYM_LIST.every(s=>(res[s]&&res[s].ok)||lastTotals[s]===0);
+    $("errorBanner").classList.toggle("show",!feedOk);
+
+    const t=new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    const cores=SYM_LIST.filter(s=>SYMBOLS[s].baseQty>0)
+      .map(s=>s+" core "+fmtShares(SYMBOLS[s].baseQty)+", anchor "+SYMBOLS[s].anchorK.toFixed(2)).join("; ");
+    $("source").textContent="Checked "+t+" | "
+      +SYM_LIST.map(s=>res[s]?res[s].text:s+" awaiting").join(" | ")
+      +" | "+SYM_LIST.map(s=>"Total "+s+": "+fmtShares(lastTotals[s])).join(" | ")
+      +" | MegaBot purchase value: "+fmtMoneyFull(lastTotalBuy)
+      +" | Daily interest at 0.045%: "+fmtMoney(lastTotalBuy*DAILY_RATE)
+      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 21/12/2026; prepared for 22/12/2026: "+cores
+      +". NAV1 "+fmtMoneyFull(NAV1)+"; one financing day deducted: "+fmtMoneyFull(PREPARED_TOTAL_INTEREST)
+      +"; prepared anchor NAV2 "+fmtMoneyFull(SNAPSHOT_NAV2)+". Prior capital withdrawal retained.";
+  }finally{
+    btn.disabled=false;
+    btn.textContent="↻ Refresh";
+    loading=false;
+  }
+}
+
+/* ───────── PIN gate ───────── */
+let midnightTimer=null,idleTimer=null,lockCountdown=null;
+
+function localDateKey(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+async function sha256Hex(s){
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function safeEqual(a,b){
+  if(a.length!==b.length)return false;
+  let d=0;
+  for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
+  return d===0;
+}
+function readFail(){
+  try{const o=JSON.parse(store.get(FAIL_KEY)||"{}");return {n:Math.max(0,Number(o.n)||0),until:Number(o.until)||0};}
+  catch(e){return {n:0,until:0};}
+}
+function registerFail(){
+  const f=readFail();
+  f.n++;
+  if(f.n>=MAX_FREE_TRIES)f.until=Date.now()+Math.min(15*60*1000,30000*Math.pow(2,f.n-MAX_FREE_TRIES));
+  store.set(FAIL_KEY,JSON.stringify(f));
+}
+function showLockoutCountdown(){
+  clearInterval(lockCountdown);
+  const msg=$("pinMsg"),btn=$("unlockBtn");
+  const tick=()=>{
+    const left=Math.ceil(Math.max(0,readFail().until-Date.now())/1000);
+    if(left<=0){clearInterval(lockCountdown);msg.textContent="";btn.disabled=false;return;}
+    btn.disabled=true;
+    msg.textContent="Too many attempts. Try again in "+left+"s";
+  };
+  tick();
+  lockCountdown=setInterval(tick,1000);
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(!isLocked())idleTimer=setTimeout(()=>lockPage(),IDLE_LOCK_MS);
+}
+function scheduleMidnightReset(){
+  clearTimeout(midnightTimer);
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,100);
+  midnightTimer=setTimeout(()=>{store.del(AUTH_DATE_KEY);lockPage(false);scheduleMidnightReset();},next-now);
+}
+async function unlockPage(){
+  const input=$("pinInput"),msg=$("pinMsg");
+  if(readFail().until>Date.now()){showLockoutCountdown();return;}
+  if(!(window.crypto&&crypto.subtle)){msg.textContent="Secure context (HTTPS) required.";return;}
+  const entered=(input.value||"").trim();
+  input.value="";
+  if(safeEqual(await sha256Hex(entered),PIN_HASH)){
+    store.set(AUTH_DATE_KEY,localDateKey());
+    store.del(FAIL_KEY);
+    document.body.classList.remove("locked");
+    msg.textContent="";
+    scheduleMidnightReset();
+    resetIdle();
+    loadPrices();
+  }else{
+    registerFail();
+    if(readFail().until>Date.now())showLockoutCountdown();
+    else msg.textContent="Incorrect PIN";
+    input.focus();
+  }
+}
+function lockPage(clearDailyAuth=true){
+  if(clearDailyAuth)store.del(AUTH_DATE_KEY);
+  clearTimeout(idleTimer);
+  document.body.classList.add("locked");
+  const input=$("pinInput");
+  $("pinMsg").textContent="";
+  input.value="";
+  setTimeout(()=>input.focus(),50);
+  if(readFail().until>Date.now())showLockoutCountdown();
+}
+function initPinGate(){
+  lockPage(true);
+  scheduleMidnightReset();
+}
+
+/* ───────── Clock (local, Asia/Ho_Chi_Minh; no third-party script) ───────── */
+const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+function tickClock(){$("clock").textContent=clockFmt.format(new Date());}
+
+/* ───────── Init ───────── */
+buildUI();
+applyTheme(store.get("theme")==="dark"?"dark":"light");
+SYM_LIST.forEach(restoreCache);
+for(const s of SYM_LIST){
+  const input=$(lc(s)+"Price");
+  input.addEventListener("input",()=>{
+    manualOverride[s]=true;
+    setLive(s,"MANUAL "+input.value,"neutral");
+    calc();
+  });
+  input.addEventListener("focus",e=>e.target.select());
+}
+$("themeBtn").addEventListener("click",toggleTheme);
+$("refreshBtn").addEventListener("click",loadPrices);
+$("lockBtn").addEventListener("click",()=>lockPage());
+$("unlockBtn").addEventListener("click",unlockPage);
+$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlockPage();});
+["pointerdown","keydown","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));
+tickClock();
+setInterval(tickClock,1000);
+initPinGate();
+calc();
+loadPrices();
+setInterval(loadPrices,AUTO_REFRESH_MS);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadPrices();});
+window.addEventListener("online",loadPrices);
+})();
+</script>
+</body>
+</html>
