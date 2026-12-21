@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aK5pKlTS7r5VLDGXzHfUuFCT5qOSVJ+4tOqqoJqcuxQ='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bP+HkQuvNJhlVfa2n8jpTd4uZtTpaUvFZJJ3YfR4EXU='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -175,7 +175,7 @@ body.locked #pinGate{display:flex}
 .app{align-content:start;max-width:1180px;min-width:0}
 #clockLabel{text-decoration:none}
 #clockLabel:hover{text-decoration:underline}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .nav a{min-width:0;padding:10px 3px;border-radius:7px;text-align:center;font-size:clamp(11px,1.9vw,15px);font-weight:900;letter-spacing:.3px;text-decoration:none;color:var(--text);white-space:nowrap;border:1px solid transparent}
 .nav a:hover{border-color:var(--blue);color:var(--blue)}
 .nav a[aria-current="page"]{background:#1f2937;color:white;border-color:#1f2937}
@@ -197,7 +197,7 @@ body.dark .pinSub{color:#94a3b8}
 .ssi-summary .result{padding:12px 6px;min-width:0}
 .ssi-summary .v{font-size:clamp(15px,2.3vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ssi-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
-.ssi-table{min-width:1110px;width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ssi-table{min-width:760px;width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 .ssi-table td,.ssi-table th{padding:10px 7px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:right;white-space:nowrap}
 .ssi-table td:last-child,.ssi-table th:last-child{border-right:0}
 .ssi-table thead th{background:var(--card);color:var(--muted);text-align:center;font-size:11px}
@@ -211,9 +211,26 @@ body.dark .pinSub{color:#94a3b8}
 @media(max-width:820px){.ssi-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ssi-wrap{padding:7px}.ssi-table td,.ssi-table th{padding:8px 6px}.nav a{padding:10px 2px}}
 @media(max-width:450px){.top{gap:6px}.titleClock{min-width:0}.clockWrap{gap:5px}#clockLabel{font-size:14px}#clock{font-size:clamp(36px,10.5vw,47px)}.actions button{font-size:11px;padding:7px}.actions{gap:4px}h1{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#clock,#clockLabel{animation:none}*{transition:none!important}}
+
+/* Session lock: protect the home interface from casual viewing. */
+body.home-locked .app{display:none!important}
+#homeGate{display:none;width:100%;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:16px}
+body.home-locked #homeGate{display:flex}
+#homeGate .pinCard{width:min(360px,100%);text-align:center}
+#homePin{font-size:26px;letter-spacing:7px;border-radius:10px;padding:10px}
+#homeMsg{font-size:12px;color:var(--red);min-height:18px;margin-top:9px}
 </style>
 </head>
-<body>
+<body class="home-locked">
+<div id="homeGate">
+  <div class="pinCard">
+    <div class="pinTitle">Portfolio Capacity Monitor</div>
+    <div class="pinSub">Nhập mật khẩu để đăng nhập</div>
+    <input id="homePin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Mật khẩu đăng nhập">
+    <button class="pinBtn" id="homeUnlock" type="button">Đăng nhập</button>
+    <div id="homeMsg" role="alert" aria-live="polite"></div>
+  </div>
+</div>
 <div class="app">
   <div class="top">
     <div class="titleClock">
@@ -229,8 +246,8 @@ body.dark .pinSub{color:#94a3b8}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 21-12-2026 time 23-04</div>
-<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
+<div id="versionLine">Last updated: 21-12-2026 time 23-24</div>
+<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
   <div class="indexTitle">TÌNH TRẠNG TÀI KHOẢN SSI</div>
@@ -244,16 +261,13 @@ body.dark .pinSub{color:#94a3b8}
     </div>
     <div class="ssi-table-wrap" tabindex="0" aria-label="Bảng danh mục SSI, vuốt ngang để xem thêm">
       <table class="ssi-table">
-        <thead>
-          <tr><th rowspan="2" scope="col">Mã CK</th><th rowspan="2" scope="col">Tổng KL</th><th rowspan="2" scope="col">KLGD</th><th colspan="3" scope="colgroup">Mua chờ về</th><th colspan="3" scope="colgroup">Bán chờ giao</th><th rowspan="2" scope="col">Giá vốn</th><th rowspan="2" scope="col">Giá TT</th><th rowspan="2" scope="col">Vốn</th><th rowspan="2" scope="col">Giá trị TT</th><th rowspan="2" scope="col">Lãi/Lỗ</th><th rowspan="2" scope="col">Lãi/Lỗ (%)</th></tr>
-          <tr><th>T0</th><th>T1</th><th>T2</th><th>T0</th><th>T1</th><th>T2</th></tr>
-        </thead>
+        <thead><tr><th scope="col">Mã CK</th><th scope="col">Tổng KL</th><th scope="col">KLGD</th><th scope="col">Giá vốn</th><th scope="col">Giá TT</th><th scope="col">Vốn</th><th scope="col">Giá trị TT</th><th scope="col">Lãi/Lỗ</th><th scope="col">Lãi/Lỗ (%)</th></tr></thead>
         <tbody id="ssiRows"></tbody>
-        <tfoot><tr><th colspan="11" scope="row">Tổng danh mục</th><th id="ssiTotalCost"></th><th id="ssiTotalValue"></th><th id="ssiTotalPnl"></th><th id="ssiTotalPct"></th></tr></tfoot>
+        <tfoot><tr><th colspan="5" scope="row">Tổng danh mục</th><th id="ssiTotalCost"></th><th id="ssiTotalValue"></th><th id="ssiTotalPnl"></th><th id="ssiTotalPct"></th></tr></tfoot>
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Số lượng, giá vốn và lượng chờ về lấy từ báo cáo SSI ngày 21/12/2026. Chỉ giá thị trường và lãi/lỗ được tự tính lại; không kết nối tài khoản SSI. Tự tải báo giá 5 giây/lần khi trang đang mở. Dữ liệu có thể trễ; nếu không lấy được giá mới, giữ giá gần nhất hoặc giá gốc.</div>
+    <div class="footer">Số lượng và giá vốn theo báo cáo SSI ngày 21/12/2026. Giá thị trường và lãi/lỗ tự cập nhật. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -268,13 +282,13 @@ const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const applyTheme=t=>{document.body.classList.toggle("dark",t==="dark");$("themeBtn").textContent=t==="dark"?"☀ Light":"☾ Dark";set("theme",t)};
 applyTheme(get("theme")==="dark"?"dark":"light");
 $("themeBtn").addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
-$("lockBtn").addEventListener("click",()=>{try{localStorage.removeItem("pcm_pin_ok_date")}catch{};location.href="megabot.html"});
+
 const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
 const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
 
 const POSITIONS=[
-  {symbol:"FPT",qty:12001,available:12001,buyPending:[0,0,0],sellPending:[0,0,0],avg:46057,cost:552730057,anchor:47050},
-  {symbol:"MCH",qty:700,available:0,buyPending:[0,700,0],sellPending:[0,0,0],avg:114529,cost:80170300,anchor:114200}
+  {symbol:"FPT",qty:12001,available:12001,avg:46057,cost:552730057,anchor:47050},
+  {symbol:"MCH",qty:700,available:0,avg:114529,cost:80170300,anchor:114200}
 ];
 const SNAPSHOT="2026-12-21";
 const ALLOW_PROXY_FALLBACK=true;
@@ -301,7 +315,6 @@ function render(){
     const q=quoteMap[p.symbol],v=p.qty*q.price,pl=v-p.cost;
     cost+=p.cost;value+=v;
     const row=document.createElement("tr");cell(row,p.symbol);cell(row,fmt(p.qty));cell(row,qty(p.available));
-    [...p.buyPending,...p.sellPending].forEach(n=>cell(row,qty(n)));
     cell(row,fmt(p.avg));const price=cell(row,fmt(q.price),color(pl));const tag=document.createElement("span");tag.className="quote-tag";tag.textContent=q.state+" · "+q.source;price.append(tag);
     cell(row,fmt(p.cost));cell(row,fmt(v));cell(row,signed(pl),color(pl));cell(row,ratio(pl,p.cost),color(pl));body.append(row);
   }
@@ -344,9 +357,13 @@ function tradeDate(row){
   return iso?iso[0]:null;
 }
 // A prior-session quote must not masquerade as today's live trade.
+function inTradingWindow(now=new Date()){
+  const market=vnMarketDate(now);
+  return !["Sat","Sun"].includes(market.weekday)&&((market.minutes>=540&&market.minutes<690)||(market.minutes>=780&&market.minutes<=900));
+}
 function isStaleDate(date){
   const market=vnMarketDate();
-  return !!date&&(date>market.date||(date<market.date&&!["Sat","Sun"].includes(market.weekday)&&market.minutes>=540));
+  return !!date&&(date>market.date||date<SNAPSHOT||(inTradingWindow()&&date<market.date));
 }
 async function fetchKBS(symbol){
   const url="https://kbbuddywts.kbsec.com.vn/iis-server/investment/trade/history/"
@@ -360,7 +377,7 @@ async function fetchKBS(symbol){
   if(p<1000)p*=1000;
   if(p<100||p>10000000)throw new Error("KBS price out of range");
   const date=tradeDate(row);
-  if(isStaleDate(date))throw new Error("KBS old/invalid trade date "+date);
+  if(!date||isStaleDate(date))throw new Error("KBS old/invalid trade date "+date);
   return {price:p/1000,source:"KBSV"+(date?" "+date+(row.FT?" "+row.FT:""):" (không có giờ khớp)"),verified:!!date&&!!row.FT,date:date||null};
 }
 function collectObjects(x,out=[],depth=0){
@@ -395,7 +412,7 @@ async function fetchCafeF(symbol){
     const p=readPrice(o);
     if(readSymbol(o)===symbol&&p){
       const date=tradeDate(o);
-      if(isStaleDate(date))continue;
+      if(!date||isStaleDate(date))continue;
       return {price:p,source:"CafeF"+(date?" "+date:" (không có ngày báo giá)"),verified:false,date:date||null};
     }
   }
@@ -412,8 +429,53 @@ async function getPrice(symbol){
 
 
 let loading=false;
-async function refresh(){
-  if(loading||document.hidden)return;
+let unlocked=false;
+let attempts=0,blockedUntil=0;
+const HOME_SESSION="pcm_home_session_v1";
+const HOME_HASH="75992a5ac67ff644d3063976c2effd10bdd93fcc109798e3d5c1acf2e530d01a";
+let lastCheck="";
+const inSession=()=>{try{return sessionStorage.getItem(HOME_SESSION)==="yes"}catch{return false}};
+function lockHome(){
+  unlocked=false;
+  try{sessionStorage.removeItem(HOME_SESSION);localStorage.removeItem("pcm_pin_ok_date")}catch{}
+  document.body.classList.add("home-locked");
+  $("homePin").value="";
+  $("homeMsg").textContent="";
+  $("homePin").focus();
+}
+function openHome(){
+  unlocked=true;attempts=0;
+  try{sessionStorage.setItem(HOME_SESSION,"yes")}catch{}
+  document.body.classList.remove("home-locked");
+  $("homePin").value="";$("homeMsg").textContent="";
+  render();updateSessionLabel();refresh(true);
+}
+async function login(){
+  if(unlocked)return;
+  if(Date.now()<blockedUntil){$("homeMsg").textContent="Thử lại sau "+Math.ceil((blockedUntil-Date.now())/1000)+" giây.";return}
+  const input=$("homePin");const val=input.value.trim();input.value="";
+  if(!window.crypto?.subtle){$("homeMsg").textContent="Cần mở tệp bằng trình duyệt hiện đại hoặc HTTPS.";return}
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(val));
+  const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===HOME_HASH){openHome();return}
+  attempts++;
+  if(attempts>=5){blockedUntil=Date.now()+30000;attempts=0;$("homeMsg").textContent="Sai nhiều lần. Thử lại sau 30 giây."}
+  else $("homeMsg").textContent="Mật khẩu không đúng.";
+  input.focus();
+}
+function updateSessionLabel(){
+  if(!unlocked||loading)return;
+  if(!inTradingWindow()){
+    $("ssiFeed").textContent="Ngoài khung giờ giao dịch · giữ báo giá gần nhất"+(lastCheck?" · kiểm tra lúc "+lastCheck:"");
+    $("ssiFeed").className="feed-status";
+  }else if(!$("ssiFeed").textContent||$("ssiFeed").textContent.startsWith("Ngoài khung")){
+    $("ssiFeed").textContent="Trong khung giờ giao dịch · đang chờ báo giá";
+    $("ssiFeed").className="feed-status";
+  }
+}
+async function refresh(force=false){
+  if(!unlocked||loading||document.hidden)return;
+  if(!force&&!inTradingWindow()){updateSessionLabel();return}
   loading=true;const btn=$("refreshBtn");btn.disabled=true;btn.textContent="Loading...";
   const res=await Promise.allSettled(POSITIONS.map(async p=>{
     try{
@@ -421,8 +483,8 @@ async function refresh(){
       // Do not overwrite a newer dated quote or the supplied reference with an older trade.
       const current=quoteMap[p.symbol];
       if(x.date&&x.date<(current.date||SNAPSHOT))throw new Error("Báo giá cũ");
-      if(!x.date&&current.date>SNAPSHOT)throw new Error("Báo giá không có ngày");
-      const q={price:Math.round(x.price*1000),source:x.source,verified:x.verified,date:x.date,state:x.verified?"Báo giá KBSV":"Báo giá chưa xác minh giờ"};
+      if(!x.date)throw new Error("Báo giá không có ngày");
+      const q={price:Math.round(x.price*1000),source:x.source,verified:x.verified,date:x.date,state:x.date<vnMarketDate().date?"Giá phiên gần nhất":x.verified?"Báo giá KBSV":"Báo giá chưa xác minh giờ"};
       quoteMap[p.symbol]=q;if(q.date)set("pcm_ssi_quote_"+p.symbol,JSON.stringify(q));
       return true;
     }catch(e){
@@ -431,14 +493,19 @@ async function refresh(){
     }
   }));
   const updated=res.filter(x=>x.status==="fulfilled"&&x.value).length;
-  $("ssiFeed").textContent=(updated===POSITIONS.length?"Đã tải báo giá":updated?"Chỉ cập nhật "+updated+"/"+POSITIONS.length+" mã":"Không lấy được báo giá mới · giữ giá trước đó")+" · kiểm tra lúc "+clockFmt.format(new Date());
+  lastCheck=clockFmt.format(new Date());
+  $("ssiFeed").textContent=(updated===POSITIONS.length?"Đã tải báo giá":updated?"Chỉ cập nhật "+updated+"/"+POSITIONS.length+" mã":"Không lấy được báo giá mới · giữ giá trước đó")+" · kiểm tra lúc "+lastCheck+(inTradingWindow()?"":" · ngoài khung giờ giao dịch");
   $("ssiFeed").className="feed-status "+(updated===POSITIONS.length?"positive":"warning");
   render();loading=false;btn.disabled=false;btn.textContent="↻ Refresh";
 }
-render();
-$("refreshBtn").addEventListener("click",refresh);
-refresh();setInterval(refresh,5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
-window.addEventListener("online",refresh);
+$("homeUnlock").addEventListener("click",login);
+$("homePin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("lockBtn").addEventListener("click",lockHome);
+$("refreshBtn").addEventListener("click",()=>refresh(true));
+if(inSession())openHome();else lockHome();
+setInterval(()=>refresh(false),5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false)});
+window.addEventListener("online",()=>refresh(false));
 })();
 </script>
 </body>
