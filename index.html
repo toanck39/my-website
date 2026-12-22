@@ -240,6 +240,21 @@ body.home-locked #homeGate{display:flex}
 #ssiNetDebt{padding:8px 6px;font-size:16px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ssi-reference{margin-top:5px}
 @media(max-width:640px){.ssi-debt-grid{grid-template-columns:1fr 1fr}.ssi-debt-grid button{width:100%}}
+
+/* Compact Home: calculation fields stay intact, only the listed figures are concealed. */
+#ssi .ssi-settings{max-width:850px;margin:0 auto;color:var(--muted);font-size:11px}
+#ssi .ssi-settings summary{cursor:pointer;width:max-content;margin:0 auto;padding:3px 6px;font-weight:600}
+#ssi .ssi-settings[open]{margin-top:7px}
+#ssi .ssi-settings[open] summary{margin-bottom:8px}
+#ssi .ssi-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ssi .ssi-summary > .result:nth-child(-n+2){display:none!important}
+#ssi .ssi-table{min-width:540px}
+#ssi .ssi-table thead th:nth-child(6),
+#ssi .ssi-table thead th:nth-child(7),
+#ssi .ssi-table tbody td:nth-child(6),
+#ssi .ssi-table tbody td:nth-child(7),
+#ssiTotalCost,#ssiTotalValue{display:none!important}
+#ssi .ssi-net-asset{padding:10px 8px}
 </style>
 </head>
 <body class="home-locked">
@@ -267,7 +282,7 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 22-12-2026 time 10-05</div>
+<div id="versionLine">Last updated: 22-12-2026 time 12-39</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
@@ -277,15 +292,18 @@ body.home-locked #homeGate{display:flex}
     <div class="ssi-net-asset result">
       <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
       <div class="ssi-net-value" id="ssiNetAsset" aria-live="polite">—</div>
-      <div class="ssi-net-note">Giá trị thị trường + Tiền bán chờ về − Tổng nợ</div>
-      <div class="ssi-debt-grid">
-        <div><label for="ssiDebtInput">Tổng nợ (VNĐ)</label><input id="ssiDebtInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="638,658,495"></div>
-        <div><label for="ssiReceivableInput">Tiền bán CMG chờ về (VNĐ)</label><input id="ssiReceivableInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="194,108,511"></div>
-        <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">444,549,984</div></div>
-        <button id="ssiDebtSave" type="button">Cập nhật</button>
-      </div>
-      <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 22/12/2026.</div>
-      <div class="ssi-net-note ssi-reference">Đối chiếu báo cáo: 694,747,350 + 194,108,511 − 638,658,495 = 250,197,366 đ</div>
+      <details class="ssi-settings">
+        <summary>Thông số nợ</summary>
+        <div class="ssi-net-note">Giá trị thị trường + Tiền bán chờ về − Tổng nợ</div>
+        <div class="ssi-debt-grid">
+          <div><label for="ssiDebtInput">Tổng nợ (VNĐ)</label><input id="ssiDebtInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="638,658,495"></div>
+          <div><label for="ssiReceivableInput">Tiền bán CMG chờ về (VNĐ)</label><input id="ssiReceivableInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="194,108,511"></div>
+          <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">444,549,984</div></div>
+          <button id="ssiDebtSave" type="button">Cập nhật</button>
+        </div>
+        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 22/12/2026.</div>
+        <div class="ssi-net-note ssi-reference">Đối chiếu báo cáo: 694,747,350 + 194,108,511 − 638,658,495 = 250,197,366 đ</div>
+      </details>
     </div>
     <div class="ssi-summary">
       <div class="result"><div class="k">Tổng vốn</div><div class="v neutral" id="ssiCost">—</div></div>
@@ -301,7 +319,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Số lượng cổ phiếu, giá vốn và tổng nợ theo số liệu anh cung cấp ngày 22/12/2026. Giá tham chiếu dự phòng từ báo cáo 21/12/2026. Tài sản ròng = giá trị thị trường + tiền bán chờ về − tổng nợ (không trừ thêm phí/lãi ngoài tổng nợ). Theo báo cáo hiện tại số dư tiền bằng 0; giá gốc chỉ dùng dự phòng. Cập nhật cả nợ và tiền bán chờ về khi SSI tất toán để tránh tính hai lần. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
+    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 22/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
