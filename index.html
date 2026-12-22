@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oBTqVETjEnWE7Zye8bKhm0Z0jxcOQONcAk5WLRcxMnQ='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A8jgFtObQ3n3O6ldGHU+xSVSQMfkIOviz76vcvtWrjE='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -225,6 +225,13 @@ body.home-locked #homeGate{display:flex}
 .ssi-net-value{color:var(--blue);font-size:clamp(29px,6vw,54px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;margin:5px 0;overflow-wrap:anywhere}
 .ssi-net-value span{font-size:.6em}
 .ssi-net-note{font-size:11px;color:var(--muted)}
+
+.ssi-debt-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 5px;max-width:650px}
+.ssi-debt-row label{font-size:13px;font-weight:800;color:var(--muted);margin:0}
+.ssi-debt-row input{max-width:205px;text-align:right;font-size:17px;padding:7px 10px}
+.ssi-debt-row button{font-size:13px;padding:8px 10px}
+.ssi-net-value.negative{color:var(--red)}
+#ssiDebtStatus.warning{color:var(--amber)}
 </style>
 </head>
 <body class="home-locked">
@@ -252,7 +259,7 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 22-12-2026 time 09-50</div>
+<div id="versionLine">Last updated: 22-12-2026 time 09-58</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
@@ -261,8 +268,14 @@ body.home-locked #homeGate{display:flex}
     <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 21/12/2026 · đang chờ báo giá</div></div>
     <div class="ssi-net-asset result">
       <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
-      <div class="ssi-net-value" id="ssiNetAsset">250,889,416 <span>₫</span></div>
-      <div class="ssi-net-note">Theo báo cáo SSI ngày 22/12/2026</div>
+      <div class="ssi-net-value" id="ssiNetAsset" aria-live="polite">—</div>
+      <div class="ssi-net-note">Giá trị thị trường − Tổng nợ</div>
+      <div class="ssi-debt-row">
+        <label for="ssiDebtInput">Tổng nợ (VNĐ)</label>
+        <input id="ssiDebtInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="638,658,495">
+        <button id="ssiDebtSave" type="button">Cập nhật nợ</button>
+      </div>
+      <div class="ssi-net-note" id="ssiDebtStatus" role="status">Tổng nợ theo báo cáo SSI 22/12/2026.</div>
     </div>
     <div class="ssi-summary">
       <div class="result"><div class="k">Tổng vốn</div><div class="v neutral" id="ssiCost">—</div></div>
@@ -278,7 +291,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Số lượng, giá vốn và tài sản ròng theo báo cáo SSI ngày 22/12/2026. Giá tham chiếu dự phòng từ báo cáo 21/12/2026. Giá thị trường và lãi/lỗ tự cập nhật; tài sản ròng là số liệu báo cáo, chưa đồng bộ trực tiếp. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
+    <div class="footer">Số lượng cổ phiếu, giá vốn và tổng nợ theo số liệu anh cung cấp ngày 22/12/2026. Giá tham chiếu dự phòng từ báo cáo 21/12/2026. Tài sản ròng được tính bằng giá trị thị trường trừ tổng nợ đang lưu; không trừ thêm phí/lãi tạm tính ngoài tổng nợ. Chưa tính riêng tiền mặt và các khoản tài sản/nghĩa vụ khác. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -302,9 +315,31 @@ const POSITIONS=[
   {symbol:"MCH",qty:1100,available:0,avg:114700,cost:126170000,anchor:114200}
 ];
 const SNAPSHOT="2026-12-21";
+const REPORT_DEBT=638658495;
+const DEBT_KEY="pcm_ssi_total_debt_20261222_v1";
 const ALLOW_PROXY_FALLBACK=true;
 const quoteMap={};
 const fmt=v=>Math.round(v).toLocaleString("en-US");
+const storedDebt=get(DEBT_KEY);
+let totalDebt=storedDebt!==null&&/^\d+$/.test(storedDebt)&&Number.isSafeInteger(Number(storedDebt))?Number(storedDebt):REPORT_DEBT;
+$("ssiDebtInput").value=fmt(totalDebt);
+function debtStatus(message,isWarning=false){
+  const status=$("ssiDebtStatus");
+  status.textContent=message;
+  status.className="ssi-net-note"+(isWarning?" warning":"");
+}
+if(totalDebt!==REPORT_DEBT)debtStatus("Đang dùng tổng nợ do anh cập nhật trên trình duyệt.");
+function saveDebt(){
+  const raw=$("ssiDebtInput").value.trim();
+  if(!/^(?:\d+|\d{1,3}(?:[,. ]\d{3})+)$/.test(raw)){
+    debtStatus("Nhập tổng nợ hợp lệ, không âm (VNĐ).",true);return;
+  }
+  const n=Number(raw.replace(/[,. ]/g,""));
+  if(!Number.isSafeInteger(n)||n<0){debtStatus("Số tiền vay không hợp lệ.",true);return}
+  totalDebt=n;set(DEBT_KEY,String(n));$("ssiDebtInput").value=fmt(n);
+  debtStatus("Đã cập nhật tổng nợ theo số anh nhập.");
+  render();
+}
 const signed=v=>(v>0?"+":"")+fmt(v);
 const ratio=(v,c)=>(v>0?"+":"")+(c?v/c*100:0).toFixed(2)+"%";
 const qty=v=>v?fmt(v):"—";
@@ -329,6 +364,10 @@ function render(){
     cell(row,fmt(p.avg));const price=cell(row,fmt(q.price),color(pl));const tag=document.createElement("span");tag.className="quote-tag";tag.textContent=q.state+" · "+q.source;price.append(tag);
     cell(row,fmt(p.cost));cell(row,fmt(v));cell(row,signed(pl),color(pl));cell(row,ratio(pl,p.cost),color(pl));body.append(row);
   }
+  const netAsset=value-totalDebt;
+  const navElement=$("ssiNetAsset");
+  navElement.textContent=fmt(netAsset)+" ₫";
+  navElement.className="ssi-net-value"+(netAsset<0?" negative":"");
   let pl=value-cost;
   for(const [id,txt,cls] of [["ssiCost",fmt(cost)],["ssiValue",fmt(value)],["ssiPnl",signed(pl),color(pl)],["ssiPct",ratio(pl,cost),color(pl)],["ssiTotalCost",fmt(cost)],["ssiTotalValue",fmt(value)],["ssiTotalPnl",signed(pl),color(pl)],["ssiTotalPct",ratio(pl,cost),color(pl)]])result(id,txt,cls);
   $("ssiSources").textContent=POSITIONS.map(p=>p.symbol+": "+quoteMap[p.symbol].state+" · "+quoteMap[p.symbol].source).join(" | ");
@@ -520,6 +559,8 @@ async function refresh(force=false){
   $("ssiFeed").className="feed-status "+(updated===POSITIONS.length?"positive":"warning");
   render();loading=false;btn.disabled=false;btn.textContent="↻ Refresh";
 }
+$("ssiDebtSave").addEventListener("click",saveDebt);
+$("ssiDebtInput").addEventListener("keydown",e=>{if(e.key==="Enter")saveDebt()});
 $("homeUnlock").addEventListener("click",login);
 $("homePin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("lockBtn").addEventListener("click",()=>lockHome(true));
