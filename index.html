@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bP+HkQuvNJhlVfa2n8jpTd4uZtTpaUvFZJJ3YfR4EXU='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oBTqVETjEnWE7Zye8bKhm0Z0jxcOQONcAk5WLRcxMnQ='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -219,6 +219,12 @@ body.home-locked #homeGate{display:flex}
 #homeGate .pinCard{width:min(360px,100%);text-align:center}
 #homePin{font-size:26px;letter-spacing:7px;border-radius:10px;padding:10px}
 #homeMsg{font-size:12px;color:var(--red);min-height:18px;margin-top:9px}
+
+.ssi-net-asset{background:var(--bg);border:2px solid var(--blue);padding:15px 8px;border-radius:10px;text-align:center}
+.ssi-net-label{color:var(--muted);font-size:clamp(13px,2vw,17px);font-weight:900;letter-spacing:.3px}
+.ssi-net-value{color:var(--blue);font-size:clamp(29px,6vw,54px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;margin:5px 0;overflow-wrap:anywhere}
+.ssi-net-value span{font-size:.6em}
+.ssi-net-note{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body class="home-locked">
@@ -246,13 +252,18 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 21-12-2026 time 23-24</div>
+<div id="versionLine">Last updated: 22-12-2026 time 09-50</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
   <div class="indexTitle">TÌNH TRẠNG TÀI KHOẢN SSI</div>
   <div class="ssi-wrap">
     <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 21/12/2026 · đang chờ báo giá</div></div>
+    <div class="ssi-net-asset result">
+      <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
+      <div class="ssi-net-value" id="ssiNetAsset">250,889,416 <span>₫</span></div>
+      <div class="ssi-net-note">Theo báo cáo SSI ngày 22/12/2026</div>
+    </div>
     <div class="ssi-summary">
       <div class="result"><div class="k">Tổng vốn</div><div class="v neutral" id="ssiCost">—</div></div>
       <div class="result"><div class="k">Giá trị thị trường</div><div class="v neutral" id="ssiValue">—</div></div>
@@ -267,7 +278,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Số lượng và giá vốn theo báo cáo SSI ngày 21/12/2026. Giá thị trường và lãi/lỗ tự cập nhật. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
+    <div class="footer">Số lượng, giá vốn và tài sản ròng theo báo cáo SSI ngày 22/12/2026. Giá tham chiếu dự phòng từ báo cáo 21/12/2026. Giá thị trường và lãi/lỗ tự cập nhật; tài sản ròng là số liệu báo cáo, chưa đồng bộ trực tiếp. Tự tải báo giá 5 giây/lần trong khung 09:00–11:30 và 13:00–15:00 (thứ Hai–thứ Sáu, giờ Việt Nam). Dữ liệu có thể trễ, ngày nghỉ có thể không có giá mới; nếu lỗi giữ giá gần nhất. Nút Refresh cho phép kiểm tra báo giá ngoài phiên. Không kết nối trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -288,7 +299,7 @@ const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInte
 
 const POSITIONS=[
   {symbol:"FPT",qty:12001,available:12001,avg:46057,cost:552730057,anchor:47050},
-  {symbol:"MCH",qty:700,available:0,avg:114529,cost:80170300,anchor:114200}
+  {symbol:"MCH",qty:1100,available:0,avg:114700,cost:126170000,anchor:114200}
 ];
 const SNAPSHOT="2026-12-21";
 const ALLOW_PROXY_FALLBACK=true;
@@ -429,26 +440,36 @@ async function getPrice(symbol){
 
 
 let loading=false;
-let unlocked=false;
+let unlocked=false,activeHomeDay="";
 let attempts=0,blockedUntil=0;
-const HOME_SESSION="pcm_home_session_v1";
+const HOME_DATE_KEY="pcm_home_ok_date_v2";
 const HOME_HASH="75992a5ac67ff644d3063976c2effd10bdd93fcc109798e3d5c1acf2e530d01a";
 let lastCheck="";
-const inSession=()=>{try{return sessionStorage.getItem(HOME_SESSION)==="yes"}catch{return false}};
-function lockHome(){
-  unlocked=false;
-  try{sessionStorage.removeItem(HOME_SESSION);localStorage.removeItem("pcm_pin_ok_date")}catch{}
+const todayHome=()=>vnMarketDate().date;
+function inSession(){
+  const today=todayHome();
+  try{return localStorage.getItem(HOME_DATE_KEY)===today}
+  catch{return unlocked&&activeHomeDay===today}
+}
+function lockHome(clear=true){
+  unlocked=false;activeHomeDay="";
+  if(clear){try{localStorage.removeItem(HOME_DATE_KEY)}catch{}}
   document.body.classList.add("home-locked");
   $("homePin").value="";
   $("homeMsg").textContent="";
   $("homePin").focus();
 }
-function openHome(){
-  unlocked=true;attempts=0;
-  try{sessionStorage.setItem(HOME_SESSION,"yes")}catch{}
+function openHome(persist=true){
+  activeHomeDay=todayHome();unlocked=true;attempts=0;
+  if(persist){try{localStorage.setItem(HOME_DATE_KEY,activeHomeDay)}catch{}}
   document.body.classList.remove("home-locked");
   $("homePin").value="";$("homeMsg").textContent="";
   render();updateSessionLabel();refresh(true);
+}
+function checkDailyAuth(){
+  if(inSession()){
+    if(!unlocked||activeHomeDay!==todayHome())openHome(false);
+  }else if(unlocked)lockHome(false);
 }
 async function login(){
   if(unlocked)return;
@@ -474,6 +495,7 @@ function updateSessionLabel(){
   }
 }
 async function refresh(force=false){
+  if(unlocked&&!inSession())lockHome(false);
   if(!unlocked||loading||document.hidden)return;
   if(!force&&!inTradingWindow()){updateSessionLabel();return}
   loading=true;const btn=$("refreshBtn");btn.disabled=true;btn.textContent="Loading...";
@@ -500,12 +522,15 @@ async function refresh(force=false){
 }
 $("homeUnlock").addEventListener("click",login);
 $("homePin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("lockBtn").addEventListener("click",lockHome);
+$("lockBtn").addEventListener("click",()=>lockHome(true));
 $("refreshBtn").addEventListener("click",()=>refresh(true));
-if(inSession())openHome();else lockHome();
+if(inSession())openHome(false);else lockHome(false);
+setInterval(checkDailyAuth,1000);
 setInterval(()=>refresh(false),5000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false)});
-window.addEventListener("online",()=>refresh(false));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkDailyAuth();refresh(false)}});
+window.addEventListener("pageshow",checkDailyAuth);
+window.addEventListener("storage",e=>{if(e.key===HOME_DATE_KEY||e.key===null)checkDailyAuth()});
+window.addEventListener("online",()=>{checkDailyAuth();refresh(false)});
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ntmffFRMekl36NDcMmJ2dq74ALw7TxBvH9cej6kdPAk='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T9wYILzsqcA39cAbHplIrEeY5A26vO5qE6mszs8/m+I='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -229,7 +229,7 @@ body.dark .pinSub{color:#94a3b8}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 21-12-2026 time 23-04</div>
+<div id="versionLine">Last updated: 22-12-2026 time 09-50</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html" aria-current="page">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 <div id="pinGate">
   <div class="pinCard">
@@ -323,7 +323,6 @@ const PIN_HASH="2cec8cf0e321c284fa0c2ebef804aac18bf1cbb85546f89e7e3d0b6aa8b9d2cf
 const AUTH_DATE_KEY="pcm_pin_ok_date";
 const FAIL_KEY="pcm_pin_fail";
 const MAX_FREE_TRIES=5;                 // wrong PINs allowed before a delay starts
-const IDLE_LOCK_MS=15*60*1000;          // auto-lock after 15 minutes without interaction
 const ALLOW_PROXY_FALLBACK=true;        // set false to never send price requests through a third-party proxy
 
 /* ───────── Account snapshot (official close 21/12/2026, prepared for 22/12/2026) ───────── */
@@ -806,6 +805,7 @@ async function loadSymbol(s,res){
 
 let loading=false;
 async function loadPrices(){
+  syncDailyAuth();
   if(loading||isLocked())return;        // no network activity while the page is locked
   loading=true;
   const btn=$("refreshBtn");
@@ -837,11 +837,26 @@ async function loadPrices(){
 }
 
 /* ───────── PIN gate ───────── */
-let midnightTimer=null,idleTimer=null,lockCountdown=null;
+let activeAuthDay="",lockCountdown=null;
 
 function localDateKey(){
-  const d=new Date();
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return d.year+"-"+d.month+"-"+d.day;
+}
+function hasDailyAuth(){
+  const today=localDateKey();
+  try{return localStorage.getItem(AUTH_DATE_KEY)===today}
+  catch{return !isLocked()&&activeAuthDay===today}
+}
+function syncDailyAuth(){
+  if(hasDailyAuth()){
+    if(isLocked()||activeAuthDay!==localDateKey()){
+      activeAuthDay=localDateKey();
+      document.body.classList.remove("locked");
+      $("pinMsg").textContent="";
+    }
+  }else if(!isLocked())lockPage(false);
 }
 async function sha256Hex(s){
   const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
@@ -875,16 +890,6 @@ function showLockoutCountdown(){
   tick();
   lockCountdown=setInterval(tick,1000);
 }
-function resetIdle(){
-  clearTimeout(idleTimer);
-  if(!isLocked())idleTimer=setTimeout(()=>lockPage(),IDLE_LOCK_MS);
-}
-function scheduleMidnightReset(){
-  clearTimeout(midnightTimer);
-  const now=new Date();
-  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,100);
-  midnightTimer=setTimeout(()=>{store.del(AUTH_DATE_KEY);lockPage(false);scheduleMidnightReset();},next-now);
-}
 async function unlockPage(){
   const input=$("pinInput"),msg=$("pinMsg");
   if(readFail().until>Date.now()){showLockoutCountdown();return;}
@@ -892,12 +897,11 @@ async function unlockPage(){
   const entered=(input.value||"").trim();
   input.value="";
   if(safeEqual(await sha256Hex(entered),PIN_HASH)){
-    store.set(AUTH_DATE_KEY,localDateKey());
+    activeAuthDay=localDateKey();
+    store.set(AUTH_DATE_KEY,activeAuthDay);
     store.del(FAIL_KEY);
     document.body.classList.remove("locked");
     msg.textContent="";
-    scheduleMidnightReset();
-    resetIdle();
     loadPrices();
   }else{
     registerFail();
@@ -908,7 +912,7 @@ async function unlockPage(){
 }
 function lockPage(clearDailyAuth=true){
   if(clearDailyAuth)store.del(AUTH_DATE_KEY);
-  clearTimeout(idleTimer);
+  activeAuthDay="";
   document.body.classList.add("locked");
   const input=$("pinInput");
   $("pinMsg").textContent="";
@@ -917,8 +921,8 @@ function lockPage(clearDailyAuth=true){
   if(readFail().until>Date.now())showLockoutCountdown();
 }
 function initPinGate(){
-  lockPage(true);
-  scheduleMidnightReset();
+  if(hasDailyAuth())syncDailyAuth();
+  else lockPage(false);
 }
 
 /* ───────── Clock (local, Asia/Ho_Chi_Minh; no third-party script) ───────── */
@@ -943,15 +947,16 @@ $("refreshBtn").addEventListener("click",loadPrices);
 $("lockBtn").addEventListener("click",()=>lockPage());
 $("unlockBtn").addEventListener("click",unlockPage);
 $("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlockPage();});
-["pointerdown","keydown","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));
 tickClock();
-setInterval(tickClock,1000);
+setInterval(()=>{tickClock();syncDailyAuth()},1000);
 initPinGate();
 calc();
 loadPrices();
 setInterval(loadPrices,AUTO_REFRESH_MS);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadPrices();});
-window.addEventListener("online",loadPrices);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){syncDailyAuth();loadPrices()}});
+window.addEventListener("pageshow",syncDailyAuth);
+window.addEventListener("storage",e=>{if(e.key===AUTH_DATE_KEY||e.key===null)syncDailyAuth()});
+window.addEventListener("online",()=>{syncDailyAuth();loadPrices()});
 })();
 </script>
 </body>
