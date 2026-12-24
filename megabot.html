@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T9wYILzsqcA39cAbHplIrEeY5A26vO5qE6mszs8/m+I='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XkQbyp4zmdgE7wleAccNgdCBE9sFPhnERcMdYBmw6OU='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -229,7 +229,7 @@ body.dark .pinSub{color:#94a3b8}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 22-12-2026 time 09-50</div>
+<div id="versionLine">Last updated: 24-12-2026 time 09-27</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html" aria-current="page">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 <div id="pinGate">
   <div class="pinCard">
@@ -269,7 +269,7 @@ body.dark .pinSub{color:#94a3b8}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">Official closing report 21/12/2026; prepared for 22/12/2026. MCH core 1,800 @122.511 (anchor 114.20); all other cores zero. Gross cost 220,520,000; purchase value 220,850,780; NAV1 60,169,626; reported NAV2 43,352,916; open P/L -16,816,710. One financing day deducted: 99,382.851 VND; prepared NAV2 43,253,533.149. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Broker report 24/12/2026 at current price 118.70. MCH core 2,000 @122.140 (anchor 118.70); all other cores zero. Gross cost 244,280,000; purchase value 244,646,420; NAV1 60,169,626; reported NAV2 51,079,618; open P/L -9,090,008. One financing day deducted for today's trade: 110,090.889 VND; prepared NAV2 50,969,527.111. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 </div>
 <script>
@@ -325,14 +325,14 @@ const FAIL_KEY="pcm_pin_fail";
 const MAX_FREE_TRIES=5;                 // wrong PINs allowed before a delay starts
 const ALLOW_PROXY_FALLBACK=true;        // set false to never send price requests through a third-party proxy
 
-/* ───────── Account snapshot (official close 21/12/2026, prepared for 22/12/2026) ───────── */
+/* ───────── Account snapshot (broker report 24/12/2026 at current price 118.70) ───────── */
 // Prior capital withdrawals (incl. 90,000,000 VND on 04/12/2026; total 105,000,000) are already
 // reflected in NET_DEPOSIT_CAPITAL and are not a loss.
 const NET_DEPOSIT_CAPITAL=1219100456.518321;
 const NAV1=60169626;
-const SNAPSHOT_TOTAL_BUY=220850780;     // MCH 220,520,000 gross + 0.15% buy fee
-const PRE_INTEREST_NAV2=43352916;       // reported NAV2 before one-day financing deduction
-const PRE_INTEREST_OPEN_PNL=-16816710;
+const SNAPSHOT_TOTAL_BUY=244646420;     // MCH 244,280,000 gross + 0.15% buy fee
+const PRE_INTEREST_NAV2=51079618;       // reported NAV2 before one-day financing deduction
+const PRE_INTEREST_OPEN_PNL=-9090008;
 const PREPARED_INTEREST_DAYS=1;
 
 const BUY_FEE=0.0015;
@@ -365,10 +365,10 @@ const TARGETS=[
 /* ───────── Symbols: add a new symbol by adding one entry here ───────── */
 const SYMBOLS={
   MCH:{
-    baseQty:1800, baseGross:220520000,        // core position and gross cost (before buy fee)
-    anchorK:114.20,                           // official close used as NAV anchor
-    initialK:114.20, initialLabel:"21/12 supplied close @114.20",
-    snapshotTs:Date.parse("2026-12-21T22:43:38+07:00"), // older cached prices are discarded
+    baseQty:2000, baseGross:244280000,        // core position and gross cost (before buy fee)
+    anchorK:118.70,                           // report price used as NAV anchor
+    initialK:118.70, initialLabel:"24/12 report price @118.70",
+    snapshotTs:Date.parse("2026-12-24T09:27:14+07:00"), // older cached prices are discarded
     cacheKey:"megabot_mch_last_valid_v8", stepK:0.05, confirmedBuys:[]
   },
   VIC:{
@@ -826,7 +826,7 @@ async function loadPrices(){
       +" | "+SYM_LIST.map(s=>"Total "+s+": "+fmtShares(lastTotals[s])).join(" | ")
       +" | MegaBot purchase value: "+fmtMoneyFull(lastTotalBuy)
       +" | Daily interest at 0.045%: "+fmtMoney(lastTotalBuy*DAILY_RATE)
-      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Official close 21/12/2026; prepared for 22/12/2026: "+cores
+      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Broker report 24/12/2026: "+cores
       +". NAV1 "+fmtMoneyFull(NAV1)+"; one financing day deducted: "+fmtMoneyFull(PREPARED_TOTAL_INTEREST)
       +"; prepared anchor NAV2 "+fmtMoneyFull(SNAPSHOT_NAV2)+". Prior capital withdrawal retained.";
   }finally{
