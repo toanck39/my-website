@@ -3,24 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nPrRJ81hhANTlxq9CdThsVp+2brmIFmsH8//77ol7+Q='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xtY7JTgSder+jF92T9q7nTTfmJCnBcL0nAu66qYgwBU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Mark Minervini là ai: tiểu sử, thành tích, phương pháp SEPA, Trend Template, mẫu hình VCP, quản trị rủi ro và cách áp dụng trên thị trường Việt Nam.">
 <link rel="icon" href="data:,">
 <title>About Us | Portfolio Capacity Monitor</title>
+<script>
+"use strict";
+(function(){
+  var KEY="theme";
+  function read(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function write(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function apply(t){
+    document.documentElement.classList.toggle("dark",t==="dark");
+    var b=document.getElementById("themeBtn");
+    if(b)b.textContent=t==="dark"?"☀ Light":"☾ Dark";
+    write(t);
+  }
+  /* set the theme immediately so the page does not flash light before dark */
+  document.documentElement.classList.toggle("dark",read()==="dark");
+  document.addEventListener("DOMContentLoaded",function(){
+    apply(read()==="dark"?"dark":"light");
+    document.getElementById("themeBtn").addEventListener("click",function(){
+      apply(document.documentElement.classList.contains("dark")?"light":"dark");
+    });
+    var fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+    var clock=document.getElementById("clock");
+    function tick(){clock.textContent=fmt.format(new Date());}
+    tick();
+    setInterval(tick,1000);
+  });
+})();
+</script>
 <style>
 :root{
   --bg:#ffffff; --card:#f8fafc; --line:#dbe3ec; --text:#111827;
   --muted:#64748b; --green:#16a34a; --red:#dc2626; --blue:#0284c7; --amber:#d97706;
+  --soft:#eef6fb;
 }
-body.dark{
+:root.dark{
   --bg:#0f172a; --card:#111827; --line:#334155; --text:#f8fafc;
   --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --amber:#f59e0b;
+  --soft:#0b2233;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 body{display:flex;justify-content:center;transition:background .2s,color .2s}
-.app{width:min(1180px,100%);padding:7px;display:grid;gap:6px}
+.app{width:min(1180px,100%);padding:7px;display:grid;gap:6px;align-content:start;min-width:0}
+
+/* shared site shell */
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .titleClock{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .actions{display:flex;gap:6px;align-items:center}
@@ -29,188 +63,102 @@ body{display:flex;justify-content:center;transition:background .2s,color .2s}
   border:1px solid var(--line);background:var(--card);border-radius:10px;
   padding:4px 10px;white-space:nowrap;
 }
-#clockLabel{color:var(--muted);font-size:18px;font-weight:900;animation:timeBlink 1s ease-in-out infinite}
-#clock{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1;animation:timeBlink 1s ease-in-out infinite}
+#clockLabel{color:var(--muted);font-size:18px;font-weight:900;text-decoration:none}
+#clockLabel:hover{text-decoration:underline}
+#clock{color:var(--text);font-size:clamp(50px,7vw,72px);font-weight:900;letter-spacing:1px;line-height:1}
+@media(prefers-reduced-motion:no-preference){
+  #clockLabel,#clock{animation:timeBlink 1s ease-in-out infinite}
+}
+@keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
 h1{margin:0;font-size:clamp(17px,3vw,25px);font-weight:800}
 button{
   border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer;
   background:var(--card);color:var(--text);white-space:nowrap
 }
-button:disabled{opacity:.6;cursor:wait}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px}
-.section{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.box{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px}
-label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
-input{
-  width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);
-  border-radius:7px;padding:6px 5px;font-size:18px;font-weight:900;text-align:center;outline:none
+#versionLine{
+  font-size:12px;line-height:1.2;font-weight:900;color:var(--blue);text-align:center;
+  padding:11px 12px;border:2px solid var(--blue);border-radius:10px;background:var(--card);letter-spacing:.3px
 }
-input:focus{border-color:var(--blue)}
-input[readonly]{opacity:.85}
-.unit,.live{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
-.live{color:var(--blue)}
-.buytable{width:100%;border-collapse:separate;border-spacing:0 4px}
-.buytable th{font-size:10px;color:var(--muted);font-weight:800;padding:0 3px 2px}
-.buytable td{padding:0 3px}
-.buytable .n{width:54px;text-align:center;font-size:11px;color:var(--muted);font-weight:800}
-.buytable input{font-size:16px;padding:5px 4px}
-.result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center}
-.k{font-size:10px;color:var(--muted);font-weight:800}
-.v{margin-top:4px;font-size:clamp(16px,2.8vw,23px);font-weight:900;line-height:1}
-.positive{color:var(--green)} .negative{color:var(--red)} .neutral{color:var(--blue)} .warning{color:var(--amber)}
-.footer{font-size:10px;color:var(--muted);text-align:center;line-height:1.25}
-#errorBanner{
-  display:none;background:#fff1f2;border:2px solid var(--red);color:#b91c1c;
-  font-weight:900;text-align:center;border-radius:10px;padding:8px 10px;font-size:clamp(14px,3.5vw,19px)
-}
-#errorBanner.show{display:block}
-body.dark #errorBanner{background:#3f0b0b;color:#fecaca}
-.indexSection{
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--bg);
-}
-.indexTitle{
-  background:#1f2937;
-  color:#ffffff;
-  padding:9px 12px;
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:.8px;
-  text-align:left;
-}
-.indexBody{padding:7px;display:grid;gap:6px}
-.assetSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.generalResults{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.assetResults{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.maxAssetCard{
-  border-width:2px;
-  min-height:92px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.maxAssetCard .k{font-size:13px;font-weight:900;line-height:1.15}
-.maxAssetCard .v{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.05}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.nav a{min-width:0;padding:10px 3px;border-radius:7px;text-align:center;font-size:clamp(11px,1.9vw,15px);font-weight:900;letter-spacing:.3px;text-decoration:none;color:var(--text);white-space:nowrap;border:1px solid transparent}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+.nav a[aria-current="page"]{background:#1f2937;color:white;border-color:#1f2937}
+:root.dark .nav a[aria-current="page"]{background:#0369a1;border-color:#0369a1}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:820px){
   .top{align-items:flex-start}
   .titleClock{gap:7px}
   .clockWrap{padding:4px 8px}
   #clock{font-size:52px}
-  .actions{flex-direction:column}
   h1{font-size:18px}
-  .assetSummary,.generalResults,.assetResults{grid-template-columns:1fr 1fr}
+  .nav a{padding:10px 2px}
 }
-@media(max-width:430px){
-  .indexTitle{font-size:14px}
-  .maxAssetCard{min-height:100px}
-}
-
-/* PIN lock */
-body.locked .app{display:none}
-#pinGate{
-  display:none;position:fixed;inset:0;z-index:9999;
-  background:#ffffff;align-items:center;justify-content:center
-}
-body.locked #pinGate{display:flex}
-.pinCard{
-  width:min(360px,92vw);border:1px solid #dbe3ec;border-radius:16px;
-  padding:22px;background:#f8fafc;box-shadow:0 12px 35px rgba(15,23,42,.12);
-  text-align:center;color:#111827
-}
-.pinTitle{font-size:20px;font-weight:900;margin-bottom:6px}
-.pinSub{font-size:12px;color:#64748b;margin-bottom:14px}
-#pinInput{
-  width:100%;font-size:28px;letter-spacing:8px;text-align:center;
-  padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827
-}
-.pinBtn{
-  width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;
-  background:#0f172a;color:white;font-weight:900;font-size:15px;cursor:pointer
-}
-#pinMsg{min-height:18px;margin-top:8px;font-size:12px;font-weight:800;color:#dc2626}
-.lockBtn{font-size:12px;padding:7px 9px}
-
-.stressLow{font-size:12px !important;font-weight:700 !important;opacity:.78}
-#status,#source{font-size:10px !important;font-weight:500;opacity:.78}
-#versionLine{
-  font-size:12px;
-  line-height:1.2;
-  font-weight:900;
-  color:var(--blue);
-  text-align:center;
-  padding:11px 12px;
-  border:2px solid var(--blue);
-  border-radius:10px;
-  background:var(--card);
-  letter-spacing:.3px;
-}
-@keyframes timeBlink{0%,100%{opacity:1}50%{opacity:.30}}
 @media(max-width:430px){#versionLine{padding:10px 7px}}
 
-#kz .kzTitle{background:var(--blue);color:#fff;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:900;letter-spacing:.04em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-bottom:10px}
-#kz .kzScan{width:100%;margin-top:6px}
-#kz textarea{width:100%;font:12px Arial,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:4px}
-#kz .kzTw{overflow-x:auto;margin-top:6px}
-#kz table{width:100%;border-collapse:collapse;font-size:12px}
-#kz th,#kz td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-#kz th.l,#kz td.l{text-align:left}#kz th{color:var(--muted);font-weight:700}
-#kz tbody tr{cursor:pointer}#kz tbody tr:hover{background:rgba(127,127,127,.12)}
-#kz .kzRow{display:grid;grid-template-columns:1fr auto;gap:6px}
-#kz #kzIn{text-transform:uppercase}
-#kz .kzHead{font-size:16px;margin:8px 0 4px}
-#kz .up{color:var(--green)}#kz .dn{color:var(--red)}#kz .am{color:var(--amber)}
-#kz .kzGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:3px 12px;font-size:13px;margin:4px 0}
-#kz .kzGrid .ok::before{content:"\2713  ";color:var(--green);font-weight:900}
-#kz .kzGrid .no::before{content:"\2717  ";color:var(--red);font-weight:900}
-#kz .kzGrid .na::before{content:"?  ";color:var(--muted);font-weight:900}
-#kz .kzNote{font-size:12px;color:var(--muted);margin:3px 0}
-#kz canvas{display:block;width:100%;height:300px;margin-top:6px}
-#kz details{margin-top:8px;font-size:12px;color:var(--muted)}
-#kz summary{cursor:pointer;font-weight:700}
-#kz input[type=file]{font-size:12px;text-align:left;font-weight:400;margin-top:4px}
-
-.app{align-content:start;max-width:1180px;min-width:0}
-#clockLabel{text-decoration:none}
-#clockLabel:hover{text-decoration:underline}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.nav a{min-width:0;padding:10px 3px;border-radius:7px;text-align:center;font-size:clamp(11px,1.9vw,15px);font-weight:900;letter-spacing:.3px;text-decoration:none;color:var(--text);white-space:nowrap;border:1px solid transparent}
-.nav a:hover{border-color:var(--blue);color:var(--blue)}
-.nav a[aria-current="page"]{background:#1f2937;color:white;border-color:#1f2937}
-body.dark .nav a[aria-current="page"]{background:#0369a1;border-color:#0369a1}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.private-content{display:grid;gap:6px;min-width:0}
-body.locked .app{display:grid}
-body.locked .private-content{display:none!important}
-#pinGate{position:static;inset:auto;z-index:auto;background:var(--bg);min-height:300px;padding:24px 10px;border:1px solid var(--line);border-radius:12px}
-.pinCard{margin:auto}
-body.dark .pinCard{background:#111827;color:#f8fafc;border-color:#334155}
-body.dark .pinSub{color:#94a3b8}
-#assetSections{display:grid;gap:6px}
-.ssi-wrap{display:grid;gap:10px;padding:10px}
-.ssi-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ssi-heading h2{font-size:16px;margin:0;font-weight:900}
-.feed-status{font-size:11px;font-weight:700;color:var(--muted)}
-.ssi-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.ssi-summary .result{padding:12px 6px;min-width:0}
-.ssi-summary .v{font-size:clamp(15px,2.3vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.ssi-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
-.ssi-table{min-width:1110px;width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.ssi-table td,.ssi-table th{padding:10px 7px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:right;white-space:nowrap}
-.ssi-table td:last-child,.ssi-table th:last-child{border-right:0}
-.ssi-table thead th{background:var(--card);color:var(--muted);text-align:center;font-size:11px}
-.ssi-table tbody td:first-child,.ssi-table tfoot th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;font-weight:900}
-.ssi-table thead th:first-child{position:sticky;left:0;z-index:1}
-.ssi-table tfoot th{background:var(--card);font-weight:900}
-.ssi-table tbody tr:hover{background:rgba(125,125,125,.055)}
-.quote-tag{display:block;font-size:10px;color:var(--muted);font-weight:400;max-width:170px;white-space:normal;margin-top:3px;line-height:1.2}
-.quote-list{display:grid;gap:4px;font-size:11px;color:var(--muted);line-height:1.4}
-.empty-page{min-height:160px}
-@media(max-width:820px){.ssi-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ssi-wrap{padding:7px}.ssi-table td,.ssi-table th{padding:8px 6px}.nav a{padding:10px 2px}}
-@media(max-width:450px){.top{gap:6px}.titleClock{min-width:0}.clockWrap{gap:5px}#clockLabel{font-size:14px}#clock{font-size:clamp(36px,10.5vw,47px)}.actions button{font-size:11px;padding:7px}.actions{gap:4px}h1{font-size:16px}}
-@media(prefers-reduced-motion:reduce){#clock,#clockLabel{animation:none}*{transition:none!important}}
+/* article */
+.page{display:grid;grid-template-columns:240px minmax(0,1fr);gap:10px;align-items:start}
+.toc{
+  position:sticky;top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:10px 12px;font-size:13px;max-height:calc(100vh - 16px);overflow:auto
+}
+.toc b{display:block;font-size:13px;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.toc a{color:var(--text);text-decoration:none;line-height:1.3}
+.toc a:hover{color:var(--blue);text-decoration:underline}
+.article{
+  min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  padding:clamp(14px,3vw,30px);font-size:16px;line-height:1.7
+}
+.article > header{padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.article h2.title{margin:0 0 10px;font-size:clamp(24px,4.4vw,36px);line-height:1.15;font-weight:900}
+.lead{margin:0 0 10px;font-size:clamp(16px,2.2vw,19px);line-height:1.6;max-width:70ch}
+.byline{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.byline a{color:var(--blue)}
+.article section{padding-top:8px;scroll-margin-top:8px}
+.article h3{margin:22px 0 8px;font-size:clamp(19px,3vw,24px);line-height:1.25;font-weight:900;scroll-margin-top:8px}
+.article h4{margin:16px 0 4px;font-size:16px;font-weight:900}
+.article p{margin:0 0 12px;max-width:74ch}
+.article ul,.article ol{margin:0 0 12px;padding-left:22px;max-width:74ch}
+.article li{margin-bottom:6px}
+.article a{color:var(--blue)}
+.callout{
+  margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--blue);
+  border-radius:8px;background:var(--soft);max-width:74ch
+}
+.callout p{margin:0}
+.callout p + p{margin-top:8px}
+.tableWrap{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--card);font-weight:900;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.defs{margin:0 0 12px;display:grid;gap:8px;max-width:78ch}
+.def{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px}
+.def h4{margin:0 0 3px}
+.def p{margin:0}
+.def .ask{margin-top:6px;font-size:14px;color:var(--muted)}
+figure{margin:14px 0;max-width:720px}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+figcaption{margin-top:5px;font-size:13px;color:var(--muted);line-height:1.5}
+svg text{fill:var(--text);font-family:Arial,Helvetica,sans-serif}
+svg .muted{fill:var(--muted)}
+svg .px{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+svg .zone{fill:var(--green);opacity:.13}
+svg .guide{stroke:var(--amber);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+svg .vol{fill:var(--muted);opacity:.55}
+svg .volHi{fill:var(--green);opacity:.8}
+svg .sep{stroke:var(--line);stroke-width:1}
+.rule{font-weight:900}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 8px;max-width:78ch}
+summary{cursor:pointer;padding:11px 13px;font-weight:900;line-height:1.4}
+details p{margin:0;padding:0 13px 12px}
+.note{font-size:14px;color:var(--muted);line-height:1.6}
+.sources{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+@media(max-width:900px){
+  .page{grid-template-columns:1fr}
+  .toc{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -219,34 +167,336 @@ body.dark .pinSub{color:#94a3b8}
     <div class="titleClock">
       <h1>Portfolio Capacity Monitor</h1>
       <div class="clockWrap">
-        <a id="clockLabel" href="https://time.is/Hanoi" target="_blank" rel="noopener noreferrer" title="Xem giờ tại time.is">Hanoi</a>
+        <a id="clockLabel" href="https://time.is/Hanoi" title="Xem giờ tại time.is" rel="noopener noreferrer">Hanoi</a>
         <span id="clock"></span>
       </div>
     </div>
     <div class="actions">
       <button id="themeBtn" type="button">☾ Dark</button>
-      <button id="refreshBtn" type="button">↻ Refresh</button>
-      <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 21-12-2026 time 23-04</div>
-<nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html" aria-current="page">ABOUT US</a></nav>
-<main class="empty-page" aria-label="About Us"></main>
+
+  <div id="versionLine">Last updated: 25-12-2026 time 13-02</div>
+  <nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html" aria-current="page">ABOUT US</a></nav>
+
+  <div class="page">
+    <nav class="toc" aria-label="Mục lục">
+      <b>Mục lục</b>
+      <ol>
+        <li><a href="#la-ai">Mark Minervini là ai</a></li>
+        <li><a href="#cot-moc">Cột mốc sự nghiệp</a></li>
+        <li><a href="#hoc-tu-ai">Ông học từ ai</a></li>
+        <li><a href="#triet-ly">Triết lý cốt lõi: thua ít</a></li>
+        <li><a href="#sepa">SEPA: năm yếu tố</a></li>
+        <li><a href="#giai-doan">Bốn giai đoạn của cổ phiếu</a></li>
+        <li><a href="#trend-template">Trend Template: 8 tiêu chí</a></li>
+        <li><a href="#vcp">Mẫu hình VCP</a></li>
+        <li><a href="#rui-ro">Rủi ro và khối lượng lệnh</a></li>
+        <li><a href="#hieu-lam">Ba hiểu lầm thường gặp</a></li>
+        <li><a href="#viet-nam">Áp dụng ở Việt Nam</a></li>
+        <li><a href="#quy-trinh">Quy trình tổng hợp</a></li>
+        <li><a href="#sach">Sách của ông</a></li>
+        <li><a href="#hoi-nhanh">Hỏi nhanh</a></li>
+        <li><a href="#nguon">Nguồn và lưu ý</a></li>
+      </ol>
+    </nav>
+
+    <article class="article">
+      <header>
+        <h2 class="title">Mark Minervini và phương pháp giao dịch SEPA</h2>
+        <p class="lead">Mark Minervini không nổi tiếng vì đoán đúng thị trường. Ông nổi tiếng vì một bộ quy tắc rất nghiêm: chỉ mua những cổ phiếu mạnh nhất, mua đúng điểm, và cắt lỗ sớm hơn phần lớn nhà đầu tư dám làm. Trang này trình bày tiểu sử, thành tích và toàn bộ phương pháp cốt lõi của ông, kèm những điều chỉnh cần có khi áp dụng ở Việt Nam.</p>
+        <p class="byline">Tổng hợp từ bài viết của <a href="https://uptrend.vn/kien-thuc/mark-minervini/" rel="noopener noreferrer">Uptrend.vn</a> (cập nhật 10/11/2026), có diễn giải và bổ sung thêm.</p>
+      </header>
+
+      <section id="la-ai">
+        <h3>1. Mark Minervini là ai</h3>
+        <p>Mark Minervini là một nhà giao dịch cổ phiếu người Mỹ, chuyên tìm và nắm giữ những cổ phiếu tăng trưởng mạnh nhất của thị trường. Ông không xuất thân từ một trường kinh tế danh tiếng hay một quỹ đầu tư lớn. Ông tự học, bắt đầu bằng số vốn nhỏ và thua lỗ trong những năm đầu giống như đa số người mới.</p>
+        <p>Điểm khác biệt nằm ở cách ông phản ứng với thất bại: ghi chép lại từng lệnh, mổ xẻ nguyên nhân của mỗi lệnh thua, rồi biến bài học thành quy tắc có thể kiểm chứng. Về sau, những quy tắc đó trở thành một quy trình hoàn chỉnh.</p>
+        <p>Ngày nay tên ông gắn với ba thứ mà hầu như nhà đầu tư theo xu hướng nào cũng biết:</p>
+        <ul>
+          <li><b>SEPA</b> (Specific Entry Point Analysis): khung phân tích để quyết định có mua một cổ phiếu hay không.</li>
+          <li><b>Trend Template</b>: bộ lọc gồm 8 điều kiện nhận ra cổ phiếu đang trong giai đoạn tăng giá.</li>
+          <li><b>VCP</b> (Volatility Contraction Pattern): mẫu hình nền giá co hẹp, cho điểm mua mà mức cắt lỗ nằm rất gần.</li>
+        </ul>
+        <div class="callout"><p>Ông không thắng nhiều hơn người khác bao nhiêu. Ông thua ít hơn rất nhiều, và đó mới là phần cốt lõi của toàn bộ phương pháp.</p></div>
+      </section>
+
+      <section id="cot-moc">
+        <h3>2. Cột mốc sự nghiệp</h3>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Năm</th><th>Cột mốc</th></tr></thead>
+            <tbody>
+              <tr><td>Cuối thập niên 1990</td><td>Theo phần giới thiệu trong sách của ông, tài khoản tăng trung bình khoảng 220% mỗi năm trong 5 năm liên tiếp, cộng dồn hơn 33.000%.</td></tr>
+              <tr><td>1997</td><td>Vô địch U.S. Investing Championship, giải giao dịch bằng tiền thật, với lợi nhuận 155% trong năm.</td></tr>
+              <tr><td>2001</td><td>Được nhà báo tài chính Jack Schwager phỏng vấn trong <i>Stock Market Wizards</i>, bộ sách về những nhà giao dịch xuất sắc nhất nước Mỹ.</td></tr>
+              <tr><td>2013</td><td>Xuất bản <i>Trade Like a Stock Market Wizard</i>, trình bày gần trọn vẹn phương pháp SEPA.</td></tr>
+              <tr><td>2015</td><td>Viết chung cuốn <i>Momentum Masters</i>.</td></tr>
+              <tr><td>2017 và 2019</td><td>Xuất bản <i>Think &amp; Trade Like a Champion</i> và <i>Mindset Secrets for Winning</i>.</td></tr>
+              <tr><td>2021</td><td>Vô địch U.S. Investing Championship lần thứ hai, với lợi nhuận 334,8% trong năm.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Con số 220% mỗi năm nghe khó tin, nên cần đặt nó đúng bối cảnh: đây là số liệu do chính ông công bố, ở giai đoạn thị trường Mỹ tăng rất mạnh, với tài khoản nhỏ và danh mục tập trung. Thứ đáng học không phải con số đó, mà là việc ông duy trì được kết quả nhiều năm liền nhờ rất ít khoản lỗ lớn. Ông cũng không công bố tổng tài sản cá nhân, vì vậy mọi con số về giàu có của ông đều chỉ là suy đoán.</p>
+        <p>Hai chức vô địch cách nhau 24 năm cũng là một dữ kiện đáng chú ý: cùng một phương pháp, hai thị trường rất khác nhau, vẫn cho kết quả vượt trội.</p>
+      </section>
+
+      <section id="hoc-tu-ai">
+        <h3>3. Ông học từ ai</h3>
+        <p>Minervini tự nhận mình học chủ yếu từ chính thị trường, nhưng nền móng tư duy của ông đến từ ba người đi trước:</p>
+        <div class="defs">
+          <div class="def"><h4>William O'Neil</h4><p>Cha đẻ của phương pháp CANSLIM. Từ ông, Minervini lấy nền tảng về cổ phiếu tăng trưởng dẫn dắt thị trường và việc mua khi giá vượt khỏi một nền giá.</p></div>
+          <div class="def"><h4>Stan Weinstein</h4><p>Người chia đời sống của một cổ phiếu thành bốn giai đoạn. Minervini cụ thể hóa ý tưởng này thành Trend Template với các con số rõ ràng.</p></div>
+          <div class="def"><h4>Jesse Livermore</h4><p>Huyền thoại đầu cơ đầu thế kỷ 20. Từ ông, Minervini kế thừa tinh thần đi theo đường ít kháng cự nhất và kỷ luật cắt lỗ.</p></div>
+        </div>
+        <p>Ông không phát minh ra từng mảnh ghép. Cái ông làm được là ghép chúng thành một quy trình chặt chẽ, có con số cụ thể, rồi tuân thủ quy trình đó đều đặn. Sự khác biệt giữa SEPA và CANSLIM nằm ở chi tiết: SEPA nhấn mạnh hơn vào việc xác định trước điểm vào, điểm cắt lỗ và đo mức độ co hẹp của nền giá.</p>
+      </section>
+
+      <section id="triet-ly">
+        <h3>4. Triết lý cốt lõi: thua ít</h3>
+        <p>Nhiều người đọc Minervini để tìm cách chọn cổ phiếu, nhưng phần ông nhấn mạnh nhất lại là quản trị rủi ro. Ông khuyên không để bất kỳ khoản lỗ nào vượt quá 10%, và mức lỗ trung bình của mỗi lệnh phải thấp hơn nhiều con số đó.</p>
+        <p>Lý do là toán học. Lỗ càng sâu thì đường quay về vốn càng dài, vì phần lãi cần thiết được tính trên số vốn đã bị thu nhỏ:</p>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th class="num">Mức lỗ</th><th class="num">Phần lãi cần để về vốn</th></tr></thead>
+            <tbody>
+              <tr><td class="num">-5%</td><td class="num">+5,3%</td></tr>
+              <tr><td class="num">-7%</td><td class="num">+7,5%</td></tr>
+              <tr><td class="num">-10%</td><td class="num">+11,1%</td></tr>
+              <tr><td class="num">-20%</td><td class="num">+25,0%</td></tr>
+              <tr><td class="num">-30%</td><td class="num">+42,9%</td></tr>
+              <tr><td class="num">-50%</td><td class="num">+100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Người cắt lỗ sớm có thể sai nhiều lần mà tài khoản vẫn đứng vững. Chỉ cần vài lần đúng với những cổ phiếu dẫn dắt, phần lãi lớn sẽ bù lại tất cả các khoản lỗ nhỏ.</p>
+        <div class="callout">
+          <p><b>Ví dụ minh họa.</b> Giả sử bạn chỉ thắng 4 trên 10 lệnh, lãi trung bình mỗi lệnh thắng là 18% và lỗ trung bình mỗi lệnh thua là 6%. Kỳ vọng mỗi lệnh là 0,4 × 18% − 0,6 × 6% = +3,6%. Tỷ lệ thắng dưới 50% vẫn sinh lời, miễn là lỗ nhỏ và lãi lớn.</p>
+        </div>
+      </section>
+
+      <section id="sepa">
+        <h3>5. SEPA: đủ năm yếu tố mới mua</h3>
+        <p>SEPA là bộ lọc cuối cùng trước khi bấm lệnh. Năm yếu tố dưới đây phải cùng có mặt. Thiếu một yếu tố thì đứng ngoài, dù cổ phiếu có hấp dẫn đến đâu.</p>
+        <div class="defs">
+          <div class="def">
+            <h4>1. Xu hướng giá (Trend)</h4>
+            <p>Cổ phiếu phải đang ở giai đoạn tăng giá, thể hiện qua Trend Template. Ông không mua cổ phiếu "rẻ" đang đi xuống, vì giá rẻ chưa phải lý do để giá tăng.</p>
+            <p class="ask">Câu hỏi cần tự trả lời: cổ phiếu có đang ở giai đoạn 2 và nằm trong nhóm mạnh nhất thị trường không?</p>
+          </div>
+          <div class="def">
+            <h4>2. Nền tảng lợi nhuận (Fundamentals)</h4>
+            <p>Ông ưu tiên doanh nghiệp có lợi nhuận và doanh thu tăng nhanh, tốt hơn nữa là đang tăng tốc, cùng biên lợi nhuận cải thiện. Đà tăng trưởng quan trọng hơn việc cổ phiếu có vẻ rẻ theo các chỉ số định giá.</p>
+            <p class="ask">Câu hỏi cần tự trả lời: lợi nhuận và doanh thu những quý gần nhất có đang cải thiện không?</p>
+          </div>
+          <div class="def">
+            <h4>3. Chất xúc tác (Catalyst)</h4>
+            <p>Phải có lý do khiến thị trường sẵn sàng trả giá cao hơn: sản phẩm mới, thay đổi ban lãnh đạo, ngành bước vào chu kỳ thuận lợi, hoặc một thay đổi lớn trong mô hình kinh doanh.</p>
+            <p class="ask">Câu hỏi cần tự trả lời: điều gì khiến dòng tiền sẽ tiếp tục đổ vào cổ phiếu này?</p>
+          </div>
+          <div class="def">
+            <h4>4. Điểm mua cụ thể (Entry point)</h4>
+            <p>Mua không phải lúc "thấy đẹp" mà là khi giá chạm một mức xác định trước, thường là điểm pivot của một nền giá co hẹp, kèm khối lượng tăng. Mua đúng điểm giúp mức cắt lỗ nằm rất gần.</p>
+            <p class="ask">Câu hỏi cần tự trả lời: giá mua chính xác là bao nhiêu và điều kiện khối lượng là gì?</p>
+          </div>
+          <div class="def">
+            <h4>5. Điểm thoát (Exit point)</h4>
+            <p>Phải biết trước mức giá sẽ cắt lỗ nếu sai, và quy tắc chốt lời nếu đúng. Điểm thoát được viết ra trước khi vào lệnh, không quyết định trong lúc cảm xúc đang dâng cao.</p>
+            <p class="ask">Câu hỏi cần tự trả lời: nếu giá đi ngược, tôi thoát ở đâu và mất bao nhiêu phần trăm vốn?</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="giai-doan">
+        <h3>6. Bốn giai đoạn của một cổ phiếu</h3>
+        <p>Mọi cổ phiếu đi qua bốn giai đoạn lặp đi lặp lại: tích lũy, tăng giá, phân phối và suy giảm. Minervini chỉ mua ở giai đoạn 2. Đây là lý do ông bỏ qua phần lớn những cổ phiếu mà người khác đang "bắt đáy".</p>
+        <figure>
+          <svg viewBox="0 0 640 220" role="img" aria-labelledby="t1 d1">
+            <title id="t1">Bốn giai đoạn của một cổ phiếu</title>
+            <desc id="d1">Đường giá đi ngang ở vùng thấp, tăng mạnh, đi ngang ở vùng cao rồi giảm. Giai đoạn 2 được tô nổi bật.</desc>
+            <rect class="zone" x="150" y="10" width="180" height="170"/>
+            <path class="px" d="M10,150 C30,140 50,160 70,148 S110,158 150,150 L190,130 L215,138 L260,90 L285,100 L330,45 L360,55 L390,40 L420,58 L450,45 L470,60 L520,95 L545,88 L600,160 L630,170"/>
+            <line class="sep" x1="150" y1="10" x2="150" y2="185"/>
+            <line class="sep" x1="330" y1="10" x2="330" y2="185"/>
+            <line class="sep" x1="470" y1="10" x2="470" y2="185"/>
+            <text x="80" y="205" text-anchor="middle" font-size="14" font-weight="700">1. Tích lũy</text>
+            <text x="240" y="205" text-anchor="middle" font-size="14" font-weight="700">2. Tăng giá (mua)</text>
+            <text x="400" y="205" text-anchor="middle" font-size="14" font-weight="700">3. Phân phối</text>
+            <text x="550" y="205" text-anchor="middle" font-size="14" font-weight="700">4. Suy giảm</text>
+          </svg>
+          <figcaption>Sơ đồ minh họa, không phải dữ liệu thực. Vùng tô xanh là giai đoạn duy nhất ông chấp nhận mua.</figcaption>
+        </figure>
+        <ul>
+          <li><b>Giai đoạn 1, tích lũy:</b> giá đi ngang ở vùng thấp sau một đợt giảm, thanh khoản thấp. Chưa có xu hướng.</li>
+          <li><b>Giai đoạn 2, tăng giá:</b> giá vượt khỏi nền, các đường trung bình dốc lên, đây là nơi tạo ra phần lớn lợi nhuận.</li>
+          <li><b>Giai đoạn 3, phân phối:</b> giá đi ngang ở vùng cao, biến động lớn dần, dòng tiền lớn bắt đầu bán ra.</li>
+          <li><b>Giai đoạn 4, suy giảm:</b> giá nằm dưới các đường trung bình và liên tục tạo đáy thấp hơn.</li>
+        </ul>
+      </section>
+
+      <section id="trend-template">
+        <h3>7. Trend Template: 8 tiêu chí xác nhận giai đoạn 2</h3>
+        <p>Trend Template biến khái niệm "cổ phiếu đang trong xu hướng tăng" thành tám điều kiện có thể kiểm tra bằng máy. Cổ phiếu phải thỏa mãn cả tám điều kiện mới được vào danh sách theo dõi. Các ngưỡng dưới đây theo sách của ông, xây dựng cho thị trường Mỹ.</p>
+        <ol>
+          <li>Giá hiện tại nằm trên cả đường trung bình 150 ngày và 200 ngày.</li>
+          <li>Đường trung bình 150 ngày nằm trên đường trung bình 200 ngày.</li>
+          <li>Đường trung bình 200 ngày dốc lên ít nhất một tháng, tốt nhất từ bốn đến năm tháng trở lên.</li>
+          <li>Đường trung bình 50 ngày nằm trên cả hai đường 150 ngày và 200 ngày.</li>
+          <li>Giá hiện tại nằm trên đường trung bình 50 ngày.</li>
+          <li>Giá cao hơn đáy 52 tuần ít nhất 30%. Những siêu cổ phiếu thường cao hơn đáy rất nhiều.</li>
+          <li>Giá cách đỉnh 52 tuần không quá 25%, càng gần đỉnh càng tốt.</li>
+          <li>Điểm sức mạnh giá tương đối (RS) tối thiểu 70, tốt nhất ở vùng 80 đến 90 trở lên.</li>
+        </ol>
+        <p>Chỉ số RS so sánh mức tăng của cổ phiếu với toàn bộ thị trường, xếp hạng từ 1 đến 99. Điểm càng cao nghĩa là cổ phiếu càng thuộc nhóm dẫn dắt. Bộ lọc này không cho biết lúc nào nên mua, nó chỉ cho biết cổ phiếu nào đáng để chờ.</p>
+      </section>
+
+      <section id="vcp">
+        <h3>8. Mẫu hình VCP: chọn điểm mua với mức cắt lỗ ngắn</h3>
+        <p>VCP là mẫu hình nền giá mà biên độ dao động co hẹp dần. Sau mỗi nhịp điều chỉnh, giá chỉ lùi sâu ít hơn nhịp trước, trong khi khối lượng giao dịch cạn dần. Điều này cho thấy lực bán đang cạn kiệt: những người muốn bán đã bán, chỉ còn lại người nắm giữ chắc tay.</p>
+        <figure>
+          <svg viewBox="0 0 640 240" role="img" aria-labelledby="t2 d2">
+            <title id="t2">Mẫu hình VCP</title>
+            <desc id="d2">Giá dao động với biên độ nhỏ dần, khối lượng giảm dần, sau đó giá vượt điểm pivot kèm khối lượng tăng mạnh.</desc>
+            <path class="px" d="M20,150 L70,40 L120,130 L170,60 L215,110 L255,72 L290,98 L320,80 L345,90 L372,78 L420,40 L470,28"/>
+            <line class="guide" x1="300" y1="80" x2="500" y2="80"/>
+            <text x="505" y="84" font-size="13" font-weight="700">pivot</text>
+            <text x="95" y="30" text-anchor="middle" font-size="12" class="muted">co hẹp 1: khoảng 25%</text>
+            <text x="195" y="135" text-anchor="middle" font-size="12" class="muted">co hẹp 2: khoảng 12%</text>
+            <text x="272" y="125" text-anchor="middle" font-size="12" class="muted">co hẹp 3: khoảng 6%</text>
+            <line class="sep" x1="10" y1="170" x2="630" y2="170"/>
+            <rect class="vol" x="30"  y="180" width="12" height="40"/>
+            <rect class="vol" x="52"  y="186" width="12" height="34"/>
+            <rect class="vol" x="74"  y="182" width="12" height="38"/>
+            <rect class="vol" x="96"  y="190" width="12" height="30"/>
+            <rect class="vol" x="118" y="194" width="12" height="26"/>
+            <rect class="vol" x="140" y="192" width="12" height="28"/>
+            <rect class="vol" x="162" y="198" width="12" height="22"/>
+            <rect class="vol" x="184" y="200" width="12" height="20"/>
+            <rect class="vol" x="206" y="203" width="12" height="17"/>
+            <rect class="vol" x="228" y="205" width="12" height="15"/>
+            <rect class="vol" x="250" y="207" width="12" height="13"/>
+            <rect class="vol" x="272" y="208" width="12" height="12"/>
+            <rect class="vol" x="294" y="209" width="12" height="11"/>
+            <rect class="vol" x="316" y="208" width="12" height="12"/>
+            <rect class="vol" x="338" y="209" width="12" height="11"/>
+            <rect class="volHi" x="372" y="176" width="12" height="44"/>
+            <rect class="volHi" x="394" y="182" width="12" height="38"/>
+            <text x="320" y="236" text-anchor="middle" font-size="12" class="muted">khối lượng cạn dần, rồi tăng mạnh khi vượt pivot</text>
+          </svg>
+          <figcaption>Sơ đồ minh họa, không phải dữ liệu thực. Các tỷ lệ co hẹp chỉ là ví dụ.</figcaption>
+        </figure>
+        <h4>Cách đọc mẫu hình</h4>
+        <ul>
+          <li><b>Co hẹp dần:</b> mỗi nhịp điều chỉnh nông hơn nhịp trước. Mẫu hình thường có từ hai đến sáu lần co hẹp.</li>
+          <li><b>Khối lượng cạn:</b> khối lượng thấp dần về phía bên phải của nền, đặc biệt ở nhịp co hẹp cuối.</li>
+          <li><b>Điểm pivot:</b> là đỉnh của nhịp co hẹp cuối cùng, tức mức giá mà nếu bị vượt qua thì lực bán gần như đã hết.</li>
+          <li><b>Mua khi vượt pivot với khối lượng tăng:</b> khối lượng bùng nổ xác nhận có dòng tiền thật đang vào.</li>
+          <li><b>Cắt lỗ ngay dưới nhịp co hẹp cuối:</b> vì nhịp này rất nhỏ nên mức cắt lỗ nằm sát điểm mua, rủi ro mỗi lệnh thấp.</li>
+        </ul>
+        <p>Đây là lý do VCP được ưa chuộng: nó cho phép mua cổ phiếu mạnh với rủi ro nhỏ, thay vì đuổi theo giá khi đã chạy xa khỏi nền.</p>
+      </section>
+
+      <section id="rui-ro">
+        <h3>9. Quản trị rủi ro và khối lượng lệnh</h3>
+        <p>Chọn đúng cổ phiếu chỉ là một nửa công việc. Nửa còn lại là quyết định mua bao nhiêu, để một lệnh sai không làm tổn thương tài khoản. Cách tính thông dụng là xuất phát từ số tiền sẵn sàng mất cho mỗi lệnh:</p>
+        <div class="callout">
+          <p><b>Khối lượng = (Vốn × % rủi ro mỗi lệnh) ÷ (Giá mua − Giá cắt lỗ)</b></p>
+          <p><b>Ví dụ minh họa.</b> Vốn 1 tỷ đồng, chấp nhận rủi ro 1% mỗi lệnh, tức 10 triệu đồng. Giá mua 50.000, mức cắt lỗ 46.500 (lỗ 7%), mỗi cổ phiếu lỗ 3.500. Khối lượng tối đa khoảng 10.000.000 ÷ 3.500 ≈ 2.857, làm tròn xuống 2.800 cổ phiếu, tương đương 140 triệu đồng, khoảng 14% vốn. Ví dụ chưa tính phí, lãi vay margin và trượt giá.</p>
+        </div>
+        <ul>
+          <li><b>Xác định điểm cắt lỗ trước khi mua</b> và tính khối lượng từ điểm đó, không làm ngược lại.</li>
+          <li><b>Cắt lỗ là quy tắc, không phải gợi ý.</b> Không nới mức cắt lỗ khi giá đi ngược.</li>
+          <li><b>Lỗ càng sâu, hậu quả càng nặng</b> như bảng ở phần 4. Vì vậy mức lỗ tối đa mỗi lệnh phải được giữ nhỏ.</li>
+          <li><b>Giảm quy mô khi thị trường xấu hoặc khi bạn đang thua liên tiếp,</b> và tăng dần khi kết quả cải thiện.</li>
+          <li><b>Nếu dùng đòn bẩy,</b> hãy theo dõi sát tỷ lệ ký quỹ. Trang <a href="megabot.html">MEGABOT</a> trong website này dùng để tính tỷ lệ cọc, sức mua và số cổ phiếu tối đa có thể mua thêm.</li>
+        </ul>
+      </section>
+
+      <section id="hieu-lam">
+        <h3>10. Ba hiểu lầm thường gặp</h3>
+        <div class="defs">
+          <div class="def"><h4>"Minervini là dân lướt sóng."</h4><p>Sai. Ông giữ cổ phiếu từ vài tuần đến nhiều tháng, miễn là xu hướng còn nguyên vẹn. Ông chỉ bán sớm khi lệnh sai, không phải vì thích ra vào liên tục.</p></div>
+          <div class="def"><h4>"Thuộc VCP là đủ."</h4><p>VCP chỉ là một trong năm yếu tố của SEPA. Một VCP đẹp ở cổ phiếu không có lợi nhuận, hoặc xuất hiện khi thị trường chung đang giảm, vẫn có thể thất bại.</p></div>
+          <div class="def"><h4>"Phương pháp này chỉ hợp thị trường Mỹ."</h4><p>Nguyên lý cung cầu và tâm lý đám đông ở đâu cũng giống nhau. Phần cần chỉnh là các chi tiết thực thi, trình bày ngay ở phần sau.</p></div>
+        </div>
+      </section>
+
+      <section id="viet-nam">
+        <h3>11. Áp dụng ở Việt Nam: giữ nguyên lý, chỉnh chi tiết</h3>
+        <ul>
+          <li><b>Chu kỳ thanh toán T+2:</b> cổ phiếu mua hôm nay phải đến chiều ngày làm việc thứ hai mới bán được. Mức cắt lỗ không thể "chặt" như ở Mỹ trong vài phiên đầu, nên hãy giảm quy mô lệnh để bù lại.</li>
+          <li><b>Biên độ giá trần sàn:</b> cổ phiếu có thể giảm sàn nhiều phiên liên tiếp mà không có người mua. Tránh dồn quá nhiều vốn vào một mã.</li>
+          <li><b>Thanh khoản:</b> nhiều mã nhỏ vẽ ra mẫu hình rất đẹp nhưng thiếu người giao dịch, khó vào và khó ra. Ưu tiên các mã có giá trị giao dịch hằng ngày đủ lớn so với khối lượng bạn định mua.</li>
+          <li><b>Thị trường chung quan trọng hơn:</b> cổ phiếu Việt Nam di chuyển rất cùng chiều với chỉ số. Hãy đánh giá xu hướng thị trường chung trước khi tìm điểm mua.</li>
+          <li><b>Sức mạnh giá:</b> ở Mỹ có sẵn bảng xếp hạng RS do các tổ chức tính. Ở Việt Nam bạn thường phải tự tính, hoặc dùng công cụ xếp hạng sức mạnh giá trên toàn thị trường, rồi áp ngưỡng như trong Trend Template.</li>
+          <li><b>Số lượng cổ phiếu tăng trưởng mạnh ít hơn:</b> danh sách đạt chuẩn thường ngắn hơn thị trường Mỹ. Chấp nhận đứng ngoài khi không có cơ hội đủ tốt, vì tiền mặt cũng là một vị thế.</li>
+        </ul>
+      </section>
+
+      <section id="quy-trinh">
+        <h3>12. Quy trình áp dụng tổng hợp</h3>
+        <p class="note">Phần này là tổng hợp của trang để dễ thực hành, không phải trích dẫn nguyên văn từ Minervini.</p>
+        <ol>
+          <li><b>Đọc thị trường chung.</b> Chỉ số đang tăng, đi ngang hay giảm? Thị trường xấu thì giảm quy mô hoặc đứng ngoài.</li>
+          <li><b>Lọc bằng Trend Template.</b> Giữ lại những mã thỏa đủ 8 điều kiện.</li>
+          <li><b>Xếp hạng sức mạnh và loại mã kém thanh khoản.</b> Ưu tiên nhóm RS cao nhất.</li>
+          <li><b>Kiểm tra nền tảng lợi nhuận và chất xúc tác.</b> Loại những mã lợi nhuận đang xấu đi hoặc không có câu chuyện.</li>
+          <li><b>Chờ mẫu hình VCP.</b> Xác định trước điểm pivot, mức cắt lỗ và điều kiện khối lượng.</li>
+          <li><b>Tính khối lượng theo rủi ro</b> như phần 9, rồi đặt cảnh báo giá ở điểm pivot.</li>
+          <li><b>Mua khi giá vượt pivot cùng khối lượng tăng.</b> Cắt lỗ đúng kế hoạch nếu sai. Ghi lại mọi lệnh vào nhật ký giao dịch để rút kinh nghiệm.</li>
+        </ol>
+      </section>
+
+      <section id="sach">
+        <h3>13. Sách của Mark Minervini</h3>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Sách</th><th>Năm</th><th>Nội dung chính</th></tr></thead>
+            <tbody>
+              <tr><td><i>Trade Like a Stock Market Wizard</i> (bản tiếng Việt: <i>Giao dịch như một phù thủy chứng khoán</i>)</td><td>2013</td><td>Toàn bộ SEPA, Trend Template và VCP. Nên đọc đầu tiên.</td></tr>
+              <tr><td><i>Momentum Masters</i> (viết chung)</td><td>2015</td><td>Trao đổi với các nhà giao dịch xu hướng hàng đầu.</td></tr>
+              <tr><td><i>Think &amp; Trade Like a Champion</i></td><td>2017</td><td>Điểm mua, điểm bán và quản lý vị thế.</td></tr>
+              <tr><td><i>Mindset Secrets for Winning</i></td><td>2019</td><td>Tâm lý và thói quen của người giao dịch thắng lợi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="hoi-nhanh">
+        <h3>14. Hỏi nhanh</h3>
+        <details>
+          <summary>Mark Minervini kiếm được bao nhiêu tiền?</summary>
+          <p>Con số được nhắc nhiều nhất là mức tăng trung bình khoảng 220% mỗi năm trong 5 năm liên tiếp cuối thập niên 1990, cộng dồn trên 33.000%, theo lời giới thiệu trong sách của ông. Ông không công bố tổng tài sản cá nhân.</p>
+        </details>
+        <details>
+          <summary>SEPA là gì?</summary>
+          <p>SEPA (Specific Entry Point Analysis) là phương pháp chọn cổ phiếu dựa trên năm yếu tố: xu hướng giá, nền tảng lợi nhuận, chất xúc tác, điểm mua cụ thể và điểm thoát khi sai.</p>
+        </details>
+        <details>
+          <summary>Mua ở giai đoạn nào của cổ phiếu?</summary>
+          <p>Chỉ ở giai đoạn 2, giai đoạn tăng giá, được xác nhận bằng Trend Template. Ông tránh giai đoạn 1 (chưa có xu hướng), giai đoạn 3 (phân phối) và giai đoạn 4 (suy giảm).</p>
+        </details>
+        <details>
+          <summary>Nên cắt lỗ ở mức nào?</summary>
+          <p>Minervini khuyên không để một khoản lỗ vượt quá 10% và giữ lỗ trung bình thấp hơn nhiều. Mức cụ thể cho từng lệnh phụ thuộc vào mẫu hình và điểm mua, nhưng luôn được xác định trước khi mua.</p>
+        </details>
+        <details>
+          <summary>Phương pháp có áp dụng được ở Việt Nam không?</summary>
+          <p>Áp dụng được về nguyên lý, nhưng cần điều chỉnh vì thanh khoản thấp hơn, chu kỳ T+2, biên độ giá trần sàn và số lượng cổ phiếu tăng trưởng mạnh ít hơn so với thị trường Mỹ.</p>
+        </details>
+        <details>
+          <summary>Nên đọc sách nào trước?</summary>
+          <p><i>Trade Like a Stock Market Wizard</i>, vì cuốn này trình bày gần trọn vẹn SEPA, Trend Template và VCP. Sau đó đọc <i>Think &amp; Trade Like a Champion</i> để hiểu sâu hơn về điểm mua, điểm bán, và <i>Mindset Secrets for Winning</i> cho phần tâm lý.</p>
+        </details>
+      </section>
+
+      <section id="nguon" class="sources">
+        <h3>Nguồn và lưu ý</h3>
+        <p class="note">Nội dung tổng hợp và diễn giải từ bài <a href="https://uptrend.vn/kien-thuc/mark-minervini/" rel="noopener noreferrer">"Mark Minervini là ai? Tiểu sử, thành tích, phương pháp SEPA và sách"</a> trên Uptrend.vn (cập nhật 10/11/2026), bổ sung giải thích về Trend Template, VCP và ví dụ tính toán. Các con số thành tích được tổng hợp lại từ nguồn đó và từ lời giới thiệu trong sách của ông, không do trang này kiểm chứng độc lập.</p>
+        <p class="note">Trang này chỉ mang tính kiến thức, không phải khuyến nghị mua bán. Mọi ví dụ số liệu đều là minh họa. Quyết định đầu tư và rủi ro thuộc về nhà đầu tư.</p>
+      </section>
+    </article>
+  </div>
 </div>
-<script>
-"use strict";
-(function(){
-const $=id=>document.getElementById(id);
-try{if(window.top!==window.self)throw 0;}catch(e){document.documentElement.textContent="";throw new Error("Framing blocked");}
-const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const applyTheme=t=>{document.body.classList.toggle("dark",t==="dark");$("themeBtn").textContent=t==="dark"?"☀ Light":"☾ Dark";set("theme",t)};
-applyTheme(get("theme")==="dark"?"dark":"light");
-$("themeBtn").addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
-$("lockBtn").addEventListener("click",()=>{try{localStorage.removeItem("pcm_pin_ok_date")}catch{};location.href="megabot.html"});
-const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
-const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
-$("refreshBtn").addEventListener("click",()=>location.reload());
-})();</script>
 </body>
 </html>
