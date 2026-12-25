@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2alvfAh5HkFHRGFDO91DDfTh/cPtrEA/AhYBCIuwWUU='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qQqNKaHAygRz+EfUerJmKcTHBmqrkAfiqgK4/QOCYYA='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -225,6 +225,8 @@ body.home-locked #homeGate{display:flex}
 .ssi-net-value{color:var(--blue);font-size:clamp(29px,6vw,54px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;margin:5px 0;overflow-wrap:anywhere}
 .ssi-net-value span{font-size:.6em}
 .ssi-net-note{font-size:11px;color:var(--muted)}
+.ssi-net-note.warning{color:var(--amber)}
+[hidden]{display:none!important}
 
 .ssi-debt-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 5px;max-width:650px}
 .ssi-debt-row label{font-size:13px;font-weight:800;color:var(--muted);margin:0}
@@ -282,8 +284,8 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 25-12-2026 time 16-06</div>
-<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
+<div id="versionLine">Last updated: 25-12-2026 time 16-15</div>
+<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
   <div class="indexTitle">TÌNH TRẠNG TÀI KHOẢN SSI</div>
@@ -292,6 +294,7 @@ body.home-locked #homeGate{display:flex}
     <div class="ssi-net-asset result">
       <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
       <div class="ssi-net-value" id="ssiNetAsset" aria-live="polite">—</div>
+      <div class="ssi-net-note warning" id="ssiDebtStale">Nợ và tiền bán chờ về chưa cập nhật theo báo cáo mới (đang dùng số SSI 22/12/2026), nên tổng tài sản ròng chỉ mang tính tham khảo.</div>
       <details class="ssi-settings">
         <summary>Thông số nợ</summary>
         <div class="ssi-net-note">Giá trị thị trường + Tiền bán chờ về − Tổng nợ</div>
@@ -301,8 +304,7 @@ body.home-locked #homeGate{display:flex}
           <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">444,549,984</div></div>
           <button id="ssiDebtSave" type="button">Cập nhật</button>
         </div>
-        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 22/12/2026.</div>
-        <div class="ssi-net-note ssi-reference">Đối chiếu báo cáo: 694,747,350 + 194,108,511 − 638,658,495 = 250,197,366 đ</div>
+        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số nợ và tiền bán chờ về đang theo báo cáo SSI 22/12/2026; cần nhập số mới khi có báo cáo.</div>
       </details>
     </div>
     <div class="ssi-summary">
@@ -347,7 +349,7 @@ const POSITIONS=[
 const SNAPSHOT="2026-12-25";
 const REPORT_DEBT=638658495;
 const REPORT_RECEIVABLE=194108511;
-const DEBT_KEY="pcm_ssi_debt_receivable_20261222_v2";
+const DEBT_KEY="pcm_ssi_debt_receivable_20261225_v3";
 const ALLOW_PROXY_FALLBACK=true;
 const quoteMap={};
 const fmt=v=>Math.round(v).toLocaleString("en-US");
@@ -363,6 +365,7 @@ function debtStatus(message,isWarning=false){
   status.textContent=message;
   status.className="ssi-net-note"+(isWarning?" warning":"");
 }
+$("ssiDebtStale").hidden=!!(balances&&goodMoney(balances.debt)&&goodMoney(balances.receivable));
 if(totalDebt!==REPORT_DEBT||saleReceivable!==REPORT_RECEIVABLE)debtStatus("Đang dùng số nợ và tiền bán do anh cập nhật trên trình duyệt.");
 function parseMoney(id){
   const raw=$(id).value.trim();
@@ -377,6 +380,7 @@ function saveDebt(){
   set(DEBT_KEY,JSON.stringify({debt,receivable}));
   $("ssiDebtInput").value=fmt(debt);$("ssiReceivableInput").value=fmt(receivable);
   debtStatus("Đã cập nhật cả tổng nợ và tiền bán chờ về.");
+  $("ssiDebtStale").hidden=true;
   render();
 }
 const signed=v=>(v>0?"+":"")+fmt(v);
