@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Lg90V3RxZ+pgD66GgNA/vWmgdBaKZLfWmnA9cBJs8w='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2alvfAh5HkFHRGFDO91DDfTh/cPtrEA/AhYBCIuwWUU='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -282,13 +282,13 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 22-12-2026 time 12-39</div>
+<div id="versionLine">Last updated: 25-12-2026 time 16-06</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
   <div class="indexTitle">TÌNH TRẠNG TÀI KHOẢN SSI</div>
   <div class="ssi-wrap">
-    <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 21/12/2026 · đang chờ báo giá</div></div>
+    <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 25/12/2026 · đang chờ báo giá</div></div>
     <div class="ssi-net-asset result">
       <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
       <div class="ssi-net-value" id="ssiNetAsset" aria-live="polite">—</div>
@@ -319,7 +319,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 22/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
+    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 25/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -339,10 +339,12 @@ const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour
 const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
 
 const POSITIONS=[
-  {symbol:"FPT",qty:12001,available:12001,avg:46057,cost:552730057,anchor:47050},
-  {symbol:"MCH",qty:1100,available:0,avg:114700,cost:126170000,anchor:114200}
+  {symbol:"BMP",qty:400,available:0,avg:123000,cost:49200000,anchor:122500},
+  {symbol:"FPT",qty:8700,available:8700,avg:46057,cost:400695900,anchor:47100},
+  {symbol:"MCH",qty:1300,available:1100,avg:115508,cost:150160400,anchor:118000},
+  {symbol:"VNM",qty:800,available:0,avg:54000,cost:43200000,anchor:53200}
 ];
-const SNAPSHOT="2026-12-21";
+const SNAPSHOT="2026-12-25";
 const REPORT_DEBT=638658495;
 const REPORT_RECEIVABLE=194108511;
 const DEBT_KEY="pcm_ssi_debt_receivable_20261222_v2";
