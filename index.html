@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZwLvi/aAO3sR1fCj65/zAPJbNuryqCxbIS4xXfIm9fo='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IjxSSCAfFAE1qvJzJYzP0BdIQNVScVCRVVDYZ0CMMg4='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -225,6 +225,8 @@ body.home-locked #homeGate{display:flex}
 .ssi-net-value{color:var(--blue);font-size:clamp(29px,6vw,54px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;margin:5px 0;overflow-wrap:anywhere}
 .ssi-net-value span{font-size:.6em}
 .ssi-net-note{font-size:11px;color:var(--muted)}
+.ssi-net-note.warning{color:var(--amber)}
+[hidden]{display:none!important}
 
 .ssi-debt-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 5px;max-width:650px}
 .ssi-debt-row label{font-size:13px;font-weight:800;color:var(--muted);margin:0}
@@ -282,13 +284,13 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 25-12-2026 time 16-18</div>
-<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">ABOUT US</a></nav>
+<div id="versionLine">Last updated: 30-12-2026 time 23-19</div>
+<nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
   <div class="indexTitle">TÌNH TRẠNG TÀI KHOẢN SSI</div>
   <div class="ssi-wrap">
-    <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 25/12/2026 · đang chờ báo giá</div></div>
+    <div class="ssi-heading"><h2>Danh mục cổ phiếu</h2><div id="ssiFeed" class="feed-status" aria-live="polite">Giá gốc ngày 30/12/2026 · đang chờ báo giá</div></div>
     <div class="ssi-net-asset result">
       <div class="ssi-net-label">TỔNG TÀI SẢN RÒNG</div>
       <div class="ssi-net-value" id="ssiNetAsset" aria-live="polite">—</div>
@@ -296,13 +298,13 @@ body.home-locked #homeGate{display:flex}
         <summary>Thông số nợ</summary>
         <div class="ssi-net-note">Giá trị thị trường + Tiền bán chờ về − Tổng nợ</div>
         <div class="ssi-debt-grid">
-          <div><label for="ssiDebtInput">Tổng nợ (VNĐ)</label><input id="ssiDebtInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="561,788,017"></div>
-          <div><label for="ssiReceivableInput">Tiền bán chờ về (VNĐ)</label><input id="ssiReceivableInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="155,349,517"></div>
-          <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">406,438,500 đ</div></div>
+          <div><label for="ssiDebtInput">Tổng nợ (VNĐ)</label><input id="ssiDebtInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="443,585,041"></div>
+          <div><label for="ssiReceivableInput">Tiền bán chờ về (VNĐ)</label><input id="ssiReceivableInput" type="text" inputmode="numeric" autocomplete="off" maxlength="25" value="24,418,800"></div>
+          <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">419,166,241</div></div>
           <button id="ssiDebtSave" type="button">Cập nhật</button>
         </div>
-        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 25/12/2026.</div>
-        <div class="ssi-net-note ssi-reference" id="ssiRefLine">Đối chiếu báo cáo: 654,730,000 + 155,349,517 − 561,788,017 = 248,291,500 đ</div>
+        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 30/12/2026.</div>
+        <div class="ssi-net-note ssi-reference">Đối chiếu báo cáo: 645,720,000 + 24,418,800 − 443,585,041 = 226,553,759 đ</div>
       </details>
     </div>
     <div class="ssi-summary">
@@ -319,7 +321,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 25/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
+    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 30/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -339,15 +341,14 @@ const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour
 const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
 
 const POSITIONS=[
-  {symbol:"BMP",qty:400,available:0,avg:123000,cost:49200000,anchor:122500},
-  {symbol:"FPT",qty:8700,available:8700,avg:46057,cost:400695900,anchor:47100},
-  {symbol:"MCH",qty:1300,available:1100,avg:115508,cost:150160400,anchor:118000},
-  {symbol:"VNM",qty:800,available:0,avg:54000,cost:43200000,anchor:53200}
+  {symbol:"BMP",qty:200,available:200,avg:123000,cost:24600000,anchor:122100},
+  {symbol:"FPT",qty:12300,available:11500,avg:45843,cost:563868900,anchor:44600},
+  {symbol:"MCH",qty:600,available:600,avg:115508,cost:69304800,anchor:121200}
 ];
-const SNAPSHOT="2026-12-25";
-const REPORT_DEBT=561788017;
-const REPORT_RECEIVABLE=155349517;
-const DEBT_KEY="pcm_ssi_debt_receivable_20261225_v4";
+const SNAPSHOT="2026-12-30";
+const REPORT_DEBT=443585041;
+const REPORT_RECEIVABLE=24418800;
+const DEBT_KEY="pcm_ssi_debt_receivable_20261230_v5";
 const ALLOW_PROXY_FALLBACK=true;
 const quoteMap={};
 const fmt=v=>Math.round(v).toLocaleString("en-US");
@@ -384,7 +385,7 @@ const ratio=(v,c)=>(v>0?"+":"")+(c?v/c*100:0).toFixed(2)+"%";
 const qty=v=>v?fmt(v):"—";
 const color=v=>v>0?"positive":v<0?"negative":"neutral";
 for(const p of POSITIONS){
-  let saved;try{saved=JSON.parse(get("pcm_ssi_quote_20261225_"+p.symbol)||"null")}catch{}
+  let saved;try{saved=JSON.parse(get("pcm_ssi_quote_"+p.symbol)||"null")}catch{}
   quoteMap[p.symbol]={price:p.anchor,source:"Giá gốc "+SNAPSHOT,verified:false,date:SNAPSHOT,state:"Gốc"};
   if(saved&&Number.isFinite(saved.price)&&saved.price>0&&saved.price<10000000&&typeof saved.source==="string"&&typeof saved.date==="string"&&saved.date>=SNAPSHOT){
     quoteMap[p.symbol]={...saved,state:"Giá gần nhất"};
@@ -405,8 +406,7 @@ function render(){
   }
   const netDebt=totalDebt-saleReceivable;
   $("ssiNetDebt").textContent=fmt(netDebt)+" đ";
-  const netAsset=value+saleReceivable-totalDebt;
-  $("ssiRefLine").textContent="Đối chiếu: "+fmt(value)+" + "+fmt(saleReceivable)+" − "+fmt(totalDebt)+" = "+fmt(netAsset)+" đ";
+  const netAsset=value-netDebt;
   const navElement=$("ssiNetAsset");
   navElement.textContent=fmt(netAsset)+" ₫";
   navElement.className="ssi-net-value"+(netAsset<0?" negative":"");
@@ -588,7 +588,7 @@ async function refresh(force=false){
       if(x.date&&x.date<(current.date||SNAPSHOT))throw new Error("Báo giá cũ");
       if(!x.date)throw new Error("Báo giá không có ngày");
       const q={price:Math.round(x.price*1000),source:x.source,verified:x.verified,date:x.date,state:x.date<vnMarketDate().date?"Giá phiên gần nhất":x.verified?"Báo giá KBSV":"Báo giá chưa xác minh giờ"};
-      quoteMap[p.symbol]=q;if(q.date)set("pcm_ssi_quote_20261225_"+p.symbol,JSON.stringify(q));
+      quoteMap[p.symbol]=q;if(q.date)set("pcm_ssi_quote_"+p.symbol,JSON.stringify(q));
       return true;
     }catch(e){
       const q=quoteMap[p.symbol];q.state=q.source.startsWith("Giá gốc")?"Gốc · mất kết nối":"Giá gần nhất · mất kết nối";
