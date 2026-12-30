@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IjxSSCAfFAE1qvJzJYzP0BdIQNVScVCRVVDYZ0CMMg4='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZoYP5j+M/SooQEkqNSSomODbOfjtijD5KUgV1bVTsx0='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -284,7 +284,7 @@ body.home-locked #homeGate{display:flex}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 30-12-2026 time 23-19</div>
+<div id="versionLine">Last updated: 30-12-2026 time 23-27</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html" aria-current="page">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 
 <main class="indexSection" id="ssi">
@@ -303,8 +303,10 @@ body.home-locked #homeGate{display:flex}
           <div class="ssi-netdebt"><label>Nợ ròng</label><div id="ssiNetDebt">419,166,241</div></div>
           <button id="ssiDebtSave" type="button">Cập nhật</button>
         </div>
-        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Số liệu nợ và tiền bán chờ về theo báo cáo SSI 30/12/2026.</div>
+        <div class="ssi-net-note" id="ssiDebtStatus" role="status">Tạm dùng trị tuyệt đối mục tiền có thể rút (443,585,041 đ) làm tổng nợ; đối chiếu tổng nợ thực tế tại SSI nếu khác.</div>
         <div class="ssi-net-note ssi-reference">Đối chiếu báo cáo: 645,720,000 + 24,418,800 − 443,585,041 = 226,553,759 đ</div>
+        <div class="ssi-net-note" id="ssiPendingInfo">BMP: 200 CP bán chờ giao T1; FPT: 800 CP mua chờ về T2.</div>
+        <div class="ssi-net-note">NAV ước tính nếu loại giá trị BMP đã bán chờ giao: <strong id="ssiAdjustedNav">—</strong></div>
       </details>
     </div>
     <div class="ssi-summary">
@@ -321,7 +323,7 @@ body.home-locked #homeGate{display:flex}
       </table>
     </div>
     <div id="ssiSources" class="quote-list"></div>
-    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục theo số liệu 30/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
+    <div class="footer">Giá tự cập nhật mỗi 5 giây trong phiên giao dịch; nếu mất kết nối, giữ giá gần nhất. Danh mục và NAV theo cấu phần báo cáo SSI 30/12/2026; chưa liên kết trực tiếp tài khoản SSI.</div>
   </div>
 </main>
 
@@ -341,14 +343,14 @@ const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour
 const tick=()=>$("clock").textContent=clockFmt.format(new Date());tick();setInterval(tick,1000);
 
 const POSITIONS=[
-  {symbol:"BMP",qty:200,available:200,avg:123000,cost:24600000,anchor:122100},
-  {symbol:"FPT",qty:12300,available:11500,avg:45843,cost:563868900,anchor:44600},
-  {symbol:"MCH",qty:600,available:600,avg:115508,cost:69304800,anchor:121200}
+  {symbol:"BMP",qty:200,available:200,avg:123000,cost:24600000,anchor:122100,pendingSell:200,pendingBuy:0},
+  {symbol:"FPT",qty:12300,available:11500,avg:45843,cost:563868900,anchor:44600,pendingSell:0,pendingBuy:800},
+  {symbol:"MCH",qty:600,available:600,avg:115508,cost:69304800,anchor:121200,pendingSell:0,pendingBuy:0}
 ];
 const SNAPSHOT="2026-12-30";
 const REPORT_DEBT=443585041;
 const REPORT_RECEIVABLE=24418800;
-const DEBT_KEY="pcm_ssi_debt_receivable_20261230_v5";
+const DEBT_KEY="pcm_ssi_debt_receivable_20261230_v6";
 const ALLOW_PROXY_FALLBACK=true;
 const quoteMap={};
 const fmt=v=>Math.round(v).toLocaleString("en-US");
@@ -387,7 +389,7 @@ const color=v=>v>0?"positive":v<0?"negative":"neutral";
 for(const p of POSITIONS){
   let saved;try{saved=JSON.parse(get("pcm_ssi_quote_"+p.symbol)||"null")}catch{}
   quoteMap[p.symbol]={price:p.anchor,source:"Giá gốc "+SNAPSHOT,verified:false,date:SNAPSHOT,state:"Gốc"};
-  if(saved&&Number.isFinite(saved.price)&&saved.price>0&&saved.price<10000000&&typeof saved.source==="string"&&typeof saved.date==="string"&&saved.date>=SNAPSHOT){
+  if(saved&&Number.isFinite(saved.price)&&saved.price>0&&saved.price<10000000&&typeof saved.source==="string"&&typeof saved.date==="string"&&saved.date>SNAPSHOT){
     quoteMap[p.symbol]={...saved,state:"Giá gần nhất"};
   }
 }
@@ -396,10 +398,10 @@ function cell(row,text,cls){
 }
 function result(id,value,cls){const el=$(id);el.textContent=value;if(cls)el.className=(id.startsWith("ssiTotal")?"":"v ")+cls;}
 function render(){
-  const body=$("ssiRows");body.replaceChildren();let cost=0,value=0;
+  const body=$("ssiRows");body.replaceChildren();let cost=0,value=0,soldPendingValue=0;
   for(const p of POSITIONS){
     const q=quoteMap[p.symbol],v=p.qty*q.price,pl=v-p.cost;
-    cost+=p.cost;value+=v;
+    cost+=p.cost;value+=v;soldPendingValue+=Math.min(p.qty,p.pendingSell||0)*q.price;
     const row=document.createElement("tr");cell(row,p.symbol);cell(row,fmt(p.qty));cell(row,qty(p.available));
     cell(row,fmt(p.avg));const price=cell(row,fmt(q.price),color(pl));const tag=document.createElement("span");tag.className="quote-tag";tag.textContent=q.state+" · "+q.source;price.append(tag);
     cell(row,fmt(p.cost));cell(row,fmt(v));cell(row,signed(pl),color(pl));cell(row,ratio(pl,p.cost),color(pl));body.append(row);
@@ -407,6 +409,7 @@ function render(){
   const netDebt=totalDebt-saleReceivable;
   $("ssiNetDebt").textContent=fmt(netDebt)+" đ";
   const netAsset=value-netDebt;
+  $("ssiAdjustedNav").textContent=fmt(netAsset-soldPendingValue)+" đ";
   const navElement=$("ssiNetAsset");
   navElement.textContent=fmt(netAsset)+" ₫";
   navElement.className="ssi-net-value"+(netAsset<0?" negative":"");
