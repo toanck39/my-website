@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2iTGdcBMc4A3YxeSaYhRL4dtx2/vRfHUs+irHh0Di9k='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FlLowlCLhz22UzWCpTb91JEdA04KREvYOSbTh+mf/Rc='; style-src 'unsafe-inline'; connect-src https://kbbuddywts.kbsec.com.vn https://cafef.vn https://api.allorigins.win; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
@@ -229,7 +229,7 @@ body.dark .pinSub{color:#94a3b8}
       <button class="lockBtn" id="lockBtn" type="button">🔒 Lock</button>
     </div>
   </div>
-<div id="versionLine">Last updated: 25-12-2026 time 12-52</div>
+<div id="versionLine">Last updated: 30-12-2026 time 23-16</div>
 <nav class="nav" aria-label="Menu chính"><a href="index.html">HOME</a><a href="sepa.html">SEPA</a><a href="megabot.html" aria-current="page">MEGABOT</a><a href="about.html">ABOUT US</a></nav>
 <div id="pinGate">
   <div class="pinCard">
@@ -269,7 +269,7 @@ body.dark .pinSub{color:#94a3b8}
 
   <div id="status" class="footer"></div>
   <div class="footer">Simulation: BUY/SELL requires both quantity and execution price (k VND). SELL releases remaining purchase cost including buy fee; NAV2 adjusts only for the difference between execution and marked price. Max additional shares are estimated at the displayed current price, after fees and interest, subject to the selected collateral ratio and buying power. Each maximum is an alternative, not additive across symbols.</div>
-  <div id="source" class="footer">Broker report 24/12/2026 at current price 118.70. MCH core 2,000 @122.140 (anchor 118.70); all other cores zero. Gross cost 244,280,000; purchase value 244,646,420; NAV1 60,169,626; reported NAV2 51,079,618; open P/L -9,090,008. One financing day deducted for today's trade: 110,090.889 VND; prepared NAV2 50,969,527.111. Confirmed buys after report (25/12/2026): FPT 500 @46.40; VHM 100 @50.70, with buy fee and one day of interest deducted on each. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
+  <div id="source" class="footer">Broker report 30/12/2026; prepared for 31/12/2026. MCH core 2,000 @122.140 (anchor 121.20); FPT core 500 @46.400 (anchor 44.60); all other cores zero. Gross cost 267,480,000; purchase value 267,881,220; NAV1 59,855,539; reported NAV2 53,904,601; open P/L -5,950,937. One financing day deducted: 120,546.549 VND; prepared NAV2 53,784,054.451. Prior capital withdrawal retained. Buy fee 0.15%; sell fee 0.25%; settlement reserve 2 days at 0.045%.</div>
 </div>
 </div>
 <script>
@@ -325,14 +325,14 @@ const FAIL_KEY="pcm_pin_fail";
 const MAX_FREE_TRIES=5;                 // wrong PINs allowed before a delay starts
 const ALLOW_PROXY_FALLBACK=true;        // set false to never send price requests through a third-party proxy
 
-/* ───────── Account snapshot (broker report 24/12/2026 at current price 118.70) ───────── */
+/* ───────── Account snapshot (broker report 30/12/2026, prepared for 31/12/2026) ───────── */
 // Prior capital withdrawals (incl. 90,000,000 VND on 04/12/2026; total 105,000,000) are already
 // reflected in NET_DEPOSIT_CAPITAL and are not a loss.
 const NET_DEPOSIT_CAPITAL=1219100456.518321;
-const NAV1=60169626;
-const SNAPSHOT_TOTAL_BUY=244646420;     // MCH 244,280,000 gross + 0.15% buy fee
-const PRE_INTEREST_NAV2=51079618;       // reported NAV2 before one-day financing deduction
-const PRE_INTEREST_OPEN_PNL=-9090008;
+const NAV1=59855539;
+const SNAPSHOT_TOTAL_BUY=267881220;     // MCH + FPT gross 267,480,000 + 0.15% buy fee
+const PRE_INTEREST_NAV2=53904601;       // reported NAV2 before one-day financing deduction
+const PRE_INTEREST_OPEN_PNL=-5950937;
 const PREPARED_INTEREST_DAYS=1;
 
 const BUY_FEE=0.0015;
@@ -366,22 +366,21 @@ const TARGETS=[
 const SYMBOLS={
   MCH:{
     baseQty:2000, baseGross:244280000,        // core position and gross cost (before buy fee)
-    anchorK:118.70,                           // report price used as NAV anchor
-    initialK:118.70, initialLabel:"24/12 report price @118.70",
-    snapshotTs:Date.parse("2026-12-24T09:27:14+07:00"), // older cached prices are discarded
+    anchorK:121.20,                           // report price used as NAV anchor
+    initialK:121.20, initialLabel:"30/12 report price @121.20",
+    snapshotTs:Date.parse("2026-12-30T23:16:39+07:00"), // older cached prices are discarded
     cacheKey:"megabot_mch_last_valid_v8", stepK:0.05, confirmedBuys:[]
   },
   FPT:{
-    baseQty:0, baseGross:0, anchorK:0,
-    initialK:46.40, initialLabel:"25/12 buy price @46.40",
-    cacheKey:"megabot_fpt_last_valid_v1", stepK:0.01,
-    confirmedBuys:[{qty:500,price:46.40}]      // bought after the 24/12 broker report
+    baseQty:500, baseGross:23200000, anchorK:44.60,
+    initialK:44.60, initialLabel:"30/12 report price @44.60",
+    snapshotTs:Date.parse("2026-12-30T23:16:39+07:00"),
+    cacheKey:"megabot_fpt_last_valid_v1", stepK:0.01, confirmedBuys:[]
   },
   VHM:{
     baseQty:0, baseGross:0, anchorK:0,
-    initialK:50.70, initialLabel:"25/12 buy price @50.70",
-    cacheKey:"megabot_vhm_last_valid_v1", stepK:0.05,
-    confirmedBuys:[{qty:100,price:50.70}]      // bought after the 24/12 broker report
+    initialK:0, initialLabel:"No confirmed VHM quote; wait for live or enter manually",
+    cacheKey:"megabot_vhm_last_valid_v1", stepK:0.05, confirmedBuys:[]
   },
   VIC:{
     baseQty:0, baseGross:0, anchorK:0,
@@ -839,7 +838,7 @@ async function loadPrices(){
       +" | "+SYM_LIST.map(s=>"Total "+s+": "+fmtShares(lastTotals[s])).join(" | ")
       +" | MegaBot purchase value: "+fmtMoneyFull(lastTotalBuy)
       +" | Daily interest at 0.045%: "+fmtMoney(lastTotalBuy*DAILY_RATE)
-      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Broker report 24/12/2026: "+cores+(buys?"; confirmed buys after report: "+buys:"")
+      +". Buy fee 0.15%; sell fee 0.25%; settlement interest reserve: 2 days at 0.045%. Broker report 30/12/2026; prepared for 31/12/2026: "+cores+(buys?"; confirmed buys after report: "+buys:"")
       +". NAV1 "+fmtMoneyFull(NAV1)+"; one financing day deducted: "+fmtMoneyFull(PREPARED_TOTAL_INTEREST)
       +"; prepared anchor NAV2 "+fmtMoneyFull(SNAPSHOT_NAV2)+". Prior capital withdrawal retained.";
   }finally{
